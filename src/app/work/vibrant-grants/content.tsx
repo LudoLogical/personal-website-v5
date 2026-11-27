@@ -434,9 +434,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           <>
             Non-profit leaders are deeply committed to their communities, which
             makes them exceptional storytellers. Generating grant applications
-            for them would mean trading their powerful prose for relatively
-            forgettable writing and much higher operating costs, so we
-            deliberately chose not to.
+            for them would mean{" "}
+            <strong>
+              trading their powerful prose for relatively forgettable writing
+              and much higher operating costs
+            </strong>
+            , so we deliberately chose not to.
           </>
         ),
         media: {
