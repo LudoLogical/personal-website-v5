@@ -386,7 +386,7 @@ const CONNECTION_STEPS: { label: string; icon: IconType; className: string }[] =
     {
       label: "Meet them",
       icon: MdOutlineEmergencyShare,
-      className: "h-30 bg-bumble-yellow text-neutral-900",
+      className: "h-30 bg-primary text-neutral-900",
     },
   ];
 
@@ -450,8 +450,8 @@ const FIRST_DATE_TIMELINES = [
   {
     label: "With a helpful nudge",
     steps: ["Nearby", "Swap locations", "Meet"],
-    labelClassName: "text-bumble-yellow",
-    markClassName: "bg-bumble-yellow",
+    labelClassName: "text-primary",
+    markClassName: "bg-primary",
   },
 ];
 
@@ -1177,8 +1177,7 @@ export const CapabilityTable = () => (
           <tr
             key={name}
             className={twMerge(
-              free !== paid &&
-                "bg-bumble-yellow font-semibold text-neutral-900",
+              free !== paid && "bg-primary font-semibold text-neutral-900",
             )}
           >
             {/* Inherits the highlighted row's weight */}

@@ -216,7 +216,7 @@ Location swaps are time-sensitive and likely to be sought while out and about, s
 
 #### Close the Distance
 
-Maps make it easy to get to the right venue, but can't help with finding the right person in a crowd. The new Bumble smartwatch app **guides you directly to your match so you don't have to navigate the last few hundred feet while fussing with your phone.**.
+Maps make it easy to get to the right venue, but can't help with finding the right person in a crowd. The new Bumble smartwatch app **guides you directly to your match so you don't have to navigate the last few hundred feet while fussing with your phone**.
 
 > **Visual**: `notifications/almost-there-check-watch.png`
 > **Caption**: (None)

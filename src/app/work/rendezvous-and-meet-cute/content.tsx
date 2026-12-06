@@ -123,7 +123,7 @@ export const HESITATIONS_CAPTION =
 
 export const DESIGN_PRINCIPLES_CAPTION = (
   <>
-    &ldquo;These are really well done.&rdquo; &mdash;{" "}
+    &ldquo;These are really well done.&rdquo; -{" "}
     <ExternalLink kind="inline" href={INSTRUCTOR.href}>
       {INSTRUCTOR.name}
     </ExternalLink>
@@ -382,7 +382,6 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     features: [
       {
         headline: "Persistent Notifications",
-        // TODO: confirm "its visibility should always be visible" is intended
         description: (
           <>
             Precise location data is intimate, so its visibility should always
