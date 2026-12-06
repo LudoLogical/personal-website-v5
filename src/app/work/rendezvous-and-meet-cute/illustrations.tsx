@@ -166,20 +166,18 @@ export const DesignPrincipleGrid = () => (
  * plotted in the {@link RetentionChart}, averaged across all cities and user
  * groups, along with the classes that color each feature's marks.
  */
-// Colors validated (by the `dataviz` skill) against `bg-base-200`; Bumble's
-// yellow is too light to serve as a line color on this dark surface
 const RETENTION_SERIES = [
   {
     name: "Proximity Alert",
     retentionPercents: [18.8, 16.1, 13.8, 10.9, 8.6, 6.4],
-    strokeClassName: "stroke-[#338ced]",
-    fillClassName: "bg-[#338ced]",
+    strokeClassName: "stroke-primary",
+    fillClassName: "bg-primary",
   },
   {
     name: "Map Integration",
     retentionPercents: [18.7, 16.1, 13.9, 11.4, 8.7, 6],
-    strokeClassName: "stroke-[#d28e05]",
-    fillClassName: "bg-[#d28e05]",
+    strokeClassName: "stroke-secondary",
+    fillClassName: "bg-secondary",
   },
 ];
 
@@ -189,10 +187,12 @@ const RETENTION_SERIES = [
 const NUM_MONTHS = RETENTION_SERIES[0].retentionPercents.length;
 
 /**
- * The retention rates, in percent, at which the
- * {@link RetentionChart} draws gridlines and ticks.
+ * The retention rates, in percent, at which the {@link RetentionChart}
+ * draws gridlines and ticks, the first and last of which bound its
+ * vertical axis.
  */
-const RETENTION_TICKS = [0, 5, 10, 15, 20];
+// Starts at 5 rather than 0 so that the nearly identical lines can be told apart
+const RETENTION_TICKS = [5, 10, 15, 20];
 
 /**
  * Computes the horizontal position of the specified
@@ -211,46 +211,43 @@ const getMonthX = (monthIndex: number): number =>
  * @returns the distance, as a percentage of the height
  *          of the plot area, from its top edge
  */
-const getRetentionY = (retentionPercent: number): number =>
-  100 - (retentionPercent / RETENTION_TICKS.at(-1)!) * 100;
+const getRetentionY = (retentionPercent: number): number => {
+  const minPercent = RETENTION_TICKS[0];
+  const maxPercent = RETENTION_TICKS.at(-1)!;
+  return (
+    100 - ((retentionPercent - minPercent) / (maxPercent - minPercent)) * 100
+  );
+};
 
 /**
  * Renders a line chart of the monthly user retention rates of two
  * proximity features that Bumble previously offered and then removed.
- * Each line is labeled directly at its right end, and the right edge of
- * the chart is annotated to note the removal.
+ * Each month's rates are marked with dots, a legend below the chart
+ * identifies the lines, and a dashed line at Month 6 notes the removal.
  *
  * Exposed to ATs as a table of the plotted values.
  */
-export const RetentionChart = () => {
-  // The series' labels are stacked around the
-  // midpoint of their (converging) final values
-  const finalYs = RETENTION_SERIES.map(({ retentionPercents }) =>
-    getRetentionY(retentionPercents.at(-1)!),
-  );
-  const labelsMidY = (Math.min(...finalYs) + Math.max(...finalYs)) / 2;
-
-  return (
-    <div className="card border border-base-content/10 bg-base-200">
-      <div
-        aria-hidden
-        className="card-body flex-row gap-1 p-4 text-xs text-base-content/60 sm:p-6"
-      >
-        {/* `flex-none` b/c daisyUI makes every `<p>` in a `card-body` grow */}
-        <p className="flex-none rotate-180 text-center [writing-mode:vertical-rl]">
-          Retention rate (%)
-        </p>
-        {/* Padded to make room for the tick labels and annotations */}
-        <div className="flex-1 pt-2 pr-28 pb-7 pl-6 sm:pr-32">
-          <div className="relative h-48 sm:h-60">
-            {/* Gridlines and y-axis ticks */}
+export const RetentionChart = () => (
+  <div className="card border border-base-content/10 bg-base-200">
+    <div
+      aria-hidden
+      className="card-body grid grid-cols-[auto_1fr] gap-x-1 gap-y-3 p-4 text-xs text-base-content/50 sm:p-6"
+    >
+      {/* `flex-none` b/c daisyUI makes every `<p>` in a `card-body` grow */}
+      <p className="flex-none rotate-180 text-center [writing-mode:vertical-rl]">
+        Retention rate (%)
+      </p>
+      {/* Padded to make room for the tick labels */}
+      <div className="pb-7 pl-6">
+        {/* Bordered to draw the axes. `--retention-chart-inset` insets the
+            gridded area from the edges by the same amount on every side. */}
+        <div className="relative h-68 border-b border-l border-base-content/30 [--retention-chart-inset:1rem] sm:h-92 sm:[--retention-chart-inset:1.5rem]">
+          {/* Gridlines and y-axis ticks */}
+          <div className="absolute inset-x-0 inset-y-(--retention-chart-inset)">
             {RETENTION_TICKS.map((tick) => (
               <div
                 key={tick}
-                className={twMerge(
-                  "absolute inset-x-0 border-t border-base-content/10",
-                  tick === 0 && "border-base-content/30",
-                )}
+                className="absolute inset-x-0 border-t border-base-content/10"
                 style={{ top: `${getRetentionY(tick)}%` }}
               >
                 <span className="absolute right-full mr-2 -translate-y-1/2 tabular-nums">
@@ -258,34 +255,41 @@ export const RetentionChart = () => {
                 </span>
               </div>
             ))}
+          </div>
 
-            {/* X-axis ticks */}
+          {/* Annotation, centered on Month 6 */}
+          <div className="absolute inset-y-0 right-(--retention-chart-inset) w-px translate-x-1/2 bg-linear-to-t from-base-content/80 from-50% to-transparent to-50% bg-size-[1px_0.5rem] bg-bottom bg-repeat-y">
+            {/* Trimmed and offset past the 20% gridline's 1px border so that
+                the visible gap below it matches the `right-3` gap */}
+            <span className="absolute top-[calc(var(--retention-chart-inset)+1px+(--spacing(3)))] right-3 w-24 text-right leading-tight text-base-content/80 text-box-trim">
+              Both features removed
+            </span>
+          </div>
+
+          {/* X-axis ticks */}
+          <div className="absolute inset-x-(--retention-chart-inset) top-full">
             {Array.from({ length: NUM_MONTHS }, (_, i) => (
               <span
                 key={i}
-                className="absolute top-full mt-2 -translate-x-1/2 whitespace-nowrap"
+                className="absolute mt-2 -translate-x-1/2 whitespace-nowrap"
                 style={{ left: `${getMonthX(i)}%` }}
               >
                 <span className="max-sm:hidden">Month </span>
                 {i + 1}
               </span>
             ))}
+          </div>
 
-            {/* Annotation */}
-            <div className="absolute inset-y-0 right-0 border-r border-base-content/30">
-              <span className="absolute top-0 left-3 w-24 leading-tight text-base-content/80">
-                Both features removed
-              </span>
-            </div>
-
-            {/* Lines (stretched to fill the plot area) */}
+          {/* Data, drawn in reverse so that the first series is on top */}
+          <div className="absolute inset-(--retention-chart-inset)">
+            {/* Lines (stretched to fill the data area) */}
             <svg
               viewBox="0 0 100 100"
               preserveAspectRatio="none"
               fill="none"
               className="absolute inset-0 size-full overflow-visible"
             >
-              {RETENTION_SERIES.map(
+              {RETENTION_SERIES.toReversed().map(
                 ({ name, retentionPercents, strokeClassName }) => (
                   <polyline
                     key={name}
@@ -302,34 +306,23 @@ export const RetentionChart = () => {
               )}
             </svg>
 
-            {/* End dots and direct labels */}
-            {RETENTION_SERIES.map(
-              ({ name, retentionPercents, fillClassName }, i) => (
+            {/* Dots */}
+            {RETENTION_SERIES.toReversed().map(
+              ({ name, retentionPercents, fillClassName }) => (
                 <Fragment key={name}>
-                  <span
-                    className={twMerge(
-                      "absolute size-2 -translate-1/2 rounded-full ring-2 ring-base-200",
-                      fillClassName,
-                    )}
-                    style={{
-                      left: "100%",
-                      top: `${getRetentionY(retentionPercents.at(-1)!)}%`,
-                    }}
-                  />
-                  <span
-                    className="absolute left-full ml-3 flex -translate-y-1/2 items-center gap-1.5 whitespace-nowrap text-base-content/80"
-                    style={{
-                      top: `calc(${labelsMidY}% + ${(i - (RETENTION_SERIES.length - 1) / 2) * 1.5}em)`,
-                    }}
-                  >
+                  {retentionPercents.map((p, i) => (
                     <span
+                      key={i}
                       className={twMerge(
-                        "h-0.5 w-3 rounded-full",
+                        "absolute size-2 -translate-1/2 rounded-full ring-2 ring-base-200",
                         fillClassName,
                       )}
+                      style={{
+                        left: `${getMonthX(i)}%`,
+                        top: `${getRetentionY(p)}%`,
+                      }}
                     />
-                    {name}
-                  </span>
+                  ))}
                 </Fragment>
               ),
             )}
@@ -337,34 +330,49 @@ export const RetentionChart = () => {
         </div>
       </div>
 
-      <table className="sr-only">
-        <caption>
-          Retention rate (%) by month, after which both features were removed
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">Month</th>
-            {RETENTION_SERIES.map(({ name }) => (
-              <th key={name} scope="col">
-                {name}
-              </th>
+      {/* Legend, padded like the plot so that it centers under the x-axis */}
+      <div className="col-start-2 flex flex-wrap justify-center gap-x-5 gap-y-1 pl-6">
+        {RETENTION_SERIES.map(({ name, fillClassName }) => (
+          <span
+            key={name}
+            className="flex items-center gap-1.5 whitespace-nowrap text-base-content/80"
+          >
+            <span
+              className={twMerge("h-0.5 w-3 rounded-full", fillClassName)}
+            />
+            {name}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <table className="sr-only">
+      <caption>
+        Retention rate (%) by month, after which both features were removed
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          {RETENTION_SERIES.map(({ name }) => (
+            <th key={name} scope="col">
+              {name}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {Array.from({ length: NUM_MONTHS }, (_, i) => (
+          <tr key={i}>
+            <th scope="row">Month {i + 1}</th>
+            {RETENTION_SERIES.map(({ name, retentionPercents }) => (
+              <td key={name}>{retentionPercents[i]}%</td>
             ))}
           </tr>
-        </thead>
-        <tbody>
-          {Array.from({ length: NUM_MONTHS }, (_, i) => (
-            <tr key={i}>
-              <th scope="row">Month {i + 1}</th>
-              {RETENTION_SERIES.map(({ name, retentionPercents }) => (
-                <td key={name}>{retentionPercents[i]}%</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-};
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
 
 /**
  * The ways to connect with a match depicted by the {@link ConnectionStaircase},
