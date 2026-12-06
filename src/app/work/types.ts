@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { DeviceVideoCarouselProps } from "./carousels";
 import type { Section, Subsection } from "./sections";
 
 /**
@@ -93,6 +94,12 @@ export type Demo = {
 };
 
 /**
+ * A kind of device on which a screen recording can be
+ * made and thus the kind of frame in which it is presented.
+ */
+export type Device = "window" | "phone" | "watch";
+
+/**
  * A person who worked on a product presented in a case study.
  */
 export type TeamMember = {
@@ -139,34 +146,36 @@ export type Client = {
 };
 
 /**
- * A research method employed during a project presented in a case study.
+ * A design or research activity undertaken during
+ * a project presented in a case study.
  */
-export type FeaturedResearchMethod = {
+export type FeaturedActivity = {
   /**
-   * The name of this {@link FeaturedResearchMethod}.
+   * The name of this {@link FeaturedActivity}.
    */
   name: string;
 
   /**
-   * A summary of what this {@link FeaturedResearchMethod}
-   * was meant to accomplish.
+   * A summary of what this {@link FeaturedActivity} was meant to accomplish.
    */
   purpose: ReactNode;
 };
 
 /**
- * A research method with a publicly available explainer.
+ * A design or research activity that is mentioned
+ * (but not elaborated on) in a case study.
  */
-export type AdditionalResearchMethod = {
+export type AdditionalActivity = {
   /**
-   * The name of this {@link AdditionalResearchMethod}.
+   * The name of this {@link AdditionalActivity}.
    */
   name: string;
 
   /**
-   * A webpage that explains this {@link AdditionalResearchMethod}.
+   * A webpage that explains this {@link AdditionalActivity}.
+   * Omitted if no such webpage is to be linked.
    */
-  href: string;
+  href?: string;
 };
 
 /**
@@ -186,9 +195,78 @@ export type Insight = {
 };
 
 /**
+ * A visual related to a {@link Feature}.
+ */
+export type FeatureMedia =
+  | {
+      /**
+       * The type of this {@link FeatureMedia}.
+       */
+      kind: "video";
+
+      /**
+       * A path (in `public/`) to a screen recording
+       * that demonstrates the {@link Feature}.
+       */
+      src: string;
+
+      /**
+       * The {@link Device} on which the screen
+       * recording was made. Defaults to `"window"`.
+       */
+      device?: Device;
+    }
+  | {
+      kind: "video-carousel"; // inherits doc comment from other `kind`s
+
+      /**
+       * The {@link Demo}s that demonstrate the {@link Feature},
+       * in the order in which they are to be played.
+       */
+      demos: Demo[];
+
+      /**
+       * The {@link Device} on which the {@link Demo}s were recorded.
+       */
+      device: DeviceVideoCarouselProps["device"];
+    }
+  | {
+      kind: "picture"; // inherits doc comment from other `kind`s
+
+      /**
+       * An image that shows or explains the {@link Feature}.
+       */
+      picture: Picture;
+    }
+  | {
+      kind: "labeled-pictures"; // inherits doc comment from other `kind`s
+
+      /**
+       * Images that show or explain the {@link Feature}, in order from top
+       * to bottom. Each `caption` is rendered as a label above its image.
+       */
+      pictures: (Picture & { caption: string })[];
+    }
+  | {
+      kind: "illustration"; // inherits doc comment from other `kind`s
+
+      /**
+       * A custom illustration that shows or explains the {@link Feature}.
+       */
+      illustration: ReactNode;
+    };
+
+/**
  * A single capability of a product presented in a case study.
  */
 export type Feature = {
+  /**
+   * A short label (e.g., the name of the product to which this
+   * {@link Feature} belongs) to be displayed above the `headline`.
+   * Omitted if no such label is necessary.
+   */
+  eyebrow?: string;
+
   /**
    * A sentence fragment summarizing this {@link Feature}.
    */
@@ -200,27 +278,10 @@ export type Feature = {
   description: ReactNode;
 
   /**
-   * A visual related to this {@link Feature}.
+   * The visuals related to this {@link Feature},
+   * in the order in which they are to be displayed.
    */
-  media:
-    | {
-        /**
-         * The type of visual supplied for this {@link Feature}.
-         */
-        kind: "video";
-        /**
-         * A path (in `public/`) to a screen recording
-         * that demonstrates this {@link Feature}.
-         */
-        src: string;
-      }
-    | {
-        kind: "picture"; // inherits doc comment from other `kind`
-        /**
-         * An image that shows or explains this {@link Feature}.
-         */
-        picture: Picture;
-      };
+  media: FeatureMedia[];
 };
 
 /**
@@ -237,4 +298,11 @@ export type FeatureGroup = {
    * in the order in which they are to be displayed.
    */
   features: Feature[];
+
+  /**
+   * `true` if the {@link Feature}s in this {@link FeatureGroup} parallel
+   * one another and should thus be laid out side by side in pairs,
+   * `false` otherwise (and by default).
+   */
+  paired?: boolean;
 };

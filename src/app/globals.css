@@ -32,6 +32,11 @@
   /* Makes the page look like it lies on top of the footer */
   --shadow-page: 0 24px 48px -8px rgb(0 0 0 / 0.85);
 
+  /* Bumble's brand colors, used to depict its UI in the Bumble case study */
+  --color-bumble-yellow: #ffdb5a;
+  --color-bumble-blue: #1f98f9;
+  --color-bumble-green: #32d7b4;
+
   /* Moves the arrow on the homepage CTA */
   --animate-bob: bob 1.6s ease-in-out infinite;
 

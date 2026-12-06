@@ -1,0 +1,535 @@
+import { Info, Sparkles } from "lucide-react";
+import type {
+  AdditionalActivity,
+  Demo,
+  FeaturedActivity,
+  FeatureGroup,
+  Insight,
+  Picture,
+  SectionHeading,
+} from "@/app/work/types";
+import ExternalLink from "@/components/ExternalLink";
+import { CapabilityTable, SwapStatusDiagram } from "./illustrations";
+
+export const TITLE = "Bumble Rendezvous and Meet-Cute";
+
+export const SUBTITLE =
+  "Consent-first location swapping that brings the joy of serendipity back to dating";
+
+// Listed in the order in which a match would encounter them
+export const DEMOS: Demo[] = [
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
+    caption: "Ask a match to meet up right from your chat",
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
+    caption: "Agree to see each other on a map for 30 minutes",
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
+    caption: "Swipe right on someone nearby and ask to meet up",
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
+    caption: "See who wants to meet you IRL, even without Premium",
+  },
+];
+
+export const ROLE = "Sole UX Designer";
+
+export const PLATFORMS = "Mobile and Watch";
+
+export const TIMELINE = {
+  start: "2026-01",
+  end: "2026-03",
+  duration: "5 weeks",
+};
+
+export const CALLOUTS = {
+  disclaimer: {
+    heading: "Disclaimer",
+    icon: Info,
+    body: (
+      <>
+        <strong>
+          This is a concept project. It is not affiliated with or endorsed by
+          Bumble Inc.
+        </strong>{" "}
+        The opportunity, specifications, and analytics referenced below were
+        fabricated by faculty of Carnegie Mellon University&apos;s
+        Human-Computer Interaction Institute to simulate real-world practice.
+      </>
+    ),
+  },
+  aiUsage: {
+    heading: "AI Usage Statement",
+    icon: Sparkles,
+    body: "The people pictured in this project do not exist; their photos were generated using Google's Nano Banana. Everything else in this project is my own, original work and was created without the use of artificial intelligence.",
+  },
+  guidingQuestion: {
+    heading: "Guiding Question",
+    body: "How might we help people who actually like each other meet up IRL without revealing their exact locations to anyone else?",
+  },
+};
+
+export const INSTRUCTOR = {
+  name: "Meg Neumann",
+  href: "https://hcii.cmu.edu/people/meg-neumann",
+  title:
+    "Assistant Teaching Professor, Human-Computer Interaction Institute, Carnegie Mellon University",
+};
+
+export const FEATURED_ACTIVITIES = {
+  reframing: {
+    name: "Reframe the Challenge",
+    purpose: (
+      <>
+        <strong>Align</strong> the business goal and user needs
+      </>
+    ),
+  },
+  principles: {
+    name: "Establish Design Principles",
+    purpose: (
+      <>
+        Decide how to approach <strong>difficult trade-offs</strong> ahead of
+        time
+      </>
+    ),
+  },
+  outcomes: {
+    name: "Consider Every Outcome",
+    purpose: (
+      <>
+        Design the <strong>entire user experience</strong>, not just the happy
+        path
+      </>
+    ),
+  },
+  designSystem: {
+    name: "Replicate Bumble's Design System",
+    purpose: (
+      <>
+        <strong>Make everything feel native</strong> to an app that millions of
+        people already know
+      </>
+    ),
+  },
+} satisfies Record<string, FeaturedActivity>;
+
+export const HESITATIONS_CAPTION =
+  "My reframing focused on what keeps matches from meeting in person. (These quotes are illustrative, not from actual research participants.)";
+
+export const DESIGN_PRINCIPLES_CAPTION = (
+  <>
+    &ldquo;These are really well done.&rdquo; &mdash;{" "}
+    <ExternalLink kind="inline" href={INSTRUCTOR.href}>
+      {INSTRUCTOR.name}
+    </ExternalLink>
+    , {INSTRUCTOR.title}
+  </>
+);
+
+// Listed in the order in which a user would encounter them
+export const USER_FLOWS: Picture[] = [
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/user-flows/onboarding-and-settings.png",
+    alt: 'A flowchart titled "Onboarding and Settings" that shows how users grant location permission during onboarding and later toggle precise location and nearby visibility on the settings page.',
+    width: 981,
+    height: 492,
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/user-flows/sending-a-rendezvous-request.png",
+    alt: 'A flowchart titled "Sending a Rendezvous Request" that shows how users start a request from a notification or a chat, how non-Premium users are upsold, and how a sent request can be cancelled, declined, or left to expire.',
+    width: 1398,
+    height: 624,
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/user-flows/responding-to-a-rendezvous-request.png",
+    alt: 'A flowchart titled "Responding to a Rendezvous Request" that shows how users respond to a request from a notification, the Chats page, or the People page, and what happens when it\'s accepted, declined, cancelled, or left to expire.',
+    width: 1192,
+    height: 660,
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/user-flows/sending-a-meet-cute-request.png",
+    alt: 'A flowchart titled "Sending a Meet-Cute Request" that shows how users send a request from the People page, how non-Premium users are upsold, and how a basic swipe bypasses the request.',
+    width: 1023,
+    height: 436,
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/user-flows/responding-to-a-meet-cute-request.png",
+    alt: 'A flowchart titled "Responding to a Meet-Cute Request" that shows how users respond to a request from the Liked You page, with outcomes that depend on whether they have Premium.',
+    width: 964,
+    height: 504,
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/user-flows/swapping-locations.png",
+    alt: 'A flowchart titled "Swapping Locations" that shows how users view each other\'s locations from a persistent notification or any of four pages, and what the chat logs when a swap expires or either person stops it early.',
+    width: 1306,
+    height: 525,
+  },
+];
+
+export const USER_FLOWS_CAPTION =
+  "What if someone cancels or declines? What if only one user has Premium? What if two matches want to meet up with the same user at the same time?";
+
+export const PICTURES = {
+  componentsLockup: {
+    src: "/case-studies/rendezvous-and-meet-cute/components-lockup.png",
+    alt: "A collage of components in Bumble's style, including chat list items, filter chips, profile cards, colored banners, settings rows, tooltips, and a match modal.",
+    width: 1672,
+    height: 1080,
+    caption:
+      "Copying Bumble's look and feel accurately meant hand-crafting more than 30 components from scratch.",
+  },
+  receivedRendezvousRequest: {
+    src: "/case-studies/rendezvous-and-meet-cute/notifications/received-rendezvous-request.png",
+    alt: 'An Android notification from Bumble that reads "Jasmine wants to swap locations. Swaps last for 30 minutes. Either of you can stop the swap early at any time." It has Accept and Decline buttons.',
+    width: 570,
+    height: 228,
+  },
+  receivedMeetCuteRequest: {
+    src: "/case-studies/rendezvous-and-meet-cute/notifications/received-meet-cute-request.png",
+    alt: 'An Android notification from Bumble that reads "Someone new wants to meet you! Open the app to see who it is and arrange a meet-cute with them."',
+    width: 570,
+    height: 186,
+  },
+  swapActive: {
+    src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-active.png",
+    alt: 'An Android notification from Bumble that reads "You\'re swapping locations! Jasmine can see where you are. Time remaining: 29:59." It has View map and Stop swapping buttons.',
+    width: 570,
+    height: 228,
+    caption: "During a swap",
+  },
+  swapEndedEarly: {
+    src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-ended-early.png",
+    alt: 'An Android notification from Bumble that reads "Location swap ended early. Jasmine stopped swapping locations with you."',
+    width: 570,
+    height: 186,
+    caption: "If a swap ends early",
+  },
+  almostThereCheckWatch: {
+    src: "/case-studies/rendezvous-and-meet-cute/notifications/almost-there-check-watch.png",
+    alt: 'An Android notification from Bumble that reads "You\'re almost there! Need help finding Jasmine? Check the Bumble app on your Pixel Watch 4!"',
+    width: 570,
+    height: 186,
+  },
+  nearbyUpsell: {
+    src: "/case-studies/rendezvous-and-meet-cute/notifications/nearby-upsell.png",
+    alt: 'An Android notification from Bumble that reads "Jasmine is nearby! Arrange a rendezvous with Premium."',
+    width: 570,
+    height: 156,
+  },
+} satisfies Record<string, Picture>;
+
+export const ADDITIONAL_ACTIVITIES: AdditionalActivity[] = [
+  { name: "Data analytics" },
+  { name: "Micro-interaction design" },
+  { name: "Motion design" },
+  { name: "Interactive prototyping" },
+];
+
+export const INSIGHTS = {
+  mutualInterest: {
+    headline: "Location sharing features should build on mutual interest.",
+    details: (
+      <>
+        Bumble&apos;s user retention data suggests that{" "}
+        <strong>
+          previous proximity features fell short in part because they cast a
+          wide net
+        </strong>{" "}
+        when disclosing users&apos; precise locations instead of focusing on
+        matches who share a mutual interest in meeting IRL.
+      </>
+    ),
+  },
+  nextRung: {
+    headline: "Meeting up is the next rung on a ladder users already climb.",
+    details: (
+      <>
+        Matches interact in ways that reflect increasing levels of trust.
+        Texting comes first, then voice calls, then video calls.{" "}
+        <strong>Meeting in person is the natural next step</strong>, so the
+        entry point for IRL encounters should live right next to the entry
+        points for virtual ones.
+      </>
+    ),
+  },
+  chanceEncounters: {
+    headline: "Swiping sacrifices the magic of a chance encounter.",
+    details:
+      "Dating apps make it easy to find potential partners, but turning a match into a meeting can take a lot of time and effort. Learning that a match is nearby can simulate the spontaneity of randomly running into a love interest.",
+  },
+} satisfies Record<string, Insight>;
+
+export const RETENTION_CAPTION =
+  "According to data provided at the start of the project, the user retention rates for two earlier proximity features fell by about two-thirds in just six months.";
+
+export const CONNECTION_STAIRCASE_CAPTION =
+  "Each way to connect with a match is a little more intimate than the one that precedes it.";
+
+export const WATCH_DEMOS: Demo[] = [
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
+    caption: "Sending a Rendezvous request",
+  },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
+    caption: "Responding to a Rendezvous request",
+  },
+];
+
+export const FEATURE_GROUPS: FeatureGroup[] = [
+  {
+    heading: { id: "ask-to-swap-locations", label: "Ask to Swap Locations" },
+    features: [
+      {
+        eyebrow: "Rendezvous",
+        headline: "Meet Up With Current Matches",
+        description: (
+          <>
+            The new Rendezvous button{" "}
+            <strong>
+              only appears when a match is nearby, exactly when it&apos;s
+              actionable
+            </strong>
+            . Requests appear in the conversations themselves because asking to
+            meet up happens there already.
+          </>
+        ),
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
+            device: "phone",
+          },
+        ],
+      },
+      {
+        eyebrow: "Meet-Cute",
+        headline: "Meet Up With Potential Matches",
+        description: (
+          <>
+            The new Meet-Cute button looks and works like the ones for
+            Compliments and SuperSwipes, so it{" "}
+            <strong>
+              builds on a design pattern that users already recognize
+            </strong>
+            . Plus, its confirmation modal clarifies that requesting a Meet-Cute
+            also means swiping right to ensure that users understand exactly
+            what&apos;s going on.
+          </>
+        ),
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
+            device: "phone",
+          },
+        ],
+      },
+    ],
+    paired: true,
+  },
+  {
+    heading: { id: "answer-in-a-heartbeat", label: "Answer in a Heartbeat" },
+    features: [
+      {
+        eyebrow: "Rendezvous",
+        headline: "Requests You Can't Miss",
+        description: (
+          <>
+            Receiving a Rendezvous request means that someone is ready to meet
+            you right now, which is both time-sensitive and exciting.
+            That&apos;s why active requests are shown in multiple places
+            throughout the app and appear in Bumble&apos;s secondary blue so
+            that they <strong>immediately grab users&apos; attention</strong>.
+          </>
+        ),
+        media: [
+          { kind: "picture", picture: PICTURES.receivedRendezvousRequest },
+          {
+            kind: "video",
+            src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
+            device: "phone",
+          },
+        ],
+      },
+      {
+        eyebrow: "Meet-Cute",
+        headline: "Requests That Skip the Paywall",
+        description:
+          "Normally, only Premium users can see who has liked them, but Meet-Cutes don't work unless you can see who sent them. Letting every Meet-Cute through the paywall circumvents this issue without reducing the value of Premium because it makes the ability to send Meet-Cutes even more powerful.",
+        media: [
+          { kind: "picture", picture: PICTURES.receivedMeetCuteRequest },
+          {
+            kind: "video",
+            src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
+            device: "phone",
+          },
+        ],
+      },
+    ],
+    paired: true,
+  },
+  {
+    heading: {
+      id: "stay-on-top-of-every-swap",
+      label: "Stay on Top of Every Swap",
+    },
+    features: [
+      {
+        headline: "Persistent Notifications",
+        // TODO: confirm "its visibility should always be visible" is intended
+        description: (
+          <>
+            Precise location data is intimate, so its visibility should always
+            be visible. Persistent notifications{" "}
+            <strong>keep active swaps in view</strong> and empower either person
+            to stop a swap at any time.
+          </>
+        ),
+        media: [
+          {
+            kind: "labeled-pictures",
+            pictures: [PICTURES.swapActive, PICTURES.swapEndedEarly],
+          },
+        ],
+      },
+      {
+        headline: "Swap Statuses",
+        description: (
+          <>
+            Whether a match is nearby, a Rendezvous request is pending, or a
+            Meet-Cute is underway,{" "}
+            <strong>
+              every stage of a location swap has its own consistent color and
+              wording
+            </strong>{" "}
+            that are easy to grasp at a glance. Chat histories also log how each
+            request turned out, a useful touch inspired by the alerts that
+            Snapchat displays when someone screenshots a snap.
+          </>
+        ),
+        media: [{ kind: "illustration", illustration: <SwapStatusDiagram /> }],
+      },
+    ],
+  },
+  {
+    heading: {
+      id: "meet-up-from-your-wrist",
+      label: "Meet Up From Your Wrist",
+    },
+    features: [
+      {
+        headline: "Ask and Answer",
+        description: (
+          <>
+            Location swaps are time-sensitive and likely to be sought while out
+            and about, so you can{" "}
+            <strong>
+              send, cancel, and respond to Rendezvous requests in the new Bumble
+              smartwatch app
+            </strong>
+            . Meet-Cute requests remain exclusive to phones, though, since
+            discovering someone new deserves a larger screen.
+          </>
+        ),
+        media: [
+          { kind: "video-carousel", demos: WATCH_DEMOS, device: "watch" },
+        ],
+      },
+      {
+        headline: "Close the Distance",
+        description: (
+          <>
+            Maps make it easy to get to the right venue, but can&apos;t help
+            with finding the right person in a crowd. The new Bumble smartwatch
+            app{" "}
+            <strong>
+              guides you directly to your match so you don&apos;t have to
+              navigate the last few hundred feet while fussing with your phone.
+            </strong>
+          </>
+        ),
+        media: [
+          { kind: "picture", picture: PICTURES.almostThereCheckWatch },
+          {
+            kind: "video",
+            src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
+            device: "watch",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    heading: {
+      id: "responsible-service-design",
+      label: "Responsible Service Design",
+    },
+    features: [
+      {
+        headline: "Paywall Proposals, Not Participation",
+        description: (
+          <>
+            Only subscribers can send requests, but{" "}
+            <strong>anyone can receive and respond to one</strong>. That makes
+            Premium more valuable without making it more privileged, since
+            access to other users&apos; precise locations is gated not by a
+            paywall, but by mutual consent.
+          </>
+        ),
+        media: [{ kind: "illustration", illustration: <CapabilityTable /> }],
+      },
+      {
+        headline: "Upsell in Context",
+        description: (
+          <>
+            Free users are invited to upgrade{" "}
+            <strong>
+              at the exact moments in which the power to initiate a Rendezvous
+              or Meet-Cute would be the most compelling
+            </strong>
+            : when one of their matches is nearby and when they tap to ask for a
+            swap. Being on the receiving end is also an effective sales pitch
+            since every request a free user gets shows off what asking could do
+            for them.
+          </>
+        ),
+        media: [
+          { kind: "picture", picture: PICTURES.nearbyUpsell },
+          {
+            kind: "video",
+            src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",
+            device: "phone",
+          },
+        ],
+      },
+    ],
+  },
+];
+
+export const SECTION_HEADINGS = {
+  opportunity: { id: "opportunity", label: "The Opportunity" },
+  approach: { id: "approach", label: "My Approach" },
+  insights: { id: "insights", label: "Key Insights" },
+  solution: {
+    id: "solution",
+    label: "My Solution",
+    subheadings: FEATURE_GROUPS.map(({ heading }) => heading),
+  },
+  reception: { id: "reception", label: "Reception" },
+} satisfies Record<string, SectionHeading>;
+
+export const FEATURED_INSTRUCTOR_TESTIMONIAL =
+  "This project demonstrates a high-quality, highly consistent body of work with unusually deep end-to-end systems thinking.";
+
+export const INSTRUCTOR_TESTIMONIALS = [
+  "[The designs] show a mature ability to reason about how a feature impacts the full product ecosystem, not just individual screens.",
+  "No other student, for example, is telling me the differences in different types of notifications in Android's system, in terms of how long they persist.",
+  "[The project] overall was extremely well thought-through and beautifully executed.",
+  "You should feel very proud of what you've produced here.",
+];

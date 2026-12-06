@@ -1,13 +1,17 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
 import Logo from "@/components/Logo";
 import { ClientLogo, Figure, Paragraph } from "./atoms";
+import { DeviceVideoCarousel } from "./carousels";
 import type {
+  AdditionalActivity,
   Client,
   Feature,
-  FeaturedResearchMethod,
+  FeaturedActivity,
+  FeatureGroup,
+  FeatureMedia,
   Heading,
   Insight,
   SectionHeading,
@@ -66,20 +70,42 @@ const CaseStudySummaryItem = ({
   </div>
 );
 
-export type CaseStudySummaryProps = {
+export type CaseStudySummaryProps = (
+  | {
+      /**
+       * The {@link TeamMember}s who worked on the project/product presented
+       * in this case study, in the order in which they are to be listed.
+       * Omitted iff the `role` is specified instead.
+       *
+       * Note: The first {@link TeamMember} should always be me!
+       */
+      team: TeamMember[];
+
+      role?: never; // inherits doc comment from other branch
+    }
+  | {
+      team?: never; // inherits doc comment from other branch
+
+      /**
+       * The role that I held as the sole contributor to the project/product
+       * presented in this case study. Omitted iff the `team` is specified
+       * instead.
+       */
+      role: string;
+    }
+) & {
   /**
-   * The {@link TeamMember}s who worked on the project/product presented
-   * in this case study, in the order in which they are to be listed.
-   *
-   * Note: The first {@link TeamMember} should always be me!
+   * The {@link Client} for which the project/product presented in
+   * this case study was conducted/created. Omitted if there was none.
    */
-  team: TeamMember[];
+  client?: Client;
 
   /**
-   * The {@link Client} for which the project/product
-   * presented in this case study was conducted/created.
+   * The platforms for which the project/product presented in this case
+   * study was designed (e.g., "Mobile and Watch"). Omitted if the platforms
+   * need not be specified.
    */
-  client: Client;
+  platforms?: string;
 
   /**
    * The span of time over which the project/product
@@ -97,13 +123,20 @@ export type CaseStudySummaryProps = {
      * project/product presented in this case study ended.
      */
     end: string;
+
+    /**
+     * The total amount of time (e.g., "5 weeks") spent working on the
+     * project/product presented in this case study, to be displayed after
+     * the `start` and `end` in parentheses. Omitted if it need not be stated.
+     */
+    duration?: string;
   };
 
   /**
-   * A summary of what the project/product presented
-   * in this case study ultimately achieved.
+   * A summary of what the project/product presented in this
+   * case study ultimately achieved. Omitted if there is none.
    */
-  outcome: ReactNode;
+  outcome?: ReactNode;
 
   /**
    * Classes for the container `<dl>` of this {@link CaseStudySummary}.
@@ -112,71 +145,92 @@ export type CaseStudySummaryProps = {
 };
 
 /**
- * Renders the following basic information about a case study: its `team`,
- * its {@link Client}, its `timeline`, and its `outcome`. On wide viewports,
- * the `team` appears in its own column to the left of the other information;
- * on narrow ones, all of the information appears in a single column and in
- * the order established above.
+ * Renders the following basic information about a case study: its `team`
+ * (or my `role`), its {@link Client}, its `platforms`, its `timeline`, and its
+ * `outcome` (each when specified). On wide viewports, a `team` appears in its
+ * own column to the left of the other information, and in its absence, all of
+ * the information appears in a single row. On narrow viewports, all of the
+ * information appears in a single column and in the order established above.
  */
 export const CaseStudySummary = ({
   team,
+  role,
   client,
-  timeline: { start, end },
+  platforms,
+  timeline: { start, end, duration },
   outcome,
   className,
 }: CaseStudySummaryProps) => (
   <dl
     className={twMerge(
-      "grid gap-x-10 gap-y-8 md:grid-cols-2 md:grid-rows-[auto_auto_1fr]",
+      "grid gap-x-10 gap-y-8",
+      team
+        ? "md:grid-cols-2 md:grid-rows-[auto_auto_1fr]"
+        : "sm:auto-cols-fr sm:grid-flow-col",
       className,
     )}
   >
-    <CaseStudySummaryItem label="Team" className="md:row-span-3">
-      <ul className="flex flex-col gap-4">
-        {team.map(({ name, href, role, portrait }, i) => (
-          <li
-            key={href}
-            className={twMerge(
-              "flex items-center gap-4",
-              i === 0 && "font-bold",
-            )}
-          >
-            <div className="avatar">
-              <div className="mask size-12 mask-squircle">
-                <Image src={portrait} alt="" width={48} height={48} />
+    {team ? (
+      <CaseStudySummaryItem label="Team" className="md:row-span-3">
+        <ul className="flex flex-col gap-4">
+          {team.map(({ name, href, role: memberRole, portrait }, i) => (
+            <li
+              key={href}
+              className={twMerge(
+                "flex items-center gap-4",
+                i === 0 && "font-bold",
+              )}
+            >
+              <div className="avatar">
+                <div className="mask size-12 mask-squircle">
+                  <Image src={portrait} alt="" width={48} height={48} />
+                </div>
               </div>
-            </div>
-            <div className="flex min-w-0 flex-col gap-0.5">
-              <span>
-                <ExternalLink kind="underline" href={href}>
-                  {name}
-                </ExternalLink>
-              </span>
-              <span
-                className={twMerge("text-sm", i > 0 && "text-base-content/70")}
-              >
-                {role}
-              </span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </CaseStudySummaryItem>
-    <CaseStudySummaryItem label="Client">
-      <div className="flex items-center gap-3">
-        <ClientLogo client={client} />
-        <ExternalLink kind="underline" href={client.href}>
-          {client.name}
-        </ExternalLink>
-      </div>
-    </CaseStudySummaryItem>
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <span>
+                  <ExternalLink kind="underline" href={href}>
+                    {name}
+                  </ExternalLink>
+                </span>
+                <span
+                  className={twMerge(
+                    "text-sm",
+                    i > 0 && "text-base-content/70",
+                  )}
+                >
+                  {memberRole}
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </CaseStudySummaryItem>
+    ) : (
+      <CaseStudySummaryItem label="Role">{role}</CaseStudySummaryItem>
+    )}
+    {client && (
+      <CaseStudySummaryItem label="Client">
+        <div className="flex items-center gap-3">
+          <ClientLogo client={client} />
+          <ExternalLink kind="underline" href={client.href}>
+            {client.name}
+          </ExternalLink>
+        </div>
+      </CaseStudySummaryItem>
+    )}
+    {platforms && (
+      <CaseStudySummaryItem label="Platforms">{platforms}</CaseStudySummaryItem>
+    )}
     <CaseStudySummaryItem label="Timeline">
       <span className="tabular-nums">
         <time dateTime={start}>{start}</time> to{" "}
         <time dateTime={end}>{end}</time>
       </span>
+      {duration && <span className="text-base-content/60"> ({duration})</span>}
     </CaseStudySummaryItem>
-    <CaseStudySummaryItem label="Outcome">{outcome}</CaseStudySummaryItem>
+    {outcome && (
+      <CaseStudySummaryItem label="Outcome">{outcome}</CaseStudySummaryItem>
+    )}
   </dl>
 );
 
@@ -264,45 +318,44 @@ export const Subsection = ({
   </section>
 );
 
-export type ResearchMethodAccordionItemProps = {
+export type ActivityAccordionItemProps = {
   /**
-   * The {@link FeaturedResearchMethod} to be rendered
-   * in this {@link ResearchMethodAccordionItem}.
+   * The {@link FeaturedActivity} to be rendered
+   * in this {@link ActivityAccordionItem}.
    */
-  method: FeaturedResearchMethod;
+  activity: FeaturedActivity;
 
   /**
-   * `true` if this {@link ResearchMethodAccordionItem} should
+   * `true` if this {@link ActivityAccordionItem} should
    * start out open, `false` otherwise (and by default).
    */
   open?: boolean;
 
   /**
-   * The content that should appear below the `method.purpose`
-   * of this {@link ResearchMethodAccordionItem} while it is open.
+   * The content that should appear below the `activity.purpose`
+   * of this {@link ActivityAccordionItem} while it is open.
    */
   children: ReactNode;
 };
 
 /**
- * Renders the specified {@link FeaturedResearchMethod} as an item in an
- * accordion. Opening a `ResearchMethodAccordionItem` reveals its content,
- * which always begins with the `purpose` of the {@link FeaturedResearchMethod},
- * and closes whichever other `ResearchMethodAccordionItem` on the page was
- * already open, if any.
+ * Renders the specified {@link FeaturedActivity} as an item in an accordion.
+ * Opening an `ActivityAccordionItem` reveals its content, which always begins
+ * with the `purpose` of the {@link FeaturedActivity}, and closes whichever
+ * other `ActivityAccordionItem` on the page was already open, if any.
  *
  * Note: This component is a daisyUI `join-item`, so
  * its direct parent must supply `join join-vertical`.
  */
-export const ResearchMethodAccordionItem = ({
-  method: { name, purpose },
+export const ActivityAccordionItem = ({
+  activity: { name, purpose },
   open = false,
   children,
-}: ResearchMethodAccordionItemProps) => (
+}: ActivityAccordionItemProps) => (
   // When two or more `<details>` have the same `name`,
   // only one of them can be `open` at a time
   <details
-    name="research-methods"
+    name="activities"
     open={open}
     className="collapse-arrow collapse join-item border border-base-content/10 bg-base-200"
   >
@@ -316,6 +369,49 @@ export const ResearchMethodAccordionItem = ({
       </div>
     </div>
   </details>
+);
+
+export type AdditionalActivitiesProps = {
+  /**
+   * The {@link AdditionalActivity}s to be listed in this
+   * {@link AdditionalActivities}, in the order in which they are to appear.
+   */
+  activities: AdditionalActivity[];
+
+  /**
+   * The text of the heading above the list
+   * (e.g., "Additional Research Activities").
+   */
+  heading: string;
+};
+
+/**
+ * Renders the specified `heading` above a list of the specified
+ * {@link AdditionalActivity}s. Each one appears as a button that links to
+ * its explainer if it has an `href`, or as a plain badge otherwise.
+ */
+export const AdditionalActivities = ({
+  activities,
+  heading,
+}: AdditionalActivitiesProps) => (
+  <div className="flex flex-col gap-3">
+    <h3 className="text-xs font-bold tracking-widest text-base-content/50 uppercase">
+      {heading}
+    </h3>
+    <ul className="flex flex-wrap gap-2">
+      {activities.map(({ name, href }) => (
+        <li key={name}>
+          {href ? (
+            <ExternalLink kind="button" href={href}>
+              {name}
+            </ExternalLink>
+          ) : (
+            <span className="badge badge-soft text-sm badge-lg">{name}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
 export type InsightHeroProps = {
@@ -342,35 +438,221 @@ export const InsightHero = ({
   </div>
 );
 
+/**
+ * Determines whether the specified {@link FeatureMedia} depicts
+ * a phone or watch (and is thus taller than it is wide).
+ * @param media the {@link FeatureMedia} to be checked
+ * @returns `true` if the `media` depicts a phone or watch, `false` otherwise
+ */
+const isPortrait = (media: FeatureMedia): boolean =>
+  (media.kind === "video" || media.kind === "video-carousel") &&
+  (media.device ?? "window") !== "window";
+
+/**
+ * Renders the specified {@link FeatureMedia}.
+ * @param media the {@link FeatureMedia} to be rendered
+ * @param label a short description of the {@link Feature} to which
+ *              the `media` belongs; exposed to ATs as the label of
+ *              a video
+ * @returns the rendered media
+ */
+const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
+  switch (media.kind) {
+    case "video":
+      return (
+        <LoopingVideo
+          src={media.src}
+          label={label}
+          device={media.device}
+          className={isPortrait(media) ? "w-full max-w-80" : undefined}
+        />
+      );
+    case "video-carousel":
+      return (
+        <DeviceVideoCarousel
+          demos={media.demos}
+          device={media.device}
+          className="w-full"
+        />
+      );
+    case "picture":
+      return (
+        <Figure
+          picture={media.picture}
+          sizes="(min-width: 400px) 320px, 100vw"
+          className="mx-auto max-w-xs"
+        />
+      );
+    case "labeled-pictures":
+      return (
+        <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
+          {media.pictures.map(({ src, alt, width, height, caption }) => (
+            <figure key={src} className="flex flex-col gap-3">
+              <figcaption className="text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim">
+                {caption}
+              </figcaption>
+              <Image
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                sizes="(min-width: 432px) 384px, 100vw"
+                className="h-auto w-full"
+              />
+            </figure>
+          ))}
+        </div>
+      );
+    case "illustration":
+      return media.illustration;
+  }
+};
+
 export type FeatureShowcaseProps = {
   /**
    * The {@link Feature} to be rendered in this {@link FeatureShowcase}.
    */
   feature: Feature;
+
+  /**
+   * `true` if this {@link FeatureShowcase} is one of a pair laid out side by
+   * side in a parent grid, `false` otherwise (and by default). If `true`,
+   * this {@link FeatureShowcase} spans one row of that grid for its copy and
+   * one for each of its media, so that those items line up with their
+   * counterparts in the other {@link FeatureShowcase} in the pair.
+   */
+  paired?: boolean;
+
+  /**
+   * `true` if any portrait media (i.e., recordings of phones or watches)
+   * should appear to the left of (rather than to the right of) the rest of
+   * this {@link FeatureShowcase} on wide viewports, `false` otherwise (and by
+   * default). Ignored if this {@link FeatureShowcase} is `paired`.
+   */
+  reversed?: boolean;
 };
 
 /**
- * Renders the specified {@link Feature}.
+ * Renders the specified {@link Feature}, preceded by its `eyebrow` (if any).
+ * Unless this component is `paired`, its layout depends on its media: portrait
+ * media (i.e., recordings of phones or watches) sit beside the rest of its
+ * content (and beneath it on narrow viewports), whereas all other media sit
+ * beneath its copy.
  *
  * Note: This component renders the {@link Feature.headline} as an
  * `<h4>` and as such should be placed within a {@link Subsection}.
  */
 export const FeatureShowcase = ({
-  feature: { headline, description, media },
-}: FeatureShowcaseProps) => (
-  <article className="flex flex-col gap-4">
+  feature: { eyebrow, headline, description, media },
+  paired = false,
+  reversed = false,
+}: FeatureShowcaseProps) => {
+  const copy = (
     <div className="flex flex-col gap-3">
-      <h4 className="text-lg leading-snug font-semibold">{headline}</h4>
+      <h4 className="text-lg leading-snug font-semibold">
+        {eyebrow && (
+          <>
+            <span className="mb-1 block text-xs font-bold tracking-widest text-primary uppercase">
+              {eyebrow}
+            </span>
+            {/* Separates the eyebrow from the headline for screen readers */}
+            <span className="sr-only">: </span>
+          </>
+        )}
+        {headline}
+      </h4>
       <Paragraph>{description}</Paragraph>
     </div>
-    {media.kind === "video" ? (
-      <LoopingVideo src={media.src} label={headline} />
+  );
+
+  if (paired) {
+    return (
+      // `grid-rows-subgrid` so that each item lines up with its
+      // counterpart in the other `FeatureShowcase` in the pair
+      <article
+        className="grid grid-rows-subgrid gap-y-6"
+        style={{ gridRow: `span ${1 + media.length}` }}
+      >
+        {copy}
+        {media.map((item, i) => (
+          <div key={i} className="flex items-center justify-center">
+            {renderMedia(item, headline)}
+          </div>
+        ))}
+      </article>
+    );
+  }
+
+  if (!media.some(isPortrait)) {
+    return (
+      <article className="flex flex-col gap-4">
+        {copy}
+        {media.map((item, i) => (
+          <Fragment key={i}>{renderMedia(item, headline)}</Fragment>
+        ))}
+      </article>
+    );
+  }
+
+  return (
+    <article className="grid items-center gap-x-10 gap-y-6 sm:grid-cols-2">
+      <div className="flex flex-col gap-6">
+        {copy}
+        {media
+          .filter((item) => !isPortrait(item))
+          .map((item, i) => (
+            <Fragment key={i}>{renderMedia(item, headline)}</Fragment>
+          ))}
+      </div>
+      <div
+        className={twMerge(
+          "flex flex-col items-center gap-6",
+          reversed && "sm:order-first",
+        )}
+      >
+        {media.filter(isPortrait).map((item, i) => (
+          <Fragment key={i}>{renderMedia(item, headline)}</Fragment>
+        ))}
+      </div>
+    </article>
+  );
+};
+
+export type FeatureGroupShowcaseProps = {
+  /**
+   * The {@link FeatureGroup} to be rendered
+   * in this {@link FeatureGroupShowcase}.
+   */
+  group: FeatureGroup;
+};
+
+/**
+ * Renders the specified {@link FeatureGroup} as a {@link Subsection} that
+ * contains a {@link FeatureShowcase} for each of its {@link Feature}s. If the
+ * {@link FeatureGroup} is `paired`, its {@link Feature}s are laid out side by
+ * side in pairs (except on narrow viewports); otherwise, they're stacked, and
+ * any portrait media alternate between their right and left sides.
+ */
+export const FeatureGroupShowcase = ({
+  group: { heading, features, paired = false },
+}: FeatureGroupShowcaseProps) => (
+  <Subsection heading={heading}>
+    {paired ? (
+      // The `FeatureShowcase`s' own `gap-y-*` overrides this
+      // one, which thus only applies between them when stacked
+      <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
+        {features.map((feature) => (
+          <FeatureShowcase key={feature.headline} feature={feature} paired />
+        ))}
+      </div>
     ) : (
-      <Figure
-        picture={media.picture}
-        sizes="(min-width: 400px) 320px, 100vw"
-        className="mx-auto max-w-xs"
-      />
+      features.map((feature, i) => (
+        <FeatureShowcase
+          key={feature.headline}
+          feature={feature}
+          reversed={i % 2 === 1}
+        />
+      ))
     )}
-  </article>
+  </Subsection>
 );

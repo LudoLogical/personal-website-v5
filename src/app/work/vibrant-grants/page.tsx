@@ -10,12 +10,12 @@ import {
 import { PhotoCarousel, VideoCarousel } from "@/app/work/carousels";
 import { TableOfContents } from "@/app/work/menus";
 import {
+  ActivityAccordionItem,
+  AdditionalActivities,
   CaseStudySummary,
-  FeatureShowcase,
+  FeatureGroupShowcase,
   InsightHero,
-  ResearchMethodAccordionItem,
   Section,
-  Subsection,
 } from "@/app/work/sections";
 import ExternalLink from "@/components/ExternalLink";
 import {
@@ -166,8 +166,8 @@ const VibrantGrants = () => (
             <StakeholderDiagram className="mx-auto max-w-80" />
 
             <div className="join join-vertical [--radius-field:var(--radius-box)]">
-              <ResearchMethodAccordionItem
-                method={FEATURED_RESEARCH_METHODS.systemMapping}
+              <ActivityAccordionItem
+                activity={FEATURED_RESEARCH_METHODS.systemMapping}
                 open
               >
                 <div className="grid gap-6 sm:grid-cols-2">
@@ -180,19 +180,19 @@ const VibrantGrants = () => (
                     sizes={HALF_WIDTH_SIZES}
                   />
                 </div>
-              </ResearchMethodAccordionItem>
+              </ActivityAccordionItem>
 
-              <ResearchMethodAccordionItem
-                method={FEATURED_RESEARCH_METHODS.fieldWorkAndSSIs}
+              <ActivityAccordionItem
+                activity={FEATURED_RESEARCH_METHODS.fieldWorkAndSSIs}
               >
                 <PhotoCarousel
                   photos={CLIENT_NON_PROFIT_PHOTOS}
                   className="mx-auto w-full max-w-xl"
                 />
-              </ResearchMethodAccordionItem>
+              </ActivityAccordionItem>
 
-              <ResearchMethodAccordionItem
-                method={
+              <ActivityAccordionItem
+                activity={
                   FEATURED_RESEARCH_METHODS.cardSortingAndUsabilityTesting
                 }
               >
@@ -213,23 +213,13 @@ const VibrantGrants = () => (
                     imageClassName="self-end"
                   />
                 </div>
-              </ResearchMethodAccordionItem>
+              </ActivityAccordionItem>
             </div>
 
-            <div className="flex flex-col gap-3">
-              <h3 className="text-xs font-bold tracking-widest text-base-content/50 uppercase">
-                Additional Research Activities
-              </h3>
-              <ul className="flex flex-wrap gap-2">
-                {ADDITIONAL_RESEARCH_METHODS.map(({ name, href }) => (
-                  <li key={href}>
-                    <ExternalLink kind="button" href={href}>
-                      {name}
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <AdditionalActivities
+              activities={ADDITIONAL_RESEARCH_METHODS}
+              heading="Additional Research Activities"
+            />
           </div>
         </Section>
 
@@ -270,12 +260,8 @@ const VibrantGrants = () => (
             </Paragraph>
 
             <div className="flex flex-col gap-12">
-              {FEATURE_GROUPS.map(({ heading, features }) => (
-                <Subsection key={heading.id} heading={heading}>
-                  {features.map((feature) => (
-                    <FeatureShowcase key={feature.headline} feature={feature} />
-                  ))}
-                </Subsection>
+              {FEATURE_GROUPS.map((group) => (
+                <FeatureGroupShowcase key={group.heading.id} group={group} />
               ))}
             </div>
           </div>

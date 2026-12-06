@@ -1,9 +1,9 @@
 import { ChartColumn, HandCoins, Sprout } from "lucide-react";
 import type {
-  AdditionalResearchMethod,
+  AdditionalActivity,
   Client,
   Demo,
-  FeaturedResearchMethod,
+  FeaturedActivity,
   FeatureGroup,
   Insight,
   LinkCaptionedPicture,
@@ -149,7 +149,7 @@ export const FEATURED_RESEARCH_METHODS = {
       </>
     ),
   },
-} satisfies Record<string, FeaturedResearchMethod>;
+} satisfies Record<string, FeaturedActivity>;
 
 export const PICTURES = {
   nsrTeam: {
@@ -284,7 +284,7 @@ export const CLIENT_NON_PROFIT_PHOTOS: LinkCaptionedPicture[] = [
   },
 ];
 
-export const ADDITIONAL_RESEARCH_METHODS: AdditionalResearchMethod[] = [
+export const ADDITIONAL_RESEARCH_METHODS: AdditionalActivity[] = [
   {
     name: "Directed storytelling",
     href: "https://www.youtube.com/watch?v=x8OJd4tpMoM",
@@ -372,7 +372,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             extraction workload.
           </>
         ),
-        media: { kind: "picture", picture: PICTURES.ingestionMechanism },
+        media: [{ kind: "picture", picture: PICTURES.ingestionMechanism }],
       },
       {
         headline: "Holistic Relevance Assessments",
@@ -383,10 +383,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             factors and features 21 fine-tunable hyperparameters.
           </>
         ),
-        media: {
-          kind: "video",
-          src: "/case-studies/vibrant-grants/demos/search.webm",
-        },
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/vibrant-grants/demos/search.webm",
+          },
+        ],
       },
     ],
   },
@@ -405,10 +407,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             that users supply to it.
           </>
         ),
-        media: {
-          kind: "video",
-          src: "/case-studies/vibrant-grants/demos/sources.webm",
-        },
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/vibrant-grants/demos/sources.webm",
+          },
+        ],
       },
       {
         headline: "Generate Step-by-Step Guidance",
@@ -423,10 +427,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             grantees.
           </>
         ),
-        media: {
-          kind: "video",
-          src: "/case-studies/vibrant-grants/demos/analysis.webm",
-        },
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/vibrant-grants/demos/analysis.webm",
+          },
+        ],
       },
       {
         headline: "Leave the Writing to the Experts",
@@ -442,10 +448,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             , so we deliberately chose not to.
           </>
         ),
-        media: {
-          kind: "video",
-          src: "/case-studies/vibrant-grants/demos/no-writing.webm",
-        },
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/vibrant-grants/demos/no-writing.webm",
+          },
+        ],
       },
     ],
   },
@@ -469,10 +477,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             that better aligns with how non-profit leaders actually think.
           </>
         ),
-        media: {
-          kind: "video",
-          src: "/case-studies/vibrant-grants/demos/conversation.webm",
-        },
+        media: [
+          {
+            kind: "video",
+            src: "/case-studies/vibrant-grants/demos/conversation.webm",
+          },
+        ],
       },
     ],
   },

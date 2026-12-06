@@ -1,7 +1,7 @@
 "use client";
 
 import { Pause, Play, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { twMerge } from "tailwind-merge";
 import useEveryAnimationFrame from "@/hooks/useEveryAnimationFrame";
 import {
@@ -16,12 +16,100 @@ import {
   useConditionalPlayback,
   usePlaybackState,
 } from "./playback";
+import type { Device } from "./types";
 
 /**
  * The classes shared by every `mockup-window` in which videos are framed.
  */
 export const WINDOW_CLASS_NAMES =
   "mockup-window border border-base-content/10 bg-base-200 shadow-lg";
+
+/**
+ * The classes for the frame of each {@link Device} (`frame`) and for the
+ * element within that frame which its content fills (`screen`).
+ */
+const FRAME_CLASS_NAMES: Record<Device, { frame: string; screen: string }> = {
+  window: { frame: WINDOW_CLASS_NAMES, screen: "aspect-16/10" },
+  // daisyUI sizes the phone's corners in px for its 462px maximum width, so
+  // they're overridden with % radii (horizontal/vertical) that scale with it.
+  // Its screen dictates its aspect ratio so recordings fill it exactly.
+  phone: {
+    frame: "mockup-phone aspect-auto rounded-[14%/6.5%] [corner-shape:round]",
+    screen:
+      "mockup-phone-display aspect-[616/1336] h-auto rounded-[11%/5.1%] [corner-shape:round]",
+  },
+  // Recordings made on a watch depict the watch itself on a black background
+  watch: {
+    frame: "overflow-hidden rounded-box bg-black",
+    screen: "aspect-[1098/1598]",
+  },
+};
+
+export type DeviceFrameProps = {
+  /**
+   * The {@link Device} whose frame is to be rendered.
+   */
+  device: Device;
+
+  /**
+   * `true` if this {@link DeviceFrame} should be accompanied by a
+   * {@link ProgressTrack} that depicts its `--playback-progress`,
+   * `false` otherwise (and by default).
+   */
+  tracked?: boolean;
+
+  /**
+   * A ref to be applied to the container `<div>` of this {@link DeviceFrame}.
+   */
+  ref?: Ref<HTMLDivElement>;
+
+  /**
+   * Classes for the container `<div>` of this {@link DeviceFrame}.
+   * Used to set its width (which determines its height).
+   */
+  className?: string;
+
+  /**
+   * The content of the screen of this {@link DeviceFrame} (e.g., a video),
+   * which should fill it. The screen is the containing block for any
+   * absolutely positioned content.
+   */
+  children: ReactNode;
+};
+
+/**
+ * Renders the specified `children` in the screen of the frame of
+ * the specified {@link Device}: a `mockup-window` for a window, a
+ * `mockup-phone` (without a camera, which recordings already depict)
+ * for a phone, and a black box with rounded corners for a watch.
+ *
+ * If the frame is `tracked`, its {@link ProgressTrack} spans the bottom
+ * of a window or sits beneath any other {@link Device}.
+ */
+export const DeviceFrame = ({
+  device,
+  tracked = false,
+  ref,
+  className,
+  children,
+}: DeviceFrameProps) => {
+  const isWindow = device === "window";
+  const progressTrack = tracked && (
+    <ProgressTrack active className={isWindow ? "rounded-none" : undefined} />
+  );
+
+  return (
+    <div ref={ref} className={twMerge("flex flex-col gap-3", className)}>
+      <div className={FRAME_CLASS_NAMES[device].frame}>
+        <div className={twMerge("relative", FRAME_CLASS_NAMES[device].screen)}>
+          {children}
+        </div>
+        {isWindow && progressTrack}
+      </div>
+      {!isWindow && progressTrack}
+    </div>
+  );
+};
 
 export type ExpandedVideoProps = {
   /**
@@ -225,22 +313,40 @@ export type LoopingVideoProps = {
    * A short description of this {@link LoopingVideo}. Only exposed to ATs.
    */
   label: string;
+
+  /**
+   * The {@link Device} on which the video was recorded, which
+   * determines the frame around it. Defaults to `"window"`.
+   */
+  device?: Device;
+
+  /**
+   * Classes for the container `<div>` of this {@link LoopingVideo}.
+   * Used to set its width (which determines its height).
+   */
+  className?: string;
 };
 
 /**
- * Renders the specified video in a `mockup-window`.
+ * Renders the specified video in the {@link DeviceFrame}
+ * of the {@link Device} on which it was recorded.
  *
  * The video plays automatically whenever it is in view and can be paused or
  * resumed by clicking on it. Playback loops when the video ends. A bar beneath
  * the video shows how much of it has played. The video is paused by default if
  * the user `prefers-reduced-motion`.
  *
- * Hovering over the video reveals a button in its top-right corner that,
- * when clicked, opens an {@link ExpandedVideo} version of the video that
- * pauses its progenitor until it is closed and immediately begins playback
- * where the original video left off.
+ * If the video was recorded in a window, hovering over it reveals a button in
+ * its top-right corner that, when clicked, opens an {@link ExpandedVideo}
+ * version of the video that pauses its progenitor until it is closed and
+ * immediately begins playback where the original video left off.
  */
-export const LoopingVideo = ({ src, label }: LoopingVideoProps) => {
+export const LoopingVideo = ({
+  src,
+  label,
+  device = "window",
+  className,
+}: LoopingVideoProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -260,38 +366,41 @@ export const LoopingVideo = ({ src, label }: LoopingVideoProps) => {
   });
 
   return (
-    <div ref={rootRef} className={WINDOW_CLASS_NAMES}>
-      <div className="group/player relative">
-        <button
-          type="button"
-          aria-label={`${paused ? "Play" : "Pause"} video: ${label}`}
-          className="block w-full cursor-pointer"
-          onClick={() => setPaused(!paused)}
-        >
-          <video
-            ref={videoRef}
-            src={src}
-            width={1920}
-            height={1200}
-            muted
-            loop
-            playsInline
-            disablePictureInPicture
-            disableRemotePlayback
-            preload="metadata"
-            className="block h-auto w-full"
-          />
-          <FloatingPlaybackButton paused={paused} />
-        </button>
-        <FloatingExpandButton
-          label={`Expand video: ${label}`}
-          paused={paused}
-          onClick={() =>
-            setTimeWhenExpanded(videoRef.current?.currentTime ?? 0)
-          }
-        />
-      </div>
-      <ProgressTrack active className="rounded-none" />
+    <>
+      <DeviceFrame ref={rootRef} device={device} tracked className={className}>
+        <div className="group/player relative size-full">
+          <button
+            type="button"
+            aria-label={`${paused ? "Play" : "Pause"} video: ${label}`}
+            className="block size-full cursor-pointer"
+            onClick={() => setPaused(!paused)}
+          >
+            <video
+              ref={videoRef}
+              src={src}
+              muted
+              loop
+              playsInline
+              disablePictureInPicture
+              disableRemotePlayback
+              preload="metadata"
+              className="block size-full object-cover"
+            />
+            <FloatingPlaybackButton paused={paused} />
+          </button>
+          {/* Recordings from other devices are already
+              displayed at roughly their native size */}
+          {device === "window" && (
+            <FloatingExpandButton
+              label={`Expand video: ${label}`}
+              paused={paused}
+              onClick={() =>
+                setTimeWhenExpanded(videoRef.current?.currentTime ?? 0)
+              }
+            />
+          )}
+        </div>
+      </DeviceFrame>
 
       {timeWhenExpanded !== null && (
         <ExpandedVideo
@@ -302,6 +411,6 @@ export const LoopingVideo = ({ src, label }: LoopingVideoProps) => {
           onClose={() => setTimeWhenExpanded(null)}
         />
       )}
-    </div>
+    </>
   );
 };
