@@ -18,10 +18,12 @@ import {
   CLIENT,
   CONNECTION_STAIRCASE_CAPTION,
   DEMOS,
+  DESIGN_PRINCIPLES,
   DESIGN_PRINCIPLES_CAPTION,
   FEATURE_GROUPS,
   FEATURED_ACTIVITIES,
   FEATURED_INSTRUCTOR_TESTIMONIAL,
+  HESITATIONS,
   HESITATIONS_CAPTION,
   INSIGHTS,
   INSTRUCTOR,
@@ -39,10 +41,7 @@ import {
 } from "./content";
 import {
   ConnectionStaircase,
-  DesignPrincipleGrid,
-  FeatureComparison,
   FirstDateTimelines,
-  HesitationBubbles,
   NearbyIllustration,
   RetentionChart,
 } from "./illustrations";
@@ -130,14 +129,44 @@ const RendezvousAndMeetCute = () => (
                 open
               >
                 <figure className="flex flex-col gap-4">
-                  <HesitationBubbles />
+                  <ul className="flex flex-col gap-3">
+                    {HESITATIONS.map(({ reason, quote }) => (
+                      <li key={reason} className="chat-start chat">
+                        <div className="chat-header mb-1">
+                          <span className="badge badge-soft badge-sm badge-primary">
+                            {reason}
+                          </span>
+                        </div>
+                        <blockquote className="chat-bubble bg-base-100 text-base-content/85">
+                          {quote}
+                        </blockquote>
+                      </li>
+                    ))}
+                  </ul>
                   <Caption>{HESITATIONS_CAPTION}</Caption>
                 </figure>
               </ActivityAccordionItem>
 
               <ActivityAccordionItem activity={FEATURED_ACTIVITIES.principles}>
                 <figure className="flex flex-col gap-6">
-                  <DesignPrincipleGrid />
+                  <ul className="grid gap-4 sm:grid-cols-2">
+                    {DESIGN_PRINCIPLES.map(({ name, rule, tradeOff }) => (
+                      <li
+                        key={name}
+                        className="card border border-base-content/10 bg-base-100"
+                      >
+                        <div className="card-body gap-2 p-5">
+                          <h4 className="leading-snug font-bold">{name}</h4>
+                          <p className="text-sm text-base-content/85">
+                            {rule}{" "}
+                            <span className="text-base-content/50">
+                              {tradeOff}
+                            </span>
+                          </p>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                   <Caption>{DESIGN_PRINCIPLES_CAPTION}</Caption>
                 </figure>
               </ActivityAccordionItem>
@@ -202,7 +231,6 @@ const RendezvousAndMeetCute = () => (
               sees anything unless both people agree, and either person can stop
               the swap at any time.
             </Paragraph>
-            <FeatureComparison />
 
             <div className="flex flex-col gap-12">
               {FEATURE_GROUPS.map((group) => (

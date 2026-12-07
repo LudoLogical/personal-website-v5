@@ -10,7 +10,8 @@ import type {
   SectionHeading,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
-import { CapabilityTable, SwapStatusDiagram } from "./illustrations";
+import { SwapStatusDiagram } from "./diagrams";
+import { CapabilityTable } from "./illustrations";
 
 export const TITLE = "Bumble Rendezvous and Meet-Cute";
 
@@ -124,8 +125,52 @@ export const FEATURED_ACTIVITIES = {
   },
 } satisfies Record<string, FeaturedActivity>;
 
+export const HESITATIONS = [
+  {
+    reason: "Planning",
+    quote:
+      "Finding a time and place that works for both of us is always harder than it should be.",
+  },
+  {
+    reason: "Travel",
+    quote:
+      "If my match lives across town, even a simple coffee date means a two-hour commitment. That's a lot to ask for someone I've never met.",
+  },
+  {
+    reason: "Trust",
+    quote:
+      "Part of me is always worried that the guy I've matched with will turn out to be some creep with a VPN.",
+  },
+];
+
 export const HESITATIONS_CAPTION =
   "My reframing focused on what keeps matches from meeting in person. (These quotes are illustrative, not from actual research participants.)";
+
+export const DESIGN_PRINCIPLES = [
+  {
+    name: "Safety first.",
+    rule: "Maximize user safety by default,",
+    tradeOff:
+      "even if doing so reduces the number of nearby matches that show up for subscribers.",
+  },
+  {
+    name: "Empower users.",
+    rule: "Ensure users always have control over others' access to their location,",
+    tradeOff: "even if it increases feature and/or flow complexity.",
+  },
+  {
+    name: "Profit without inequity.",
+    rule: "Deliver a higher-value experience to paying subscribers,",
+    tradeOff:
+      "but not in a way that affords them more privacy than non-paying users.",
+  },
+  {
+    name: "Responsible promotion.",
+    rule: "Do not solicit precise location data collection from users who have declined to enable it before,",
+    tradeOff:
+      "even if doing so means a smaller data set for internal analysis.",
+  },
+];
 
 export const DESIGN_PRINCIPLES_CAPTION = (
   <>
