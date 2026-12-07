@@ -1,4 +1,16 @@
-import { Check, ChevronLeft, Minus, User } from "lucide-react";
+import {
+  CalendarClock,
+  Car,
+  Check,
+  ChevronLeft,
+  Heart,
+  HeartHandshake,
+  MapPin,
+  MessagesSquare,
+  Minus,
+  Radar,
+  User,
+} from "lucide-react";
 import { Fragment, type ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
@@ -353,27 +365,36 @@ export const ConnectionStaircase = () => (
 
 /**
  * The timelines in the {@link FirstDateTimelines}, in order from top to
- * bottom, with the steps in each and the classes that color each one.
+ * bottom, with the steps in each (and the icon that depicts each step) and
+ * the classes that color each one.
  */
 const FIRST_DATE_TIMELINES = [
   {
     label: "A typical first date",
     steps: [
-      "Match",
-      "Days of texting",
-      "Pick a place",
-      "Find a time",
-      "Travel",
-      "Meet",
+      { label: "Match", icon: Heart },
+      { label: "Days of texting", icon: MessagesSquare },
+      { label: "Pick a place", icon: MapPin },
+      { label: "Find a time", icon: CalendarClock },
+      { label: "Travel", icon: Car },
+      { label: "Meet", icon: HeartHandshake },
     ],
     labelClassName: "text-base-content/50",
     markClassName: "bg-base-content/25",
+    iconClassName: "text-base-content/80",
   },
   {
     label: "A helpful nudge",
-    steps: ["Nearby", "Swap locations", "Meet"],
+    steps: [
+      { label: "Match", icon: Heart },
+      { label: "Nearby", icon: Radar },
+      // Rendezvous's own button icon, as in `ConnectionStaircase`
+      { label: "Swap locations", icon: MdOutlineEmergencyShare },
+      { label: "Meet", icon: HeartHandshake },
+    ],
     labelClassName: "text-primary",
     markClassName: "bg-primary",
+    iconClassName: "text-neutral-900",
   },
 ];
 
@@ -389,12 +410,12 @@ const NUM_TIMELINE_SLOTS = Math.max(
  * Renders two left-aligned horizontal timelines, one above the other: the
  * many steps of a typical first date, and the few steps of a first date that
  * follows a helpful nudge. Both space their steps evenly, so the latter is
- * visibly shorter.
+ * visibly shorter, and mark each step with an icon that depicts it.
  */
 export const FirstDateTimelines = () => (
   <div className="flex flex-col gap-8">
     {FIRST_DATE_TIMELINES.map(
-      ({ label, steps, labelClassName, markClassName }) => (
+      ({ label, steps, labelClassName, markClassName, iconClassName }) => (
         <div key={label} className="flex flex-col gap-3">
           <p
             className={twMerge(
@@ -404,20 +425,29 @@ export const FirstDateTimelines = () => (
           >
             {label}
           </p>
-          <ol aria-label={label} className="timeline">
-            {steps.map((step, i) => (
-              <li key={step} style={{ width: `${100 / NUM_TIMELINE_SLOTS}%` }}>
+          {/* `timeline-compact` collapses the empty start row, which would
+              otherwise grow with the step labels as they wrap */}
+          <ol aria-label={label} className="timeline timeline-compact">
+            {steps.map(({ label: stepLabel, icon: Icon }, i) => (
+              <li
+                key={stepLabel}
+                style={{ width: `${100 / NUM_TIMELINE_SLOTS}%` }}
+              >
                 {i > 0 && <hr aria-hidden className={markClassName} />}
                 <div className="timeline-middle">
                   <span
+                    aria-hidden
                     className={twMerge(
-                      "block size-3 rounded-full",
+                      "grid size-8 place-items-center rounded-full",
                       markClassName,
+                      iconClassName,
                     )}
-                  />
+                  >
+                    <Icon className="size-4" />
+                  </span>
                 </div>
                 <div className="timeline-end text-center text-xs text-balance text-base-content/75 sm:text-sm">
-                  {step}
+                  {stepLabel}
                 </div>
                 {i < steps.length - 1 && (
                   <hr aria-hidden className={markClassName} />
@@ -477,8 +507,14 @@ export const CapabilityTable = () => (
           <th scope="col" className="text-center">
             Free
           </th>
-          <th scope="col" className="text-center">
-            Premium &amp; Premium+
+          <th
+            scope="col"
+            // `whitespace-normal` overrides the `nowrap` that daisyUI's `table`
+            // sets on `<thead>` so narrow viewports needn't scroll sideways
+            className="text-center whitespace-normal"
+          >
+            {/* Non-breaking space so this can only wrap after the `&` */}
+            Premium&nbsp;&amp; Premium+
           </th>
         </tr>
       </thead>

@@ -284,8 +284,9 @@ export type FeatureMedia =
       kind: "labeled-pictures"; // inherits doc comment from other `kind`s
 
       /**
-       * Images that show or explain the {@link Feature}, in order from top
-       * to bottom. Each `caption` is rendered as a label above its image.
+       * Images that show or explain the {@link Feature}, in order from left to
+       * right on wide viewports (and from top to bottom otherwise). Each
+       * `caption` is rendered as a label centered beneath its image.
        */
       pictures: (Picture & { caption: string })[];
 

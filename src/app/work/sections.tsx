@@ -611,34 +611,39 @@ const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
       );
     case "labeled-pictures":
       return (
-        <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
+        // Side by side, each `<figure>` spans both rows of a subgrid so that
+        // the images share one row and the captions share the next
+        <div className="mx-auto grid w-full max-w-sm gap-6 sm:max-w-none sm:auto-cols-[minmax(0,20rem)] sm:grid-flow-col sm:grid-rows-[auto_auto] sm:justify-center sm:gap-y-4">
           {media.pictures.map(({ src, alt, width, height, caption }) => {
-            const figure = (
-              <figure className="flex flex-col gap-3">
-                <figcaption className="text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim">
-                  {caption}
-                </figcaption>
-                <Image
-                  src={src}
-                  alt={alt}
-                  width={width}
-                  height={height}
-                  sizes={
-                    media.device
-                      ? PHONE_SCREEN_CROP_SIZES
-                      : "(min-width: 432px) 384px, 100vw"
-                  }
-                  className="h-auto w-full"
-                />
-              </figure>
+            const image = (
+              <Image
+                src={src}
+                alt={alt}
+                width={width}
+                height={height}
+                sizes={
+                  media.device
+                    ? PHONE_SCREEN_CROP_SIZES
+                    : "(min-width: 768px) 320px, (min-width: 432px) 384px, 100vw"
+                }
+                className="h-auto w-full"
+              />
             );
 
-            return media.device ? (
-              <PhoneScreenCrop key={src} width={width}>
-                {figure}
-              </PhoneScreenCrop>
-            ) : (
-              <Fragment key={src}>{figure}</Fragment>
+            return (
+              <figure
+                key={src}
+                className="grid gap-4 sm:row-span-2 sm:grid-rows-subgrid sm:items-center"
+              >
+                {media.device ? (
+                  <PhoneScreenCrop width={width}>{image}</PhoneScreenCrop>
+                ) : (
+                  image
+                )}
+                <figcaption className="self-start text-center text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim">
+                  {caption}
+                </figcaption>
+              </figure>
             );
           })}
         </div>
