@@ -10,6 +10,7 @@ import {
   FloatingPlaybackButton,
   ProgressTrack,
 } from "./controls";
+import { WINDOW_CLASS_NAMES } from "./devices";
 import {
   getProgressFraction,
   showProgress,
@@ -17,12 +18,6 @@ import {
   usePlaybackState,
 } from "./playback";
 import type { Device } from "./types";
-
-/**
- * The classes shared by every `mockup-window` in which videos are framed.
- */
-export const WINDOW_CLASS_NAMES =
-  "mockup-window border border-base-content/10 bg-base-200 shadow-lg";
 
 /**
  * The classes for the frame of each {@link Device} (`frame`) and for the
@@ -40,7 +35,7 @@ const FRAME_CLASS_NAMES: Record<Device, { frame: string; screen: string }> = {
   },
   // Recordings made on a watch depict the watch itself on a black background
   watch: {
-    frame: "overflow-hidden rounded-box bg-black",
+    frame: "overflow-hidden rounded-box border-32 border-black bg-black",
     screen: "aspect-[1098/1598]",
   },
 };
@@ -81,7 +76,8 @@ export type DeviceFrameProps = {
  * Renders the specified `children` in the screen of the frame of
  * the specified {@link Device}: a `mockup-window` for a window, a
  * `mockup-phone` (without a camera, which recordings already depict)
- * for a phone, and a black box with rounded corners for a watch.
+ * for a phone, and a black box with rounded corners and a 32px
+ * bezel for a watch.
  *
  * If the frame is `tracked`, its {@link ProgressTrack} spans the bottom
  * of a window or sits beneath any other {@link Device}.

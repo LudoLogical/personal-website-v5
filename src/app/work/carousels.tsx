@@ -13,9 +13,13 @@ import {
   ProgressSteps,
   ProgressTracks,
 } from "./controls";
+import {
+  PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
+  WINDOW_CLASS_NAMES,
+} from "./devices";
 import { useTimedCarousel, useVideoCarousel } from "./playback";
 import type { Demo, Device, LinkCaptionedPicture, Picture } from "./types";
-import { DeviceFrame, ExpandedVideo, WINDOW_CLASS_NAMES } from "./videos";
+import { DeviceFrame, ExpandedVideo } from "./videos";
 
 /**
  * The duration, in milliseconds, for which a {@link PhotoCarousel}
@@ -270,7 +274,13 @@ export const DeviceVideoCarousel = ({
     // b/c it may fill the page or share a row with other content
     <div ref={rootRef} className={twMerge("@container", className)}>
       <div className="flex flex-col items-center gap-x-10 gap-y-4 @xl:flex-row @xl:justify-center">
-        <DeviceFrame device={device} className="w-full max-w-80 shrink-0">
+        <DeviceFrame
+          device={device}
+          className={twMerge(
+            "w-full shrink-0",
+            PORTRAIT_FRAME_WIDTH_CLASS_NAMES[device],
+          )}
+        >
           <div className="group/player relative size-full">
             <button
               type="button"
@@ -298,7 +308,12 @@ export const DeviceVideoCarousel = ({
         />
 
         {/* Narrow layout: the current caption, beneath the frame */}
-        <div className="flex w-full max-w-80 flex-col gap-1 @xl:hidden">
+        <div
+          className={twMerge(
+            "flex w-full flex-col gap-1 @xl:hidden",
+            PORTRAIT_FRAME_WIDTH_CLASS_NAMES[device],
+          )}
+        >
           <ProgressTracks
             labels={captions.map(
               (caption, i) => `Video ${i + 1} of ${demos.length}: ${caption}`,

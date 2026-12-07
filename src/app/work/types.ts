@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type InfoDialog from "@/components/InfoDialog";
 import type { DeviceVideoCarouselProps } from "./carousels";
 import type { Section, Subsection } from "./sections";
+import type { DeviceFrame } from "./videos";
 
 /**
  * A heading that labels a {@link Section}
@@ -270,6 +271,14 @@ export type FeatureMedia =
        * An image that shows or explains the {@link Feature}.
        */
       picture: Picture;
+
+      /**
+       * The {@link Device} from whose screen the `picture` was cropped, if
+       * any, in which case it's sized as it would appear on the screen of
+       * said {@link Device}'s {@link DeviceFrame}. Omit if the `picture`
+       * isn't part of a screen.
+       */
+      device?: Extract<Device, "phone">;
     }
   | {
       kind: "labeled-pictures"; // inherits doc comment from other `kind`s
@@ -279,6 +288,14 @@ export type FeatureMedia =
        * to bottom. Each `caption` is rendered as a label above its image.
        */
       pictures: (Picture & { caption: string })[];
+
+      /**
+       * The {@link Device} from whose screen the `pictures` were cropped, if
+       * any, in which case they're sized as they would appear on the screen
+       * of said {@link Device}'s {@link DeviceFrame}. Omit if the `pictures`
+       * aren't part of a screen.
+       */
+      device?: Extract<Device, "phone">;
     }
   | {
       kind: "illustration"; // inherits doc comment from other `kind`s

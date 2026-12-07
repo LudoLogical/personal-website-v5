@@ -154,19 +154,14 @@ const RendezvousAndMeetCute = () => (
               <ActivityAccordionItem activity={FEATURED_ACTIVITIES.principles}>
                 <figure className="flex flex-col gap-6">
                   <ul className="grid gap-4 sm:grid-cols-2">
-                    {DESIGN_PRINCIPLES.map(({ name, rule, tradeOff }) => (
+                    {DESIGN_PRINCIPLES.map(({ name, rule }) => (
                       <li
                         key={name}
                         className="card border border-base-content/10 bg-base-100"
                       >
                         <div className="card-body gap-2 p-5">
                           <h4 className="leading-snug font-bold">{name}</h4>
-                          <p className="text-sm text-base-content/85">
-                            {rule}{" "}
-                            <span className="text-base-content/50">
-                              {tradeOff}
-                            </span>
-                          </p>
+                          <p className="text-sm text-base-content/75">{rule}</p>
                         </div>
                       </li>
                     ))}

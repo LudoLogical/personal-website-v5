@@ -1,11 +1,12 @@
 import Image from "next/image";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
 import InfoDialog from "@/components/InfoDialog";
 import Logo from "@/components/Logo";
 import { ClientLogo, Eyebrow, Figure, Paragraph } from "./atoms";
 import { DeviceVideoCarousel } from "./carousels";
+import { PORTRAIT_FRAME_WIDTH_CLASS_NAMES } from "./devices";
 import type {
   AdditionalActivity,
   Client,
@@ -18,7 +19,7 @@ import type {
   SectionHeading,
   TeamMember,
 } from "./types";
-import { LoopingVideo } from "./videos";
+import { LoopingVideo, type DeviceFrame } from "./videos";
 
 /**
  * A pattern matching any contiguous group of alphanumeric characters joined
@@ -504,6 +505,55 @@ export const InsightHero = ({
 );
 
 /**
+ * The width, in pixels, of the screen of each phone depicted in
+ * recordings, and thus the width at which any picture of part of
+ * said screen was designed.
+ */
+const PHONE_SCREEN_WIDTH = 412;
+
+/**
+ * The `sizes` attribute of each image in a {@link PhoneScreenCrop}. Assumes
+ * the width of the screen of a full-size phone {@link DeviceFrame} (i.e.,
+ * 298px), an upper bound for that of any crop of said screen.
+ */
+const PHONE_SCREEN_CROP_SIZES = "(min-width: 368px) 298px, 100vw";
+
+/**
+ * Renders the specified `children`, a crop of a phone's screen that is
+ * `width` pixels wide, at the scale of a phone {@link DeviceFrame} in the
+ * same column. Exists so that such crops keep their proportions relative
+ * to the screen recordings they accompany.
+ */
+const PhoneScreenCrop = ({
+  width,
+  children,
+}: {
+  width: number;
+  children: ReactNode;
+}) => (
+  // As wide as a phone `DeviceFrame` in the same column, so
+  // `100%` below is the width of said frame, bezel included
+  <div
+    className={twMerge(
+      "mx-auto w-full",
+      PORTRAIT_FRAME_WIDTH_CLASS_NAMES.phone,
+    )}
+  >
+    <div
+      // 22px is the `mockup-phone`'s border plus padding on both sides
+      className="mx-auto w-[calc((100%-22px)*var(--phone-screen-crop-fraction))]"
+      style={
+        {
+          "--phone-screen-crop-fraction": width / PHONE_SCREEN_WIDTH,
+        } as CSSProperties
+      }
+    >
+      {children}
+    </div>
+  </div>
+);
+
+/**
  * Determines whether the specified {@link FeatureMedia} depicts
  * a phone or watch (and is thus taller than it is wide).
  * @param media the {@link FeatureMedia} to be checked
@@ -529,7 +579,14 @@ const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
           src={media.src}
           label={label}
           device={media.device}
-          className={isPortrait(media) ? "w-full max-w-80" : undefined}
+          className={
+            media.device && media.device !== "window"
+              ? twMerge(
+                  "w-full",
+                  PORTRAIT_FRAME_WIDTH_CLASS_NAMES[media.device],
+                )
+              : undefined
+          }
         />
       );
     case "video-carousel":
@@ -541,7 +598,11 @@ const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
         />
       );
     case "picture":
-      return (
+      return media.device ? (
+        <PhoneScreenCrop width={media.picture.width}>
+          <Figure picture={media.picture} sizes={PHONE_SCREEN_CROP_SIZES} />
+        </PhoneScreenCrop>
+      ) : (
         <Figure
           picture={media.picture}
           sizes="(min-width: 400px) 320px, 100vw"
@@ -551,21 +612,35 @@ const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
     case "labeled-pictures":
       return (
         <div className="mx-auto flex w-full max-w-sm flex-col gap-6">
-          {media.pictures.map(({ src, alt, width, height, caption }) => (
-            <figure key={src} className="flex flex-col gap-3">
-              <figcaption className="text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim">
-                {caption}
-              </figcaption>
-              <Image
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                sizes="(min-width: 432px) 384px, 100vw"
-                className="h-auto w-full"
-              />
-            </figure>
-          ))}
+          {media.pictures.map(({ src, alt, width, height, caption }) => {
+            const figure = (
+              <figure className="flex flex-col gap-3">
+                <figcaption className="text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim">
+                  {caption}
+                </figcaption>
+                <Image
+                  src={src}
+                  alt={alt}
+                  width={width}
+                  height={height}
+                  sizes={
+                    media.device
+                      ? PHONE_SCREEN_CROP_SIZES
+                      : "(min-width: 432px) 384px, 100vw"
+                  }
+                  className="h-auto w-full"
+                />
+              </figure>
+            );
+
+            return media.device ? (
+              <PhoneScreenCrop key={src} width={width}>
+                {figure}
+              </PhoneScreenCrop>
+            ) : (
+              <Fragment key={src}>{figure}</Fragment>
+            );
+          })}
         </div>
       );
     case "illustration":

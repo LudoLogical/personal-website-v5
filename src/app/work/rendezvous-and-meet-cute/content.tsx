@@ -1,4 +1,5 @@
 import { Compass, Info } from "lucide-react";
+import Image from "next/image";
 import type {
   AdditionalActivity,
   Client,
@@ -10,7 +11,6 @@ import type {
   SectionHeading,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
-import { SwapStatusDiagram } from "./diagrams";
 import { CapabilityTable } from "./illustrations";
 
 export const TITLE = "Bumble Rendezvous and Meet-Cute";
@@ -143,26 +143,19 @@ export const HESITATIONS_CAPTION =
 export const DESIGN_PRINCIPLES = [
   {
     name: "Safety first.",
-    rule: "Maximize user safety by default,",
-    tradeOff:
-      "even if doing so reduces the number of nearby matches that show up for subscribers.",
+    rule: "Maximize user safety by default, even if doing so reduces the number of nearby matches that show up for subscribers.",
   },
   {
     name: "Empower users.",
-    rule: "Ensure users always have control over others' access to their location,",
-    tradeOff: "even if it increases feature and/or flow complexity.",
+    rule: "Ensure users always have control over others' access to their location, even if it increases feature and/or flow complexity.",
   },
   {
     name: "Profit without inequity.",
-    rule: "Deliver a higher-value experience to paying subscribers,",
-    tradeOff:
-      "but not in a way that affords them more privacy than non-paying users.",
+    rule: "Deliver a higher-value experience to paying subscribers, but not in a way that affords them more privacy than non-paying users.",
   },
   {
     name: "Responsible promotion.",
-    rule: "Do not solicit precise location data collection from users who have declined to enable it before,",
-    tradeOff:
-      "even if doing so means a smaller data set for internal analysis.",
+    rule: "Do not solicit precise location data collection from users who have declined to enable it before, even if doing so means a smaller data set for internal analysis.",
   },
 ];
 
@@ -218,6 +211,10 @@ export const USER_FLOWS: Picture[] = [
 export const USER_FLOWS_CAPTION =
   "What if someone cancels or declines? What if only one user has Premium? What if two matches want to meet up with the same user at the same time?";
 
+// Shared by both orientations of the swap status diagram
+const SWAP_STATUSES_ALT =
+  'A state diagram of a location swap. A match who is "Not nearby" becomes one you can "Ask to rendezvous" when they come nearby, and reverts when they leave. Sending a request makes the swap pending, during which the sender sees "Cancel rendezvous request" and the recipient sees "Wants to rendezvous!" If the request is accepted, the swap becomes active ("Swapping locations"). If it\'s cancelled, declined, or expired, the match reverts to "Ask to rendezvous," as it also does after 30 minutes pass or when either person stops an active swap early.';
+
 export const PICTURES = {
   componentsLockup: {
     src: "/case-studies/rendezvous-and-meet-cute/components-lockup.png",
@@ -230,40 +227,52 @@ export const PICTURES = {
   receivedRendezvousRequest: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/received-rendezvous-request.png",
     alt: 'An Android notification from Bumble that reads "Jasmine wants to swap locations. Swaps last for 30 minutes. Either of you can stop the swap early at any time." It has Accept and Decline buttons.',
-    width: 570,
-    height: 228,
+    width: 380,
+    height: 152,
   },
   receivedMeetCuteRequest: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/received-meet-cute-request.png",
     alt: 'An Android notification from Bumble that reads "Someone new wants to meet you! Open the app to see who it is and arrange a meet-cute with them."',
-    width: 570,
-    height: 186,
+    width: 380,
+    height: 124,
   },
   swapActive: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-active.png",
     alt: 'An Android notification from Bumble that reads "You\'re swapping locations! Jasmine can see where you are. Time remaining: 29:59." It has View map and Stop swapping buttons.',
-    width: 570,
-    height: 228,
+    width: 380,
+    height: 152,
     caption: "During a swap",
   },
   swapEndedEarly: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-ended-early.png",
     alt: 'An Android notification from Bumble that reads "Location swap ended early. Jasmine stopped swapping locations with you."',
-    width: 570,
-    height: 186,
+    width: 380,
+    height: 124,
     caption: "If a swap ends early",
+  },
+  swapStatusesHorizontal: {
+    src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-horizontal.png",
+    alt: SWAP_STATUSES_ALT,
+    width: 662,
+    height: 229,
+  },
+  swapStatusesVertical: {
+    src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-vertical.png",
+    alt: SWAP_STATUSES_ALT,
+    width: 313,
+    height: 374,
   },
   almostThereCheckWatch: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/almost-there-check-watch.png",
     alt: 'An Android notification from Bumble that reads "You\'re almost there! Need help finding Jasmine? Check the Bumble app on your Pixel Watch 4!"',
-    width: 570,
-    height: 186,
+    width: 380,
+    height: 124,
   },
   nearbyUpsell: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/nearby-upsell.png",
     alt: 'An Android notification from Bumble that reads "Jasmine is nearby! Arrange a rendezvous with Premium."',
-    width: 570,
-    height: 156,
+    width: 380,
+    height: 104,
   },
 } satisfies Record<string, Picture>;
 
@@ -393,7 +402,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           </>
         ),
         media: [
-          { kind: "picture", picture: PICTURES.receivedRendezvousRequest },
+          {
+            kind: "picture",
+            picture: PICTURES.receivedRendezvousRequest,
+            device: "phone",
+          },
           {
             kind: "video",
             src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
@@ -407,7 +420,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         description:
           "Normally, only Premium users can see who has liked them, but Meet-Cutes don't work unless you can see who sent them. Letting every Meet-Cute through the paywall circumvents this issue without reducing the value of Premium because it makes the ability to send Meet-Cutes even more powerful.",
         media: [
-          { kind: "picture", picture: PICTURES.receivedMeetCuteRequest },
+          {
+            kind: "picture",
+            picture: PICTURES.receivedMeetCuteRequest,
+            device: "phone",
+          },
           {
             kind: "video",
             src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
@@ -438,6 +455,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           {
             kind: "labeled-pictures",
             pictures: [PICTURES.swapActive, PICTURES.swapEndedEarly],
+            device: "phone",
           },
         ],
       },
@@ -456,7 +474,31 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             Snapchat displays when someone screenshots a snap.
           </>
         ),
-        media: [{ kind: "illustration", illustration: <SwapStatusDiagram /> }],
+        media: [
+          {
+            kind: "illustration",
+            illustration: (
+              // `41.375rem` is the horizontal diagram's
+              // width, so it's never shown below 1x
+              <div className="@container">
+                <Image
+                  src={PICTURES.swapStatusesHorizontal.src}
+                  alt={PICTURES.swapStatusesHorizontal.alt}
+                  width={PICTURES.swapStatusesHorizontal.width}
+                  height={PICTURES.swapStatusesHorizontal.height}
+                  className="mx-auto hidden @min-[41.375rem]:block"
+                />
+                <Image
+                  src={PICTURES.swapStatusesVertical.src}
+                  alt={PICTURES.swapStatusesVertical.alt}
+                  width={PICTURES.swapStatusesVertical.width}
+                  height={PICTURES.swapStatusesVertical.height}
+                  className="mx-auto @min-[41.375rem]:hidden"
+                />
+              </div>
+            ),
+          },
+        ],
       },
     ],
   },
@@ -498,7 +540,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           </>
         ),
         media: [
-          { kind: "picture", picture: PICTURES.almostThereCheckWatch },
+          {
+            kind: "picture",
+            picture: PICTURES.almostThereCheckWatch,
+            device: "phone",
+          },
           {
             kind: "video",
             src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
@@ -543,7 +589,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
           </>
         ),
         media: [
-          { kind: "picture", picture: PICTURES.nearbyUpsell },
+          {
+            kind: "picture",
+            picture: PICTURES.nearbyUpsell,
+            device: "phone",
+          },
           {
             kind: "video",
             src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",

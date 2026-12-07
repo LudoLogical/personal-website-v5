@@ -9,24 +9,38 @@ import {
 import { twMerge } from "tailwind-merge";
 
 /**
- * The positions of the anonymous people in the {@link NearbyIllustration},
- * as [x, y] percentages of the diameter of its ring (measured from the
- * top-left corner of the ring's bounding box).
+ * The distance, as a percentage of the diameter of the ring in the
+ * {@link NearbyIllustration}, from "You" to each anonymous person.
  */
-const NEARBY_PERSON_POSITIONS: [number, number][] = [
-  [27, 30],
-  [60, 18],
-  [78, 38],
-  [74, 70],
-  [47, 77],
-  [20, 63],
-  [31, 55],
-];
+const NEARBY_PERSON_DISTANCE = 31;
 
 /**
- * Renders an abstract map titled "Who's nearby" that shows "You" at the center
- * of a dashed 0.5 km ring, surrounded by gray avatars of anonymous people who
- * bear no labels or connections.
+ * The angle, in degrees clockwise from the right, of the
+ * first anonymous person in the {@link NearbyIllustration}.
+ */
+const NEARBY_PERSON_START_ANGLE = -90;
+
+/**
+ * The positions of the anonymous people in the {@link NearbyIllustration},
+ * which form a regular hexagon centered on "You", as [x, y] percentages of
+ * the diameter of its ring (measured from the top-left corner of the ring's
+ * bounding box).
+ */
+const NEARBY_PERSON_POSITIONS: [number, number][] = Array.from(
+  { length: 6 },
+  (_, i) => {
+    const angle = ((NEARBY_PERSON_START_ANGLE + i * 60) * Math.PI) / 180;
+    return [
+      50 + NEARBY_PERSON_DISTANCE * Math.cos(angle),
+      50 + NEARBY_PERSON_DISTANCE * Math.sin(angle),
+    ];
+  },
+);
+
+/**
+ * Renders an abstract map that shows "You" at the center of a dashed 0.5 km
+ * ring, surrounded by gray avatars of anonymous people who bear no labels or
+ * connections.
  *
  * Exposed to ATs as a single image.
  */
@@ -34,31 +48,26 @@ export const NearbyIllustration = () => (
   <div
     role="img"
     aria-label={
-      'An abstract map titled "Who\'s nearby" in which seven anonymous people are scattered within 0.5 km of you, with nothing to suggest which of them, if any, you should meet.'
+      "An abstract map in which six anonymous people are scattered within 0.5 km of you, with nothing to suggest which of them, if any, you should meet."
     }
-    className="mx-auto flex w-full max-w-72 flex-col items-center gap-6"
+    className="relative mx-auto aspect-square w-full max-w-72 rounded-full border-2 border-dashed border-base-content/25"
   >
-    <p className="text-xs font-bold tracking-widest text-base-content/50 uppercase">
-      Who&apos;s nearby
-    </p>
-    <div className="relative aspect-square w-full rounded-full border-2 border-dashed border-base-content/25">
-      {/* `bg-base-100` hides the part of the ring behind the label */}
-      <span className="absolute top-0 left-1/2 -translate-1/2 bg-base-100 px-2 text-xs text-base-content/60">
-        0.5 km
+    {/* `bg-base-100` hides the part of the ring behind the label */}
+    <span className="absolute top-0 left-1/2 -translate-1/2 bg-base-100 px-2 text-xs text-base-content/60">
+      0.5 km
+    </span>
+    {NEARBY_PERSON_POSITIONS.map(([x, y], i) => (
+      <span
+        key={i}
+        className="absolute grid size-[10%] -translate-1/2 place-items-center rounded-full bg-base-content/15 text-base-content/40"
+        style={{ left: `${x}%`, top: `${y}%` }}
+      >
+        <User className="size-3/5" />
       </span>
-      {NEARBY_PERSON_POSITIONS.map(([x, y], i) => (
-        <span
-          key={i}
-          className="absolute grid size-[10%] -translate-1/2 place-items-center rounded-full bg-base-content/15 text-base-content/40"
-          style={{ left: `${x}%`, top: `${y}%` }}
-        >
-          <User className="size-3/5" />
-        </span>
-      ))}
-      <span className="absolute top-1/2 left-1/2 grid size-[16%] -translate-1/2 place-items-center rounded-full bg-primary text-sm font-bold text-primary-content">
-        You
-      </span>
-    </div>
+    ))}
+    <span className="absolute top-1/2 left-1/2 grid size-[16%] -translate-1/2 place-items-center rounded-full bg-primary text-sm font-bold text-primary-content">
+      You
+    </span>
   </div>
 );
 
