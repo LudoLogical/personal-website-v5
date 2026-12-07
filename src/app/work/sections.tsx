@@ -471,7 +471,7 @@ export const AdditionalActivities = ({
               {name}
             </ExternalLink>
           ) : (
-            <span className="badge badge-soft text-sm badge-lg">{name}</span>
+            <span className="badge badge-soft badge-md">{name}</span>
           )}
         </li>
       ))}

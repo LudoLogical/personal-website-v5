@@ -204,13 +204,12 @@ const VibrantGrants = () => (
                     picture={PICTURES.dendrogram}
                     sizes={HALF_WIDTH_SIZES}
                     className="row-span-2 grid grid-rows-subgrid"
-                    imageClassName="self-end"
                   />
                   <Figure
                     picture={PICTURES.usabilityTesting}
                     sizes={HALF_WIDTH_SIZES}
                     className="row-span-2 grid grid-rows-subgrid"
-                    imageClassName="self-end"
+                    imageClassName="self-start"
                   />
                 </div>
               </ActivityAccordionItem>

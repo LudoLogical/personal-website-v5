@@ -132,16 +132,16 @@ const RendezvousAndMeetCute = () => (
                 activity={FEATURED_ACTIVITIES.reframing}
                 open
               >
-                <figure className="flex flex-col gap-4">
-                  <ul className="flex flex-col gap-3">
+                <figure className="flex flex-col gap-8">
+                  <ul className="flex flex-col items-center gap-3">
                     {HESITATIONS.map(({ reason, quote }) => (
-                      <li key={reason} className="chat-start chat">
+                      <li key={reason} className="chat-start mr-3 chat w-9/10">
                         <div className="chat-header mb-1">
                           <span className="badge badge-soft badge-sm badge-primary">
                             {reason}
                           </span>
                         </div>
-                        <blockquote className="chat-bubble bg-base-100 text-base-content/85">
+                        <blockquote className="chat-bubble max-w-full bg-base-100 text-base-content/85">
                           {quote}
                         </blockquote>
                       </li>
@@ -188,6 +188,7 @@ const RendezvousAndMeetCute = () => (
                 <Figure
                   picture={PICTURES.componentsLockup}
                   sizes="(min-width: 1024px) 694px, 100vw"
+                  className="gap-6"
                 />
               </ActivityAccordionItem>
             </div>

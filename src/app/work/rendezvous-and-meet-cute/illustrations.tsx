@@ -361,7 +361,7 @@ const FIRST_DATE_TIMELINES = [
     markClassName: "bg-base-content/25",
   },
   {
-    label: "With a helpful nudge",
+    label: "A helpful nudge",
     steps: ["Nearby", "Swap locations", "Meet"],
     labelClassName: "text-primary",
     markClassName: "bg-primary",
