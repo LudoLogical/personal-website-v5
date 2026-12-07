@@ -53,16 +53,17 @@ Treat downloads as untrusted. Save each source in its own new, empty directory i
 
 ## Current provenance
 
-| File                       | Source and treatment                                                                                                                        |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `codeday.png`              | User's SVG, rasterized at 1024px and downsampled                                                                                            |
-| `nsr.png`                  | User's 800×832 JPEG, centered exactly in a 1088px white square (the user's framing), then downsampled                                       |
-| `nebula-labs.png`          | User's 1000px PNG, downsampled                                                                                                              |
-| `cmu.png`                  | User's 600px PNG (wordmark on Carnegie Red), downsampled                                                                                    |
-| `cvent.png`, `onfleet.png` | Each site's apple-touch-icon, downsampled                                                                                                   |
-| `ut-dallas.png`            | utdallas.edu's apple-touch-icon (orange "UTD" on opaque white), downsampled                                                                 |
-| `coursera.png`             | coursera.org's 180px apple-touch-icon (circle on transparency), on `#0056d2`                                                                |
-| `peoplesv.png`             | `img/logo.jpg` from `github.com/anke-hao/PeopleSV`, cropped, scale 0.84, on white                                                           |
-| `california.png`           | Commons `Seal_of_California.svg`, scale 0.84, on white                                                                                      |
-| `homestead.png`            | The white mustang SVG from the hhs.fuhsd.org header, rasterized, scale 0.78, on `#8b0e05` (the most common color in the school's theme CSS) |
-| `national-merit.png`       | en.wikipedia `National_Merit_Scholarship_Corporation_logo.svg` (the lamp of learning) at 960px, scale 0.74, on white                        |
+| File                       | Source and treatment                                                                                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `codeday.png`              | User's SVG, rasterized at 1024px and downsampled                                                                                                                       |
+| `nsr.png`                  | User's 800×832 JPEG, centered exactly in a 1088px white square (the user's framing), then downsampled                                                                  |
+| `nebula-labs.png`          | User's 1000px PNG, downsampled                                                                                                                                         |
+| `cmu.png`                  | User's 600px PNG (wordmark on Carnegie Red), downsampled                                                                                                               |
+| `bumble.png`               | bumble.com's 384px `android-chrome-384x384.png` (same art as its 180px apple-touch-icon), rounded corners flattened onto its own `#ffdb5b`, re-centered at scale 0.725 |
+| `cvent.png`, `onfleet.png` | Each site's apple-touch-icon, downsampled                                                                                                                              |
+| `ut-dallas.png`            | utdallas.edu's apple-touch-icon (orange "UTD" on opaque white), downsampled                                                                                            |
+| `coursera.png`             | coursera.org's 180px apple-touch-icon (circle on transparency), on `#0056d2`                                                                                           |
+| `peoplesv.png`             | `img/logo.jpg` from `github.com/anke-hao/PeopleSV`, cropped, scale 0.84, on white                                                                                      |
+| `california.png`           | Commons `Seal_of_California.svg`, scale 0.84, on white                                                                                                                 |
+| `homestead.png`            | The white mustang SVG from the hhs.fuhsd.org header, rasterized, scale 0.78, on `#8b0e05` (the most common color in the school's theme CSS)                            |
+| `national-merit.png`       | en.wikipedia `National_Merit_Scholarship_Corporation_logo.svg` (the lamp of learning) at 960px, scale 0.74, on white                                                   |

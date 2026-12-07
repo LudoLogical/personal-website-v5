@@ -51,8 +51,8 @@ export const TIMELINE = { start: "2026-01", end: "2026-07" };
 
 export const CLIENT: Client = {
   name: "New Sun Rising",
-  href: "https://www.newsunrising.org",
   logo: "/logos/nsr.png",
+  href: "https://www.newsunrising.org",
 };
 
 export const CLIENT_EXECUTIVE_DIRECTOR = {

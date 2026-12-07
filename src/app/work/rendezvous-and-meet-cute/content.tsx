@@ -1,6 +1,7 @@
 import { Info, Sparkles } from "lucide-react";
 import type {
   AdditionalActivity,
+  Client,
   Demo,
   FeaturedActivity,
   FeatureGroup,
@@ -38,16 +39,10 @@ export const DEMOS: Demo[] = [
 
 export const ROLE = "Sole UX Designer";
 
-export const PLATFORMS = "Mobile and Watch";
-
-export const TIMELINE = {
-  start: "2026-01",
-  end: "2026-03",
-  duration: "5 weeks",
-};
-
-export const CALLOUTS = {
-  disclaimer: {
+export const CLIENT: Client = {
+  name: "Bumble (Concept)",
+  logo: "/logos/bumble.png",
+  note: {
     heading: "Disclaimer",
     icon: Info,
     body: (
@@ -62,6 +57,17 @@ export const CALLOUTS = {
       </>
     ),
   },
+};
+
+export const PLATFORMS = "Mobile and Watch";
+
+export const TIMELINE = {
+  start: "2026-01",
+  end: "2026-03",
+  duration: "5 weeks",
+};
+
+export const CALLOUTS = {
   aiUsage: {
     heading: "AI Usage Statement",
     icon: Sparkles,

@@ -1,8 +1,8 @@
-import { Quote } from "lucide-react";
+import { Quote, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
-import type { Client, Picture } from "./types";
+import type { Client, Picture, TeamMember } from "./types";
 
 export type ParagraphProps = {
   /**
@@ -17,6 +17,30 @@ export type ParagraphProps = {
  */
 export const Paragraph = ({ children }: ParagraphProps) => (
   <p className="text-base-content/75 [&_strong]:text-base-content">
+    {children}
+  </p>
+);
+
+export type EyebrowProps = {
+  /**
+   * The icon to be displayed before the `children`.
+   * Omitted if no icon should be displayed.
+   */
+  icon?: LucideIcon;
+
+  /**
+   * The text of this {@link Eyebrow}.
+   */
+  children: ReactNode;
+};
+
+/**
+ * Renders the specified `children` as a small, uppercase label
+ * preceded by the specified `icon` (if any) in the primary color.
+ */
+export const Eyebrow = ({ icon: Icon, children }: EyebrowProps) => (
+  <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-base-content/50 uppercase">
+    {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
     {children}
   </p>
 );
@@ -144,6 +168,13 @@ export type ClientLogoProps = {
    * to be rendered in this {@link ClientLogo}.
    */
   client: Client;
+
+  /**
+   * `true` if the logo should be rendered at 48px (the size of a
+   * {@link TeamMember}'s portrait) rather than 40px, `false` otherwise
+   * (and by default).
+   */
+  large?: boolean;
 };
 
 /**
@@ -151,14 +182,20 @@ export type ClientLogoProps = {
  * Hidden from ATs because the name of the {@link Client} should
  * always be displayed alongside it.
  */
-export const ClientLogo = ({ client: { logo } }: ClientLogoProps) => (
+export const ClientLogo = ({
+  client: { logo },
+  large = false,
+}: ClientLogoProps) => (
   <Image
     src={logo}
     alt=""
     width={256}
     height={256}
-    sizes="40px"
+    sizes={large ? "48px" : "40px"}
     aria-hidden
-    className="mask size-10 shrink-0 mask-squircle"
+    className={twMerge(
+      "mask size-10 shrink-0 mask-squircle",
+      large && "size-12",
+    )}
   />
 );

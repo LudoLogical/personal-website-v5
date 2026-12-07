@@ -2,8 +2,9 @@ import Image from "next/image";
 import { Fragment, type ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
+import InfoDialog from "@/components/InfoDialog";
 import Logo from "@/components/Logo";
-import { ClientLogo, Figure, Paragraph } from "./atoms";
+import { ClientLogo, Eyebrow, Figure, Paragraph } from "./atoms";
 import { DeviceVideoCarousel } from "./carousels";
 import type {
   AdditionalActivity,
@@ -51,24 +52,61 @@ const renderWithoutHyphenBreaks = (text: string): ReactNode =>
   );
 
 /**
- * Renders a single, labeled item in a {@link CaseStudySummary}.
+ * Renders a single, labeled item in a {@link CaseStudySummary}. Any `logo`
+ * appears beside both the label and the value, except on wide viewports in a
+ * `spacious` item, where it appears below the label, beside only the value.
+ * Note that a `spacious` item with a `logo` is spacious only on wide viewports.
  */
 const CaseStudySummaryItem = ({
   label,
+  logo,
+  spacious = false,
   className,
   children,
 }: {
   label: string;
+  logo?: ReactNode;
+  spacious?: boolean;
   className?: string;
   children: ReactNode;
-}) => (
-  <div className={className}>
-    <dt className="mb-3 text-xs font-bold tracking-widest text-base-content/50 uppercase">
-      {label}
-    </dt>
-    <dd className="max-w-sm text-balance">{children}</dd>
-  </div>
-);
+}) => {
+  const isLogoInlineWhenWide = !!logo && spacious;
+
+  return (
+    <div className={twMerge(logo && "relative", className)}>
+      <dt
+        className={twMerge(
+          "mb-1 text-xs font-bold tracking-widest text-base-content/50 uppercase",
+          spacious && (logo ? "md:mb-3" : "mb-3"),
+        )}
+      >
+        {label}
+      </dt>
+      <dd
+        className={twMerge(
+          "max-w-sm text-balance",
+          isLogoInlineWhenWide && "md:flex md:items-center",
+        )}
+      >
+        {/* Positioned (rather than laid out) beside both the label and the
+            value b/c a `<dl>`'s groups may contain only `<dt>` and `<dd>`
+            elements, so it can't sit beside them */}
+        {logo && (
+          // `-top-0.5` centers a 48px logo on the 44px label and name
+          <span
+            className={twMerge(
+              "absolute -top-0.5 right-full mr-3 w-max",
+              isLogoInlineWhenWide && "md:static",
+            )}
+          >
+            {logo}
+          </span>
+        )}
+        {children}
+      </dd>
+    </div>
+  );
+};
 
 export type CaseStudySummaryProps = (
   | {
@@ -126,8 +164,8 @@ export type CaseStudySummaryProps = (
 
     /**
      * The total amount of time (e.g., "5 weeks") spent working on the
-     * project/product presented in this case study, to be displayed after
-     * the `start` and `end` in parentheses. Omitted if it need not be stated.
+     * project/product presented in this case study, to be displayed on its
+     * own line below the `start` and `end`. Omitted if it need not be stated.
      */
     duration?: string;
   };
@@ -147,10 +185,17 @@ export type CaseStudySummaryProps = (
 /**
  * Renders the following basic information about a case study: its `team`
  * (or my `role`), its {@link Client}, its `platforms`, its `timeline`, and its
- * `outcome` (each when specified). On wide viewports, a `team` appears in its
- * own column to the left of the other information, and in its absence, all of
- * the information appears in a single row. On narrow viewports, all of the
- * information appears in a single column and in the order established above.
+ * `outcome` (each when specified). The name of the {@link Client} either
+ * links to its `href` or opens an {@link InfoDialog} containing its `note`,
+ * and its logo appears beside both its label and its name. On wide viewports,
+ * a `team` appears in its own column to the left of the other information
+ * (where the {@link Client} logo instead appears below its label, in line
+ * with the first portrait in the `team`), and in its absence, all of the information appears in a single row, with any
+ * leftover space distributed evenly between items. On medium-width viewports,
+ * the information other than a `team` instead fills two content-sized columns
+ * row by row, with any leftover space distributed evenly around them. On narrow
+ * viewports, all of the information appears in a single column and in the
+ * order established above.
  */
 export const CaseStudySummary = ({
   team,
@@ -166,12 +211,15 @@ export const CaseStudySummary = ({
       "grid gap-x-10 gap-y-8",
       team
         ? "md:grid-cols-2 md:grid-rows-[auto_auto_1fr]"
-        : "sm:auto-cols-fr sm:grid-flow-col",
+        : // Content-sized columns (in a single row on wide viewports) so
+          // that short values (e.g., a `role`) don't leave wider gaps than
+          // long ones do
+          "sm:grid-cols-[repeat(2,auto)] sm:justify-evenly lg:mr-6 lg:ml-4 lg:grid-flow-col lg:grid-cols-none lg:justify-between",
       className,
     )}
   >
     {team ? (
-      <CaseStudySummaryItem label="Team" className="md:row-span-3">
+      <CaseStudySummaryItem label="Team" spacious className="md:row-span-3">
         <ul className="flex flex-col gap-4">
           {team.map(({ name, href, role: memberRole, portrait }, i) => (
             <li
@@ -209,24 +257,41 @@ export const CaseStudySummary = ({
       <CaseStudySummaryItem label="Role">{role}</CaseStudySummaryItem>
     )}
     {client && (
-      <CaseStudySummaryItem label="Client">
-        <div className="flex items-center gap-3">
-          <ClientLogo client={client} />
+      <CaseStudySummaryItem
+        label="Client"
+        logo={<ClientLogo client={client} large />}
+        // Spacious like the TEAM label so that the logo, laid out on wide
+        // viewports, aligns with the first portrait beside it
+        spacious={!!team}
+        // Margins (not padding) b/c they also move the logo, which is
+        // positioned relative to the item's padding box. `ml-15` keeps the
+        // logo on screen in the single-column layout and makes the single-row
+        // layout's `justify-between` account for it.
+        className={team ? "max-md:ml-15" : "max-sm:ml-15 lg:ml-15"}
+      >
+        {client.note ? (
+          <InfoDialog label={client.name}>
+            <Eyebrow icon={client.note.icon}>{client.note.heading}</Eyebrow>
+            <Paragraph>{client.note.body}</Paragraph>
+          </InfoDialog>
+        ) : (
           <ExternalLink kind="underline" href={client.href}>
             {client.name}
           </ExternalLink>
-        </div>
+        )}
       </CaseStudySummaryItem>
     )}
     {platforms && (
       <CaseStudySummaryItem label="Platforms">{platforms}</CaseStudySummaryItem>
     )}
     <CaseStudySummaryItem label="Timeline">
-      <span className="tabular-nums">
+      <span className="block whitespace-nowrap tabular-nums">
         <time dateTime={start}>{start}</time> to{" "}
         <time dateTime={end}>{end}</time>
       </span>
-      {duration && <span className="text-base-content/60"> ({duration})</span>}
+      {duration && (
+        <span className="block text-base-content/60">{duration}</span>
+      )}
     </CaseStudySummaryItem>
     {outcome && (
       <CaseStudySummaryItem label="Outcome">{outcome}</CaseStudySummaryItem>

@@ -1,4 +1,6 @@
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import type InfoDialog from "@/components/InfoDialog";
 import type { DeviceVideoCarouselProps } from "./carousels";
 import type { Section, Subsection } from "./sections";
 
@@ -134,16 +136,47 @@ export type Client = {
   name: string;
 
   /**
-   * The website for this {@link Client}.
-   */
-  href: string;
-
-  /**
    * The path (in `public/`) to the logo for this {@link Client}. Expected
    * to be a square image with a filled (i.e., not transparent) background.
    */
   logo: string;
-};
+} & (
+  | {
+      /**
+       * The website for this {@link Client}, to which its name links.
+       * Omitted iff the `note` is specified instead.
+       */
+      href: string;
+
+      note?: never; // inherits doc comment from other branch
+    }
+  | {
+      href?: never; // inherits doc comment from other branch
+
+      /**
+       * A note about this {@link Client} (e.g., a disclaimer) to be shown in
+       * an {@link InfoDialog} that opens when its name is clicked (or tapped).
+       * Omitted iff the `href` is specified instead.
+       */
+      note: {
+        /**
+         * The label that introduces this note (e.g., "Disclaimer").
+         */
+        heading: string;
+
+        /**
+         * The icon to be displayed before the `heading`.
+         * Omitted if no icon should be displayed.
+         */
+        icon?: LucideIcon;
+
+        /**
+         * The body of this note, which must be phrasing content.
+         */
+        body: ReactNode;
+      };
+    }
+);
 
 /**
  * A design or research activity undertaken during

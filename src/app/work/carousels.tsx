@@ -269,7 +269,7 @@ export const DeviceVideoCarousel = ({
     // Lays itself out according to its own width (rather than the viewport's)
     // b/c it may fill the page or share a row with other content
     <div ref={rootRef} className={twMerge("@container", className)}>
-      <div className="flex flex-col items-center gap-x-10 gap-y-4 @xl:flex-row">
+      <div className="flex flex-col items-center gap-x-10 gap-y-4 @xl:flex-row @xl:justify-center">
         <DeviceFrame device={device} className="w-full max-w-80 shrink-0">
           <div className="group/player relative size-full">
             <button
@@ -293,7 +293,7 @@ export const DeviceVideoCarousel = ({
         <ProgressSteps
           labels={captions}
           currentIndex={currentDemoIndex}
-          className="hidden flex-1 text-lg leading-snug @xl:flex"
+          className="hidden max-w-60 flex-1 text-lg leading-snug lg:max-w-fit @xl:flex"
           onSelect={selectDemo}
         />
 

@@ -15,6 +15,7 @@ import { Callout } from "./atoms";
 import {
   ADDITIONAL_ACTIVITIES,
   CALLOUTS,
+  CLIENT,
   CONNECTION_STAIRCASE_CAPTION,
   DEMOS,
   DESIGN_PRINCIPLES_CAPTION,
@@ -59,7 +60,7 @@ const RendezvousAndMeetCute = () => (
         <p className="mb-3 text-sm font-bold tracking-widest text-primary uppercase">
           Case Study
         </p>
-        <h1 className="text-3xl leading-tight font-bold xs:text-4xl sm:text-5xl">
+        <h1 className="text-3xl leading-tight font-bold text-balance xs:text-4xl sm:text-5xl">
           {TITLE}
         </h1>
         <p className="mt-3 text-lg text-balance text-base-content/70 sm:text-xl">
@@ -71,25 +72,15 @@ const RendezvousAndMeetCute = () => (
 
       <CaseStudySummary
         role={ROLE}
+        client={CLIENT}
         platforms={PLATFORMS}
         timeline={TIMELINE}
         className="mt-4"
       />
 
-      <div className="flex flex-col gap-4">
-        <Callout
-          heading={CALLOUTS.disclaimer.heading}
-          icon={CALLOUTS.disclaimer.icon}
-        >
-          {CALLOUTS.disclaimer.body}
-        </Callout>
-        <Callout
-          heading={CALLOUTS.aiUsage.heading}
-          icon={CALLOUTS.aiUsage.icon}
-        >
-          {CALLOUTS.aiUsage.body}
-        </Callout>
-      </div>
+      <Callout heading={CALLOUTS.aiUsage.heading} icon={CALLOUTS.aiUsage.icon}>
+        {CALLOUTS.aiUsage.body}
+      </Callout>
     </header>
 
     <div className="border-t border-base-content/10 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10">

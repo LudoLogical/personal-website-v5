@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Paragraph } from "@/app/work/atoms";
+import { Eyebrow, Paragraph } from "@/app/work/atoms";
 
 export type CalloutProps = {
   /**
@@ -34,16 +34,11 @@ export type CalloutProps = {
  */
 export const Callout = ({
   heading,
-  icon: Icon,
+  icon,
   featured = false,
   children,
 }: CalloutProps) => {
-  const eyebrow = (
-    <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-base-content/50 uppercase">
-      {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
-      {heading}
-    </p>
-  );
+  const eyebrow = <Eyebrow icon={icon}>{heading}</Eyebrow>;
 
   return featured ? (
     <div className="flex flex-col gap-3 border-s-2 border-secondary ps-5">

@@ -346,31 +346,35 @@ export const RetentionChart = () => (
       </div>
     </div>
 
-    <table className="sr-only">
-      <caption>
-        Retention rate (%) by month, after which both features were removed
-      </caption>
-      <thead>
-        <tr>
-          <th scope="col">Month</th>
-          {RETENTION_SERIES.map(({ name }) => (
-            <th key={name} scope="col">
-              {name}
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {Array.from({ length: NUM_MONTHS }, (_, i) => (
-          <tr key={i}>
-            <th scope="row">Month {i + 1}</th>
-            {RETENTION_SERIES.map(({ name, retentionPercents }) => (
-              <td key={name}>{retentionPercents[i]}%</td>
+    {/* Wrapped b/c tables ignore the 1px width of `sr-only`
+        and would otherwise widen the page on narrow viewports */}
+    <div className="sr-only">
+      <table>
+        <caption>
+          Retention rate (%) by month, after which both features were removed
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Month</th>
+            {RETENTION_SERIES.map(({ name }) => (
+              <th key={name} scope="col">
+                {name}
+              </th>
             ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {Array.from({ length: NUM_MONTHS }, (_, i) => (
+            <tr key={i}>
+              <th scope="row">Month {i + 1}</th>
+              {RETENTION_SERIES.map(({ name, retentionPercents }) => (
+                <td key={name}>{retentionPercents[i]}%</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   </div>
 );
 
