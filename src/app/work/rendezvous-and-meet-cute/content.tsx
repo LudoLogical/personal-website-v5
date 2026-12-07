@@ -138,7 +138,7 @@ export const HESITATIONS = [
 ];
 
 export const HESITATIONS_CAPTION =
-  "My reframing focused on what keeps matches from meeting in person. (These quotes are illustrative, not from actual research participants.)";
+  "My reframing focused on what keeps matches from meeting in person. (The above quotes are illustrative, not from actual research participants.)";
 
 export const DESIGN_PRINCIPLES = [
   {
@@ -172,7 +172,6 @@ export const DESIGN_PRINCIPLES_CAPTION = (
     <ExternalLink kind="inline" href={INSTRUCTOR.href}>
       {INSTRUCTOR.name}
     </ExternalLink>
-    , {INSTRUCTOR.title}
   </>
 );
 
