@@ -45,6 +45,38 @@ export const Eyebrow = ({ icon: Icon, children }: EyebrowProps) => (
   </p>
 );
 
+export type CalloutProps = {
+  /**
+   * The label that introduces this {@link Callout} (e.g., "Disclaimer").
+   */
+  heading: string;
+
+  /**
+   * The icon to be displayed before the `heading`.
+   * Omitted if no icon should be displayed.
+   */
+  icon?: LucideIcon;
+
+  /**
+   * The body of this {@link Callout}, which must be phrasing content.
+   */
+  children: ReactNode;
+};
+
+/**
+ * Renders the specified `children` in bold beneath the specified
+ * `heading` (preceded by the specified `icon`, if any) in a card.
+ */
+export const Callout = ({ heading, icon, children }: CalloutProps) => (
+  <div className="card border border-base-content/10 bg-base-200">
+    {/* `text-base` overrides the smaller font size of `card-body` */}
+    <div className="card-body gap-3 p-5 text-base sm:p-6">
+      <Eyebrow icon={icon}>{heading}</Eyebrow>
+      <p>{children}</p>
+    </div>
+  </div>
+);
+
 export type CaptionProps = {
   /**
    * The content of this {@link Caption}.

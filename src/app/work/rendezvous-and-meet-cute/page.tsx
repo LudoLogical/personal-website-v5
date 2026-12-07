@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
-import { Caption, Figure, Paragraph, Testimonial } from "@/app/work/atoms";
+import {
+  Callout,
+  Caption,
+  Figure,
+  Paragraph,
+  Testimonial,
+} from "@/app/work/atoms";
 import { DeviceVideoCarousel, DiagramCarousel } from "@/app/work/carousels";
 import { TableOfContents } from "@/app/work/menus";
 import {
@@ -11,10 +17,8 @@ import {
   Section,
 } from "@/app/work/sections";
 import ExternalLink from "@/components/ExternalLink";
-import { Callout } from "./atoms";
 import {
   ADDITIONAL_ACTIVITIES,
-  CALLOUTS,
   CLIENT,
   CONNECTION_STAIRCASE_CAPTION,
   DEMOS,
@@ -23,6 +27,7 @@ import {
   FEATURE_GROUPS,
   FEATURED_ACTIVITIES,
   FEATURED_INSTRUCTOR_TESTIMONIAL,
+  GUIDING_QUESTION,
   HESITATIONS,
   HESITATIONS_CAPTION,
   INSIGHTS,
@@ -76,10 +81,6 @@ const RendezvousAndMeetCute = () => (
         timeline={TIMELINE}
         className="mt-4"
       />
-
-      <Callout heading={CALLOUTS.aiUsage.heading} icon={CALLOUTS.aiUsage.icon}>
-        {CALLOUTS.aiUsage.body}
-      </Callout>
     </header>
 
     <div className="border-t border-base-content/10 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10">
@@ -115,8 +116,11 @@ const RendezvousAndMeetCute = () => (
               help protect the trust that Bumble has built in the safety of its
               platform.
             </Paragraph>
-            <Callout heading={CALLOUTS.guidingQuestion.heading} featured>
-              {CALLOUTS.guidingQuestion.body}
+            <Callout
+              heading={GUIDING_QUESTION.heading}
+              icon={GUIDING_QUESTION.icon}
+            >
+              {GUIDING_QUESTION.body}
             </Callout>
           </div>
         </Section>

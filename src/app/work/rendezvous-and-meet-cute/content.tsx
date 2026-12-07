@@ -1,4 +1,4 @@
-import { Info, Sparkles } from "lucide-react";
+import { Compass, Info } from "lucide-react";
 import type {
   AdditionalActivity,
   Client,
@@ -68,16 +68,10 @@ export const TIMELINE = {
   duration: "5 weeks",
 };
 
-export const CALLOUTS = {
-  aiUsage: {
-    heading: "AI Usage Statement",
-    icon: Sparkles,
-    body: "The people pictured in this project do not exist; their photos were generated using Google's Nano Banana. Everything else in this project is my own, original work and was created without the use of artificial intelligence.",
-  },
-  guidingQuestion: {
-    heading: "Guiding Question",
-    body: "How might we help people who actually like each other meet up IRL without revealing their exact locations to anyone else?",
-  },
+export const GUIDING_QUESTION = {
+  heading: "Guiding Question",
+  icon: Compass,
+  body: "How might we help people who actually like each other meet up IRL without revealing their exact locations to anyone else?",
 };
 
 export const INSTRUCTOR = {
