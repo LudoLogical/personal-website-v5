@@ -2,7 +2,6 @@ import {
   CalendarClock,
   Car,
   Check,
-  ChevronLeft,
   Heart,
   HeartHandshake,
   MapPin,
@@ -14,6 +13,7 @@ import {
 import { Fragment, type ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
+  MdArrowBackIosNew,
   MdOutlineCall,
   MdOutlineEmergencyShare,
   MdOutlineVideocam,
@@ -339,9 +339,9 @@ export const ConnectionStaircase = () => (
     }
     className="mx-auto grid w-full max-w-sm grid-cols-[minmax(0,1fr)_repeat(3,4.5rem)] items-end gap-x-0.5 gap-y-5"
   >
-    <div className="col-span-full grid grid-cols-subgrid items-center rounded-box bg-white py-3 text-neutral-900">
-      <div className="flex items-center gap-1 ps-2">
-        <ChevronLeft strokeWidth={1.5} className="size-6 shrink-0" />
+    <div className="col-span-full grid h-16 grid-cols-subgrid items-center rounded-box bg-white text-neutral-900">
+      <div className="flex items-center gap-6 ps-2">
+        <MdArrowBackIosNew className="box-content size-5 shrink-0 p-3.5" />
         <span className="truncate text-lg font-bold">Jasmine</span>
       </div>
       {CONNECTION_STEPS.map(({ label, icon: Icon }) => (
