@@ -36,6 +36,10 @@ export const DEMOS: Demo[] = [
     src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
     caption: "See who wants to meet you IRL, even without Premium",
   },
+  {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/config.webm",
+    caption: "Stay in control with opt-in location permissions",
+  },
 ];
 
 export const ROLE = "Sole UX Designer";
