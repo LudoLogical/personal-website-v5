@@ -20,10 +20,14 @@ import {
 import type { Device } from "./types";
 
 /**
- * The classes for the frame of each {@link Device} (`frame`) and for the
- * element within that frame which its content fills (`screen`).
+ * The classes for the frame of each {@link Device} (`frame`), for the bezel
+ * (if any) that surrounds its screen within that frame (`bezel`), and for
+ * the element within that frame which its content fills (`screen`).
  */
-const FRAME_CLASS_NAMES: Record<Device, { frame: string; screen: string }> = {
+const FRAME_CLASS_NAMES: Record<
+  Device,
+  { frame: string; bezel?: string; screen: string }
+> = {
   window: { frame: WINDOW_CLASS_NAMES, screen: "aspect-16/10" },
   // daisyUI sizes the phone's corners in px for its 462px maximum width, so
   // they're overridden with % radii (horizontal/vertical) that scale with it.
@@ -35,7 +39,8 @@ const FRAME_CLASS_NAMES: Record<Device, { frame: string; screen: string }> = {
   },
   // Recordings made on a watch depict the watch itself on a black background
   watch: {
-    frame: "overflow-hidden rounded-box border-32 border-black bg-black",
+    frame: "overflow-hidden rounded-box bg-black",
+    bezel: "p-8",
     screen: "aspect-[1098/1598]",
   },
 };
@@ -47,11 +52,31 @@ export type DeviceFrameProps = {
   device: Device;
 
   /**
+   * A short description of the content of this {@link DeviceFrame}.
+   * Only exposed to ATs, as part of the label of its playback button.
+   */
+  label: string;
+
+  /**
+   * `true` if the playback of the content of this
+   * {@link DeviceFrame} is paused, `false` otherwise.
+   */
+  paused: boolean;
+
+  /**
    * `true` if this {@link DeviceFrame} should be accompanied by a
    * {@link ProgressTrack} that depicts its `--playback-progress`,
    * `false` otherwise (and by default).
    */
   tracked?: boolean;
+
+  /**
+   * Content to be overlaid on the screen of this {@link DeviceFrame} beside
+   * (rather than within) its playback button, e.g., a
+   * {@link FloatingExpandButton}. Its containing block spans the screen
+   * and its bezel (if any).
+   */
+  overlay?: ReactNode;
 
   /**
    * A ref to be applied to the container `<div>` of this {@link DeviceFrame}.
@@ -65,9 +90,16 @@ export type DeviceFrameProps = {
   className?: string;
 
   /**
+   * The callback to be invoked whenever the user clicks (or taps) on
+   * the screen of this {@link DeviceFrame} or on its bezel (if any).
+   */
+  onTogglePlayback: () => void;
+
+  /**
    * The content of the screen of this {@link DeviceFrame} (e.g., a video),
    * which should fill it. The screen is the containing block for any
-   * absolutely positioned content.
+   * absolutely positioned content. Must be phrasing content without any
+   * interactive elements, since the screen is part of a `<button>`.
    */
   children: ReactNode;
 };
@@ -79,14 +111,23 @@ export type DeviceFrameProps = {
  * for a phone, and a black box with rounded corners and a 32px
  * bezel for a watch.
  *
+ * The screen and its bezel (if any) form a button that, when clicked (or
+ * tapped), invokes the specified `onTogglePlayback` callback. A
+ * {@link FloatingPlaybackButton} sits in the bottom-right corner of
+ * said button, and the specified `overlay` (if any) sits above it.
+ *
  * If the frame is `tracked`, its {@link ProgressTrack} spans the bottom
  * of a window or sits beneath any other {@link Device}.
  */
 export const DeviceFrame = ({
   device,
+  label,
+  paused,
   tracked = false,
+  overlay,
   ref,
   className,
+  onTogglePlayback,
   children,
 }: DeviceFrameProps) => {
   const isWindow = device === "window";
@@ -97,8 +138,28 @@ export const DeviceFrame = ({
   return (
     <div ref={ref} className={twMerge("flex flex-col gap-3", className)}>
       <div className={FRAME_CLASS_NAMES[device].frame}>
-        <div className={twMerge("relative", FRAME_CLASS_NAMES[device].screen)}>
-          {children}
+        {/* `w-full` b/c a `mockup-phone` is a grid that centers its items */}
+        <div className="group/player relative w-full">
+          <button
+            type="button"
+            aria-label={`${paused ? "Play" : "Pause"} video: ${label}`}
+            className={twMerge(
+              "block w-full cursor-pointer",
+              FRAME_CLASS_NAMES[device].bezel,
+            )}
+            onClick={onTogglePlayback}
+          >
+            <span
+              className={twMerge(
+                "relative block",
+                FRAME_CLASS_NAMES[device].screen,
+              )}
+            >
+              {children}
+            </span>
+            <FloatingPlaybackButton paused={paused} />
+          </button>
+          {overlay}
         </div>
         {isWindow && progressTrack}
       </div>
@@ -363,30 +424,16 @@ export const LoopingVideo = ({
 
   return (
     <>
-      <DeviceFrame ref={rootRef} device={device} tracked className={className}>
-        <div className="group/player relative size-full">
-          <button
-            type="button"
-            aria-label={`${paused ? "Play" : "Pause"} video: ${label}`}
-            className="block size-full cursor-pointer"
-            onClick={() => setPaused(!paused)}
-          >
-            <video
-              ref={videoRef}
-              src={src}
-              muted
-              loop
-              playsInline
-              disablePictureInPicture
-              disableRemotePlayback
-              preload="metadata"
-              className="block size-full object-cover"
-            />
-            <FloatingPlaybackButton paused={paused} />
-          </button>
-          {/* Recordings from other devices are already
-              displayed at roughly their native size */}
-          {device === "window" && (
+      <DeviceFrame
+        ref={rootRef}
+        device={device}
+        label={label}
+        paused={paused}
+        tracked
+        overlay={
+          // Recordings from other devices are already
+          // displayed at roughly their native size
+          device === "window" && (
             <FloatingExpandButton
               label={`Expand video: ${label}`}
               paused={paused}
@@ -394,8 +441,22 @@ export const LoopingVideo = ({
                 setTimeWhenExpanded(videoRef.current?.currentTime ?? 0)
               }
             />
-          )}
-        </div>
+          )
+        }
+        className={className}
+        onTogglePlayback={() => setPaused(!paused)}
+      >
+        <video
+          ref={videoRef}
+          src={src}
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="metadata"
+          className="block size-full object-cover"
+        />
       </DeviceFrame>
 
       {timeWhenExpanded !== null && (

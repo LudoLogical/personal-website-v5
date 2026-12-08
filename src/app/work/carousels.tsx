@@ -276,27 +276,20 @@ export const DeviceVideoCarousel = ({
       <div className="flex flex-col items-center gap-x-10 gap-y-4 @xl:flex-row @xl:justify-center">
         <DeviceFrame
           device={device}
+          label={captions[currentDemoIndex]}
+          paused={paused}
           className={twMerge(
             "w-full shrink-0",
             PORTRAIT_FRAME_WIDTH_CLASS_NAMES[device],
           )}
+          onTogglePlayback={() => setPaused(!paused)}
         >
-          <div className="group/player relative size-full">
-            <button
-              type="button"
-              aria-label={`${paused ? "Play" : "Pause"} video: ${captions[currentDemoIndex]}`}
-              className="block size-full cursor-pointer"
-              onClick={() => setPaused(!paused)}
-            >
-              <CarouselVideos
-                demos={demos}
-                videoRefs={videoRefs}
-                currentDemoIndex={currentDemoIndex}
-                onEnded={(demoIndex) => showDemo(demoIndex + 1)}
-              />
-              <FloatingPlaybackButton paused={paused} />
-            </button>
-          </div>
+          <CarouselVideos
+            demos={demos}
+            videoRefs={videoRefs}
+            currentDemoIndex={currentDemoIndex}
+            onEnded={(demoIndex) => showDemo(demoIndex + 1)}
+          />
         </DeviceFrame>
 
         {/* Wide layout: every caption, beside the frame */}
