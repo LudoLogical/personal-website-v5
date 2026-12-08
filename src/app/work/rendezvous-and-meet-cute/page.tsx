@@ -1,12 +1,7 @@
 import type { Metadata } from "next";
-import {
-  Callout,
-  Caption,
-  Figure,
-  Paragraph,
-  Testimonial,
-} from "@/app/work/atoms";
+import { Callout, Caption, Paragraph, Testimonial } from "@/app/work/atoms";
 import { DeviceVideoCarousel, DiagramCarousel } from "@/app/work/carousels";
+import { Figure } from "@/app/work/figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
@@ -174,6 +169,7 @@ const RendezvousAndMeetCute = () => (
                 <DiagramCarousel
                   diagrams={USER_FLOWS}
                   caption={USER_FLOWS_CAPTION}
+                  expandable
                 />
               </ActivityAccordionItem>
 
@@ -182,6 +178,7 @@ const RendezvousAndMeetCute = () => (
               >
                 <Figure
                   picture={PICTURES.componentsLockup}
+                  expandable
                   sizes="(min-width: 1024px) 694px, 100vw"
                   className="gap-6"
                 />

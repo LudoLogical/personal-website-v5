@@ -4,9 +4,10 @@ import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
 import InfoDialog from "@/components/InfoDialog";
 import Logo from "@/components/Logo";
-import { ClientLogo, Eyebrow, Figure, Paragraph } from "./atoms";
+import { ClientLogo, Eyebrow, Paragraph } from "./atoms";
 import { DeviceVideoCarousel } from "./carousels";
 import { PORTRAIT_FRAME_WIDTH_CLASS_NAMES } from "./devices";
+import { Figure } from "./figures";
 import type {
   AdditionalActivity,
   Client,

@@ -91,10 +91,11 @@ export type FloatingExpandButtonProps = {
   label: string;
 
   /**
-   * `true` if the media player that contains this
-   * {@link FloatingExpandButton} is paused, `false` otherwise.
+   * `true` if this {@link FloatingExpandButton} should always be visible,
+   * `false` if it should be hidden unless its parent `group/player`
+   * is hovered or has focus (e.g., while a video is playing).
    */
-  paused: boolean;
+  visible: boolean;
 
   /**
    * The callback to be invoked whenever the user
@@ -104,13 +105,13 @@ export type FloatingExpandButtonProps = {
 };
 
 /**
- * Renders a button in the top-right corner of a media player that shows
- * a "maximize" icon. While playback is not `paused`, the button is hidden
+ * Renders a button in the top-right corner of a media player (or picture)
+ * that shows a "maximize" icon. Unless `visible`, the button is hidden
  * unless its parent `group/player` is hovered or has focus.
  */
 export const FloatingExpandButton = ({
   label,
-  paused,
+  visible,
   onClick,
 }: FloatingExpandButtonProps) => (
   <button
@@ -119,7 +120,7 @@ export const FloatingExpandButton = ({
     className={twMerge(
       FLOATING_BUTTON_CLASS_NAMES,
       "top-3 right-3 cursor-pointer",
-      !paused &&
+      !visible &&
         "opacity-0 group-hover/player:opacity-100 group-has-focus-visible/player:opacity-100",
     )}
     onClick={onClick}

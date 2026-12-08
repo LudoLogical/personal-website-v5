@@ -17,6 +17,7 @@ import {
   PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
   WINDOW_CLASS_NAMES,
 } from "./devices";
+import { ExpandedFigure } from "./figures";
 import { useTimedCarousel, useVideoCarousel } from "./playback";
 import type { Demo, Device, LinkCaptionedPicture, Picture } from "./types";
 import { DeviceFrame, ExpandedVideo } from "./videos";
@@ -160,7 +161,7 @@ export const VideoCarousel = ({ demos }: VideoCarouselProps) => {
           </button>
           <FloatingExpandButton
             label={`Expand video: ${currentCaption}`}
-            paused={paused}
+            visible={paused}
             onClick={() =>
               setTimeWhenExpanded(
                 videoRefs.current[currentDemoIndex]?.currentTime ?? 0,
@@ -476,6 +477,13 @@ export type DiagramCarouselProps = {
   caption: ReactNode;
 
   /**
+   * `true` if this {@link DiagramCarousel} should feature a button that
+   * opens an {@link ExpandedFigure} version of the current diagram,
+   * `false` otherwise (and by default).
+   */
+  expandable?: boolean;
+
+  /**
    * Classes for the container `<figure>` of this {@link DiagramCarousel}.
    */
   className?: string;
@@ -494,20 +502,34 @@ export type DiagramCarouselProps = {
  * how much of the fixed display duration has elapsed.
  *
  * The carousel is paused by default if the user `prefers-reduced-motion`.
+ *
+ * If this component is `expandable`, a {@link FloatingExpandButton} in the
+ * top-right corner of the inset panel opens an {@link ExpandedFigure} version
+ * of the current diagram (or of its `expanded` counterpart, if any) that
+ * suspends the carousel until it is closed.
  */
 export const DiagramCarousel = ({
   diagrams,
   caption,
+  expandable = false,
   className,
 }: DiagramCarouselProps) => {
   const rootRef = useRef<HTMLElement>(null);
 
+  const [expanded, setExpanded] = useState(false);
   const {
     currentItemIndex: diagramIndex,
     paused,
     setPaused,
     showItem: showDiagram,
-  } = useTimedCarousel(rootRef, diagrams.length, DIAGRAM_PLAYBACK_DURATION);
+  } = useTimedCarousel(
+    rootRef,
+    diagrams.length,
+    DIAGRAM_PLAYBACK_DURATION,
+    expanded,
+  );
+
+  const diagramPosition = `${diagramIndex + 1} of ${diagrams.length}`;
 
   return (
     <figure ref={rootRef} className={twMerge("flex flex-col gap-4", className)}>
@@ -526,6 +548,23 @@ export const DiagramCarousel = ({
             )}
           />
         ))}
+
+        {expandable && (
+          <FloatingExpandButton
+            label={`Expand diagram ${diagramPosition}`}
+            visible
+            onClick={() => setExpanded(true)}
+          />
+        )}
+
+        {expanded && (
+          <ExpandedFigure
+            picture={diagrams[diagramIndex].expanded ?? diagrams[diagramIndex]}
+            label={`Expanded diagram ${diagramPosition}`}
+            padded
+            onClose={() => setExpanded(false)}
+          />
+        )}
       </div>
 
       <CarouselControls

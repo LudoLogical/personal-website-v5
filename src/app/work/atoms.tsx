@@ -2,7 +2,7 @@ import { Quote, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { twMerge } from "tailwind-merge";
-import type { Client, Picture, TeamMember } from "./types";
+import type { Client, TeamMember } from "./types";
 
 export type ParagraphProps = {
   /**
@@ -96,53 +96,6 @@ export const Caption = ({ children }: CaptionProps) => (
   <figcaption className="px-4 text-center text-sm text-balance text-base-content/60 text-box-trim">
     {children}
   </figcaption>
-);
-
-export type FigureProps = {
-  /**
-   * The {@link Picture} to be rendered in this {@link Figure}.
-   */
-  picture: Picture;
-
-  /**
-   * The `sizes` attribute of the `<img>` in this {@link Figure}. Defaults
-   * to a value that assumes a {@link Figure} as wide as the page's content.
-   */
-  sizes?: string;
-
-  /**
-   * Classes for the container `<figure>` of this {@link Figure}.
-   */
-  className?: string;
-
-  /**
-   * Classes for the `<img>` in this {@link Figure}. Applied
-   * after (and thus take precedence over) internal defaults.
-   */
-  imageClassName?: string;
-};
-
-/**
- * Renders the specified {@link Picture} with
- * rounded corners and above its `caption` (if any).
- */
-export const Figure = ({
-  picture: { src, alt, width, height, caption },
-  sizes = "(min-width: 1024px) 728px, 100vw",
-  className,
-  imageClassName,
-}: FigureProps) => (
-  <figure className={twMerge("flex flex-col gap-4", className)}>
-    <Image
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      sizes={sizes}
-      className={twMerge("h-auto w-full rounded-box", imageClassName)}
-    />
-    {caption && <Caption>{caption}</Caption>}
-  </figure>
 );
 
 export type TestimonialProps = {

@@ -436,7 +436,7 @@ export const LoopingVideo = ({
           device === "window" && (
             <FloatingExpandButton
               label={`Expand video: ${label}`}
-              paused={paused}
+              visible={paused}
               onClick={() =>
                 setTimeWhenExpanded(videoRef.current?.currentTime ?? 0)
               }

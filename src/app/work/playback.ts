@@ -234,17 +234,21 @@ type TimedCarouselState = {
  * @param numItems the number of items in the carousel
  * @param itemDuration the duration, in milliseconds, for which
  *                     the carousel should show each of its items
+ * @param suspended `true` if the carousel's playback must be interrupted
+ *                  (e.g., because it is covered by a dialog that shows the
+ *                  same item), `false` otherwise (and by default)
  * @returns the {@link TimedCarouselState} of the carousel
  */
 export const useTimedCarousel = (
   ref: RefObject<HTMLElement | null>,
   numItems: number,
   itemDuration: number,
+  suspended = false,
 ): TimedCarouselState => {
   // The duration, in milliseconds, for which the current item has been shown
   const elapsedDuration = useRef(0);
 
-  const { paused, playing, setPaused } = usePlaybackState(ref);
+  const { paused, playing, setPaused } = usePlaybackState(ref, suspended);
   const [currentItemIndex, setCurrentItemIndex] = useState(0);
 
   const showItem = (nextItemIndex: number) => {

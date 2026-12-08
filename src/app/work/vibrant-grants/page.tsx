@@ -1,13 +1,8 @@
 import { Award } from "lucide-react";
 import type { Metadata } from "next";
-import {
-  Caption,
-  ClientLogo,
-  Figure,
-  Paragraph,
-  Testimonial,
-} from "@/app/work/atoms";
+import { Caption, ClientLogo, Paragraph, Testimonial } from "@/app/work/atoms";
 import { PhotoCarousel, VideoCarousel } from "@/app/work/carousels";
+import { Figure } from "@/app/work/figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
@@ -202,11 +197,13 @@ const VibrantGrants = () => (
                       image heights differ */}
                   <Figure
                     picture={PICTURES.dendrogram}
+                    expandable
                     sizes={HALF_WIDTH_SIZES}
                     className="row-span-2 grid grid-rows-subgrid"
                   />
                   <Figure
                     picture={PICTURES.usabilityTesting}
+                    expandable
                     sizes={HALF_WIDTH_SIZES}
                     className="row-span-2 grid grid-rows-subgrid"
                     imageClassName="self-start"

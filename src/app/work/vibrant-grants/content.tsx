@@ -184,7 +184,7 @@ export const PICTURES = {
   },
   dendrogram: {
     src: "/case-studies/vibrant-grants/diagrams/dendrogram-mini.png",
-    alt: "A diagram in which twenty concepts merge into six color-coded clusters merge at levels of concensus that range from 100% to 50%.",
+    alt: "A diagram in which twenty concepts merge into six color-coded clusters at levels of consensus that range from 100% to 50%.",
     width: 1352,
     height: 1212,
     caption: (
@@ -208,6 +208,13 @@ export const PICTURES = {
         common groupings.
       </>
     ),
+    expanded: {
+      src: "/case-studies/vibrant-grants/diagrams/dendrogram-full.png",
+      // TODO: Review this alt text, which Claude drafted
+      alt: "A diagram in which twenty labeled concepts merge into six color-coded clusters at levels of consensus that range from 100% to 50%. Yellow: Capacity Assessment, Financial Tracking, Virtual Support Center, and Manage Organizational Data. Red: About the Portal and Public Data Explorer. Blue, each unmerged until 50%: Creative Advocacy Playbook, Ecosystem Mapping, and Sustainable Development Goals. Green: Impact Tracking and Data Story Reports. Orange: Explore Community Data, Neighborhood Stories, Community Voices, Environmental Justice Tracks, and Sustainability Sub-Index. Pink, which merges into orange: The Vibrancy Index, Interactive Analysis, Opportunity Sub-Index, and Culture Sub-Index.",
+      width: 2279,
+      height: 1481,
+    },
   },
   usabilityTesting: {
     src: "/case-studies/vibrant-grants/diagrams/usability-testing.png",

@@ -62,6 +62,13 @@ export type Picture = {
    * it appears as a figure. Omitted if no explanation is necessary.
    */
   caption?: ReactNode;
+
+  /**
+   * The {@link Picture} to be shown in place of this one wherever it is
+   * expanded (e.g., a more detailed version of a diagram). Omitted if
+   * this {@link Picture} itself should be shown.
+   */
+  expanded?: Omit<Picture, "caption" | "expanded">;
 };
 
 /**
