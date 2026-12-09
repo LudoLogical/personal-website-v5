@@ -7,8 +7,8 @@ import {
   type PointerEvent,
   type ReactNode,
 } from "react";
-import { twMerge } from "tailwind-merge";
 import useTapOutside from "@/hooks/useTapOutside";
+import { twMerge } from "@/lib/twMerge";
 
 /**
  * The minimum duration, in milliseconds, for which a single hover

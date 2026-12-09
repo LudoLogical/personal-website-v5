@@ -1,6 +1,5 @@
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
-import { twMerge } from "tailwind-merge";
 import CharCodeText from "@/components/CharCodeText";
 import ConnectingDotsText from "@/components/ConnectingDotsText";
 import DiagramAnimation from "@/components/DiagramAnimation";
@@ -8,6 +7,7 @@ import HoverOrTapAffordance from "@/components/HoverOrTapAffordance";
 import IcebergExplainerText from "@/components/IcebergExplainerText";
 import SpokenTips from "@/components/SpokenTips";
 import WaveText from "@/components/WaveText";
+import { twMerge } from "@/lib/twMerge";
 import { ARROWS, DOT_POSITIONS, LEVELS, TIPS } from "./content";
 
 const Home = () => {

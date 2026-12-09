@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
+import { twMerge } from "@/lib/twMerge";
 import type { Organization, Skill } from "./types";
 
 export type OrgLogoProps = {

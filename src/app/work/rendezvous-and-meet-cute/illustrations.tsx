@@ -18,7 +18,7 @@ import {
   MdOutlineEmergencyShare,
   MdOutlineVideocam,
 } from "react-icons/md";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
 
 /**
  * The distance, as a percentage of the diameter of the ring in the

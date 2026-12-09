@@ -3,8 +3,8 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
-import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
+import { twMerge } from "@/lib/twMerge";
 import { Caption } from "./atoms";
 import {
   ControlButton,
@@ -14,13 +14,14 @@ import {
   ProgressTracks,
 } from "./controls";
 import {
+  DeviceFrame,
   PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
   WINDOW_CLASS_NAMES,
 } from "./devices";
 import { ExpandedFigure } from "./figures";
 import { useTimedCarousel, useVideoCarousel } from "./playback";
 import type { Demo, Device, LinkCaptionedPicture, Picture } from "./types";
-import { DeviceFrame, ExpandedVideo } from "./videos";
+import { ExpandedVideo } from "./videos";
 
 /**
  * The duration, in milliseconds, for which a {@link PhotoCarousel}
@@ -276,6 +277,7 @@ export const DeviceVideoCarousel = ({
     <div ref={rootRef} className={twMerge("@container", className)}>
       <div className="flex flex-col items-center gap-x-10 gap-y-4 @xl:flex-row @xl:justify-center">
         <DeviceFrame
+          kind="interactive"
           device={device}
           label={captions[currentDemoIndex]}
           paused={paused}

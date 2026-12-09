@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** reviewed, not started. Every question in `implementation-questions.md` is answered.
+**Status:** phase 1 done. Every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -184,13 +184,16 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
    - Render `footer` where a tracked frame's track goes (inside a window's frame beneath its screen, or else beneath the frame), and beneath the track when there is one.
    - Move `PHONE_SCREEN_WIDTH` (exported) here from `sections.tsx`, which imports it until phase 6.
    - Update the imports in `videos.tsx`, `carousels.tsx`, `sections.tsx`, and `types.ts`, and pass `kind="interactive"` at the two existing call sites (`LoopingVideo` and `DeviceVideoCarousel`).
+   - Destructuring and call sites follow the conventional order rather than the declared one (I31): `ref`, `kind`, `device`, `label`, `paused`, `tracked`, `overlay`, `footer`, `className`, `onTogglePlayback`.
 3. **`atoms.tsx`:**
    - `Caption` gains `detached?: boolean` (= `false`): "`true` if this `Caption` is detached from any `<figure>` and thus rendered as a `<p>`, `false` otherwise (and by default)." (I14)
    - `Eyebrow` gains:
-     - `isCaption?: boolean` (= `false`), which renders a centered `<figcaption>` with `text-box-trim` instead of a `<p>`;
+     - `isCaption?: boolean` (= `false`), which renders a centered `<figcaption>` with `text-box-trim` instead of a `<p>` (I29: the root is `flex` only with an `icon`, since `text-box-trim` has no effect on flex containers);
      - `highlighted?: boolean` (= `false`), which switches its text from `text-base-content/50` to `text-primary`;
      - `className?: string`, for its root, applied after its defaults (I24).
    - `Eyebrow` resolves its element (`isCaption ? "figcaption" : "p"`) and its size class (`EYEBROW_SIZE_CLASS_NAMES`, a `Record` with only `xs` for now) internally, and its doc comment gets the `@privateRemarks` [below](#eyebrow-i12) (I12).
+
+4. **`src/lib/twMerge.ts`** (I30): a `twMerge` built with `extendTailwindMerge`, which registers `text-box-trim` as its own class group so that it no longer overrides text colors. Every module that imports `twMerge` imports it from `@/lib/twMerge`, a `no-restricted-imports` rule in `eslint.config.mjs` enforces this, and AGENTS.md's `src/lib/` entry covers it. `globals.css` notes both of `text-box-trim`'s pitfalls.
 
 **Expected differences:** none on either page or in the ARIA snapshots.
 
@@ -218,7 +221,7 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
      - At phone scale iff `picture.device` (absorbing `PhoneScreenCrop`): as wide as a phone frame (`PORTRAIT_FRAME_WIDTH_CLASS_NAMES.phone`), less its 22px of border and padding, times `picture.width / PHONE_SCREEN_WIDTH`.
      - Given `picture.compact`, both images, plus a `<style>` scoped by `useId()` (I20): the root is an `@container` that carries the ID in a `data-*` attribute, and the style hides the main image below `picture.width` pixels and the compact one from there up.
      - Iff `expandable`, a `FloatingExpandButton` in the image's top-right corner, which opens a `Lightbox` showing `picture.expanded ?? picture` (`object-contain`, never padded, I10).
-   - `SplitPictureBody({ left, right, noCaption, sizes })`, from `SplitPicture`: the two images overlapping in one grid cell, clipped to their halves and rounded together. Unless `noCaption`, their captions follow as two plain `Eyebrow`s, centered under their halves, 24px beneath the image (I24: `className="justify-center text-center text-box-trim"`). Its props keep `SplitPicture`'s both-or-neither caption union.
+   - `SplitPictureBody({ left, right, noCaption, sizes })`, from `SplitPicture`: the two images overlapping in one grid cell, clipped to their halves and rounded together. Unless `noCaption`, their captions follow as two plain `Eyebrow`s, centered under their halves, 24px beneath the image (I24, I29: `className="text-center text-box-trim"`). Its props keep `SplitPicture`'s both-or-neither caption union.
 4. **`dialogs.tsx`** (no directive): `Lightbox` with the picture chrome only (`label`, `aspectRatio`, `onClose`, and `children`). It owns:
    - the `<dialog>`, opened with `showModal()` on mount (guarded for strict mode), with `aria-label={label}`;
    - closing on the close button, Escape, and backdrop clicks, then calling `onClose`;

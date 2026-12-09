@@ -1,16 +1,11 @@
 "use client";
 
 import { Pause, Play, X } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
-import { twMerge } from "tailwind-merge";
+import { useEffect, useRef, useState } from "react";
 import useEveryAnimationFrame from "@/hooks/useEveryAnimationFrame";
-import {
-  ControlButton,
-  FloatingExpandButton,
-  FloatingPlaybackButton,
-  ProgressTrack,
-} from "./controls";
-import { WINDOW_CLASS_NAMES } from "./devices";
+import { twMerge } from "@/lib/twMerge";
+import { ControlButton, FloatingExpandButton, ProgressTrack } from "./controls";
+import { DeviceFrame, WINDOW_CLASS_NAMES } from "./devices";
 import {
   getProgressFraction,
   showProgress,
@@ -18,155 +13,6 @@ import {
   usePlaybackState,
 } from "./playback";
 import type { Device } from "./types";
-
-/**
- * The classes for the frame of each {@link Device} (`frame`), for the bezel
- * (if any) that surrounds its screen within that frame (`bezel`), and for
- * the element within that frame which its content fills (`screen`).
- */
-const FRAME_CLASS_NAMES: Record<
-  Device,
-  { frame: string; bezel?: string; screen: string }
-> = {
-  window: { frame: WINDOW_CLASS_NAMES, screen: "aspect-16/10" },
-  // daisyUI sizes the phone's corners in px for its 462px maximum width, so
-  // they're overridden with % radii (horizontal/vertical) that scale with it.
-  // Its screen dictates its aspect ratio so recordings fill it exactly.
-  phone: {
-    frame: "mockup-phone aspect-auto rounded-[14%/6.5%] [corner-shape:round]",
-    screen:
-      "mockup-phone-display aspect-[616/1336] h-auto rounded-[11%/5.1%] [corner-shape:round]",
-  },
-  // Recordings made on a watch depict the watch itself on a black background
-  watch: {
-    frame: "overflow-hidden rounded-box bg-black",
-    bezel: "p-8",
-    screen: "aspect-[1098/1598]",
-  },
-};
-
-export type DeviceFrameProps = {
-  /**
-   * The {@link Device} whose frame is to be rendered.
-   */
-  device: Device;
-
-  /**
-   * A short description of the content of this {@link DeviceFrame}.
-   * Only exposed to ATs, as part of the label of its playback button.
-   */
-  label: string;
-
-  /**
-   * `true` if the playback of the content of this
-   * {@link DeviceFrame} is paused, `false` otherwise.
-   */
-  paused: boolean;
-
-  /**
-   * `true` if this {@link DeviceFrame} should be accompanied by a
-   * {@link ProgressTrack} that depicts its `--playback-progress`,
-   * `false` otherwise (and by default).
-   */
-  tracked?: boolean;
-
-  /**
-   * Content to be overlaid on the screen of this {@link DeviceFrame} beside
-   * (rather than within) its playback button, e.g., a
-   * {@link FloatingExpandButton}. Its containing block spans the screen
-   * and its bezel (if any).
-   */
-  overlay?: ReactNode;
-
-  /**
-   * A ref to be applied to the container `<div>` of this {@link DeviceFrame}.
-   */
-  ref?: Ref<HTMLDivElement>;
-
-  /**
-   * Classes for the container `<div>` of this {@link DeviceFrame}.
-   * Used to set its width (which determines its height).
-   */
-  className?: string;
-
-  /**
-   * The callback to be invoked whenever the user clicks (or taps) on
-   * the screen of this {@link DeviceFrame} or on its bezel (if any).
-   */
-  onTogglePlayback: () => void;
-
-  /**
-   * The content of the screen of this {@link DeviceFrame} (e.g., a video),
-   * which should fill it. The screen is the containing block for any
-   * absolutely positioned content. Must be phrasing content without any
-   * interactive elements, since the screen is part of a `<button>`.
-   */
-  children: ReactNode;
-};
-
-/**
- * Renders the specified `children` in the screen of the frame of
- * the specified {@link Device}: a `mockup-window` for a window, a
- * `mockup-phone` (without a camera, which recordings already depict)
- * for a phone, and a black box with rounded corners and a 32px
- * bezel for a watch.
- *
- * The screen and its bezel (if any) form a button that, when clicked (or
- * tapped), invokes the specified `onTogglePlayback` callback. A
- * {@link FloatingPlaybackButton} sits in the bottom-right corner of
- * said button, and the specified `overlay` (if any) sits above it.
- *
- * If the frame is `tracked`, its {@link ProgressTrack} spans the bottom
- * of a window or sits beneath any other {@link Device}.
- */
-export const DeviceFrame = ({
-  device,
-  label,
-  paused,
-  tracked = false,
-  overlay,
-  ref,
-  className,
-  onTogglePlayback,
-  children,
-}: DeviceFrameProps) => {
-  const isWindow = device === "window";
-  const progressTrack = tracked && (
-    <ProgressTrack active className={isWindow ? "rounded-none" : undefined} />
-  );
-
-  return (
-    <div ref={ref} className={twMerge("flex flex-col gap-3", className)}>
-      <div className={FRAME_CLASS_NAMES[device].frame}>
-        {/* `w-full` b/c a `mockup-phone` is a grid that centers its items */}
-        <div className="group/player relative w-full">
-          <button
-            type="button"
-            aria-label={`${paused ? "Play" : "Pause"} video: ${label}`}
-            className={twMerge(
-              "block w-full cursor-pointer",
-              FRAME_CLASS_NAMES[device].bezel,
-            )}
-            onClick={onTogglePlayback}
-          >
-            <span
-              className={twMerge(
-                "relative block",
-                FRAME_CLASS_NAMES[device].screen,
-              )}
-            >
-              {children}
-            </span>
-            <FloatingPlaybackButton paused={paused} />
-          </button>
-          {overlay}
-        </div>
-        {isWindow && progressTrack}
-      </div>
-      {!isWindow && progressTrack}
-    </div>
-  );
-};
 
 export type ExpandedVideoProps = {
   /**
@@ -426,6 +272,7 @@ export const LoopingVideo = ({
     <>
       <DeviceFrame
         ref={rootRef}
+        kind="interactive"
         device={device}
         label={label}
         paused={paused}

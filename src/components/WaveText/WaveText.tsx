@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
 import styles from "./WaveText.module.css";
 
 export type WaveTextProps = {

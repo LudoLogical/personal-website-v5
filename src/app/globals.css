@@ -65,6 +65,10 @@
  * Trims the space above the first line of a block of text down to its
  * cap height and the space below the last line down to its baseline, so
  * that margins, padding, and gaps measure the gaps that are actually seen.
+ *
+ * Note: Has no effect on flex or grid containers (but works on their items).
+ * Registered in `src/lib/twMerge.ts`, without which `twMerge()` would
+ * mistake it for a text color.
  */
 @utility text-box-trim {
   text-box: trim-both cap alphabetic;

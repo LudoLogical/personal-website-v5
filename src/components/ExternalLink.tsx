@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
 
 const KIND_CLASS_NAMES: Record<ExternalLinkProps["kind"], string> = {
   underline: "inline link whitespace-nowrap link-hover",

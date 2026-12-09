@@ -1,9 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type InfoDialog from "@/components/InfoDialog";
+import type { ClientLogo } from "./atoms";
 import type { DeviceVideoCarouselProps } from "./carousels";
+import type { DeviceFrame } from "./devices";
 import type { Section, Subsection } from "./sections";
-import type { DeviceFrame } from "./videos";
 
 /**
  * A heading that labels a {@link Section}
@@ -34,6 +35,13 @@ export type SectionHeading = Heading & {
 };
 
 /**
+ * A kind of device from whose screen an asset (a screen recording, or a
+ * picture of part of a screen) was captured, and thus the kind of
+ * {@link DeviceFrame} in which (or at whose scale) it is presented.
+ */
+export type Device = "window" | "phone" | "watch";
+
+/**
  * An image and its associated sizing and caption information.
  */
 export type Picture = {
@@ -58,6 +66,14 @@ export type Picture = {
   height: number;
 
   /**
+   * The {@link Device} from whose screen this {@link Picture} was cropped, if
+   * any, in which case it's drawn at the scale at which it would appear on
+   * the screen of said {@link Device}'s {@link DeviceFrame}. Omitted if this
+   * {@link Picture} isn't part of a screen.
+   */
+  device?: Extract<Device, "phone">;
+
+  /**
    * The caption to be displayed beneath this {@link Picture} wherever
    * it appears as a figure. Omitted if no explanation is necessary.
    */
@@ -66,9 +82,19 @@ export type Picture = {
   /**
    * The {@link Picture} to be shown in place of this one wherever it is
    * expanded (e.g., a more detailed version of a diagram). Omitted if
-   * this {@link Picture} itself should be shown.
+   * this {@link Picture} itself should be shown. Only its image is shown,
+   * so its own `caption`, `expanded`, and `compact` are ignored.
    */
-  expanded?: Omit<Picture, "caption" | "expanded">;
+  expanded?: Picture;
+
+  /**
+   * The {@link Picture} to be shown in place of this one wherever its
+   * container is narrower than this one's intrinsic `width` (e.g., a
+   * vertical version of a horizontal diagram). Omitted if this
+   * {@link Picture} suits containers of every width. Only its image
+   * is shown, so its own `caption`, `expanded`, and `compact` are ignored.
+   */
+  compact?: Picture;
 };
 
 /**
@@ -88,6 +114,50 @@ export type LinkCaptionedPicture = Omit<Picture, "caption"> & {
 };
 
 /**
+ * A screen recording of a product presented in a case study. Generic in its
+ * `device` so that a collection of {@link Video}s can require them all to
+ * have been recorded on the same {@link Device}.
+ */
+export type Video<D extends Device = Device> = {
+  /**
+   * The path (in `public/`) to the video file for this {@link Video}.
+   */
+  src: string;
+
+  /**
+   * A short description of this {@link Video}, which serves
+   * as its accessible name wherever it appears.
+   */
+  alt: string;
+
+  /**
+   * The width, in pixels, at which this {@link Video} displays, i.e., after
+   * any non-square pixels are applied (e.g., 1920 for a recording encoded at
+   * 1920×1080 with 9:10 pixels, which displays at 1920×1200).
+   */
+  width: number;
+
+  /**
+   * The height, in pixels, at which this {@link Video} displays,
+   * i.e., after any non-square pixels are applied (see `width`).
+   */
+  height: number;
+
+  /**
+   * The {@link Device} on which this {@link Video} was recorded,
+   * and thus the {@link DeviceFrame} in which it is presented.
+   */
+  device: D;
+
+  /**
+   * A summary of what this {@link Video} shows, to be displayed as its
+   * caption wherever it appears (unless suppressed there). Omitted if
+   * no explanation is necessary.
+   */
+  caption?: ReactNode;
+};
+
+/**
  * A screen recording showing a workflow
  * from a product presented in a case study.
  */
@@ -104,10 +174,111 @@ export type Demo = {
 };
 
 /**
- * A kind of device on which a screen recording can be
- * made and thus the kind of frame in which it is presented.
+ * A short note that is set apart from the body copy of a case study.
  */
-export type Device = "window" | "phone" | "watch";
+export type Callout =
+  | {
+      /**
+       * The layout of this {@link Callout}:
+       * - `"eyebrow"`: the `heading` (preceded by the `icon`, if any)
+       *                as an eyebrow above the `body`, which is bold
+       * - `"mark"`: the `icon`, enlarged, beside the `body`,
+       *             which is set as body copy
+       */
+      kind: "eyebrow";
+
+      /**
+       * The label that introduces this {@link Callout}
+       * (e.g., "Guiding Question").
+       */
+      heading: string;
+
+      /**
+       * The icon to be displayed before the `heading`.
+       * Omitted if no icon should be displayed.
+       */
+      icon?: LucideIcon;
+
+      /**
+       * The body of this {@link Callout}, which must be phrasing content.
+       */
+      body: ReactNode;
+    }
+  | {
+      kind: "mark"; // inherits doc comment from other branch
+
+      /**
+       * The icon to be displayed beside the `body`.
+       */
+      icon: LucideIcon;
+
+      body: ReactNode; // inherits doc comment from other branch
+    };
+
+/**
+ * A short item (e.g., a service or a principle) to be presented on a card.
+ */
+export type CardItem = {
+  /**
+   * The icon to be displayed above the `title`.
+   * Omitted if no icon should be displayed.
+   */
+  icon?: LucideIcon;
+
+  /**
+   * The name of this {@link CardItem}, which heads its card.
+   */
+  title: string;
+
+  /**
+   * A description of this {@link CardItem}, which must be phrasing content.
+   */
+  body: ReactNode;
+};
+
+/**
+ * Something said about a project presented in a case study (e.g., praise).
+ */
+export type Quote = {
+  /**
+   * The content of this {@link Quote} (without surrounding quotation marks).
+   */
+  text: string;
+
+  /**
+   * The person to whom this {@link Quote} is attributed.
+   * Omitted if it isn't attributed to anyone in particular.
+   */
+  attribution?: {
+    /**
+     * The full name of said person.
+     */
+    name: string;
+
+    /**
+     * A webpage about said person (e.g., their
+     * LinkedIn profile), to which their `name` links.
+     */
+    href: string;
+
+    /**
+     * The title of said person (e.g., their role and organization).
+     */
+    title: string;
+
+    /**
+     * An image (e.g., a {@link ClientLogo}) to be displayed to the left of
+     * the `name` and `title`. Omitted if no such image should be displayed.
+     */
+    mark?: ReactNode;
+  };
+
+  /**
+   * `true` if this {@link Quote} should be visually
+   * emphasized, `false` otherwise (and by default).
+   */
+  featured?: boolean;
+};
 
 /**
  * A person who worked on a product presented in a case study.

@@ -3,7 +3,7 @@
 import { ChevronDown } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
 import styles from "./Expandable.module.css";
 
 export type ExpandableProps = {

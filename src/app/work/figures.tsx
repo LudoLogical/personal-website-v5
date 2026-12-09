@@ -3,7 +3,7 @@
 import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
 import { Caption } from "./atoms";
 import { FloatingExpandButton } from "./controls";
 import type { Picture } from "./types";

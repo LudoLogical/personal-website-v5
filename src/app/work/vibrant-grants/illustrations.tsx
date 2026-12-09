@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
 import type { Picture } from "@/app/work/types";
+import { twMerge } from "@/lib/twMerge";
 
 /**
  * The names of the stakeholder groups in the {@link StakeholderDiagram},

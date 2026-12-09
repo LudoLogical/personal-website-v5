@@ -1,8 +1,14 @@
 import { Quote, type LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
+import type { AdditionalActivities, FeatureShowcase } from "./sections";
 import type { Client, TeamMember } from "./types";
+
+/**
+ * The classes that set the font size of an {@link Eyebrow}, by size.
+ */
+const EYEBROW_SIZE_CLASS_NAMES: Record<"xs", string> = { xs: "text-xs" };
 
 export type ParagraphProps = {
   /**
@@ -29,6 +35,26 @@ export type EyebrowProps = {
   icon?: LucideIcon;
 
   /**
+   * `true` if the text of this {@link Eyebrow} should be rendered in
+   * the primary color (like its `icon`), `false` otherwise (and by default).
+   */
+  highlighted?: boolean;
+
+  /**
+   * `true` if this {@link Eyebrow} captions the `<figure>` that contains it
+   * and should thus be rendered as a `<figcaption>`, centered and trimmed
+   * like a {@link Caption}, `false` otherwise (and by default).
+   */
+  isCaption?: boolean;
+
+  /**
+   * Classes for the `<p>` (or `<figcaption>`) of this {@link Eyebrow}.
+   * Note: `text-box-trim` has no effect if there's an `icon`, since
+   * said element is then a flex container.
+   */
+  className?: string;
+
+  /**
    * The text of this {@link Eyebrow}.
    */
   children: ReactNode;
@@ -37,13 +63,49 @@ export type EyebrowProps = {
 /**
  * Renders the specified `children` as a small, uppercase label
  * preceded by the specified `icon` (if any) in the primary color.
+ *
+ * @privateRemarks
+ *
+ * To add the general element and size props that the look-alikes in
+ * `TODO.md`'s Docket need, without changing any existing caller:
+ * - Element: add `as?: "p" | "span" | "h3"` (default `"p"`) as the other
+ *   branch of a union with `isCaption`, so that a caption is always a
+ *   `<figcaption>`, and resolve it where `RootElement` is resolved now.
+ *   Note that a `<span>` without an `icon` would be inline.
+ * - Size: add `size?: "xs" | "sm"` (default `"xs"`), keyed into
+ *   {@link EYEBROW_SIZE_CLASS_NAMES}.
+ * - The callers waiting for them:
+ *   - the feature eyebrow in {@link FeatureShowcase}: `as="span"` and
+ *     `highlighted`, inside its `<h4>`;
+ *   - the case-study header's kicker: `size="sm"` and `highlighted`;
+ *   - {@link AdditionalActivities}' heading: `as="h3"`.
  */
-export const Eyebrow = ({ icon: Icon, children }: EyebrowProps) => (
-  <p className="flex items-center gap-2 text-xs font-bold tracking-widest text-base-content/50 uppercase">
-    {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
-    {children}
-  </p>
-);
+export const Eyebrow = ({
+  icon: Icon,
+  highlighted = false,
+  isCaption = false,
+  className,
+  children,
+}: EyebrowProps) => {
+  const RootElement = isCaption ? "figcaption" : "p";
+  return (
+    <RootElement
+      className={twMerge(
+        EYEBROW_SIZE_CLASS_NAMES.xs,
+        "font-bold tracking-widest text-base-content/50 uppercase",
+        // `flex` only with an icon, since `text-box-trim`
+        // has no effect on flex containers
+        Icon && "flex items-center gap-2",
+        highlighted && "text-primary",
+        isCaption && "text-center text-box-trim",
+        className,
+      )}
+    >
+      {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
+      {children}
+    </RootElement>
+  );
+};
 
 export type CalloutProps = {
   /**
@@ -79,24 +141,34 @@ export const Callout = ({ heading, icon, children }: CalloutProps) => (
 
 export type CaptionProps = {
   /**
+   * `true` if this {@link Caption} is detached from any `<figure>` and
+   * thus rendered as a `<p>`, `false` otherwise (and by default).
+   */
+  detached?: boolean;
+
+  /**
    * The content of this {@link Caption}.
    */
   children: ReactNode;
 };
 
 /**
- * Renders the specified `children` as a caption for the `<figure>` that
- * contains this component, centered beneath the visual that it describes.
+ * Renders the specified `children` as a caption centered beneath the visual
+ * that it describes: the `<figcaption>` of the `<figure>` that contains this
+ * component, or a `<p>` if it's `detached`.
  *
  * Note: This component uses `text-box-trim` (which clamps the top and bottom
  * of its bounding box to the cap height of the first line and the baseline of
  * the last line, respectively, making vertical spacing easier to optimize).
  */
-export const Caption = ({ children }: CaptionProps) => (
-  <figcaption className="px-4 text-center text-sm text-balance text-base-content/60 text-box-trim">
-    {children}
-  </figcaption>
-);
+export const Caption = ({ detached = false, children }: CaptionProps) => {
+  const RootElement = detached ? "p" : "figcaption";
+  return (
+    <RootElement className="px-4 text-center text-sm text-balance text-base-content/60 text-box-trim">
+      {children}
+    </RootElement>
+  );
+};
 
 export type TestimonialProps = {
   /**

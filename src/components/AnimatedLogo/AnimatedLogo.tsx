@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { twMerge } from "tailwind-merge";
 import Logo, { type LogoProps } from "@/components/Logo";
+import { twMerge } from "@/lib/twMerge";
 import styles from "./AnimatedLogo.module.css";
 
 export type AnimatedLogoProps = Omit<LogoProps, "ref">;

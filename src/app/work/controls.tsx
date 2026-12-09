@@ -1,6 +1,6 @@
 import { Maximize2, Pause, Play } from "lucide-react";
 import type { ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
+import { twMerge } from "@/lib/twMerge";
 
 export type ControlButtonProps = {
   /**

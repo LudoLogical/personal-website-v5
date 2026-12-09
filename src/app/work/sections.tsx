@@ -1,12 +1,16 @@
 import Image from "next/image";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import { twMerge } from "tailwind-merge";
 import ExternalLink from "@/components/ExternalLink";
 import InfoDialog from "@/components/InfoDialog";
 import Logo from "@/components/Logo";
+import { twMerge } from "@/lib/twMerge";
 import { ClientLogo, Eyebrow, Paragraph } from "./atoms";
 import { DeviceVideoCarousel } from "./carousels";
-import { PORTRAIT_FRAME_WIDTH_CLASS_NAMES } from "./devices";
+import {
+  PHONE_SCREEN_WIDTH,
+  PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
+  type DeviceFrame,
+} from "./devices";
 import { Figure } from "./figures";
 import type {
   AdditionalActivity,
@@ -20,7 +24,7 @@ import type {
   SectionHeading,
   TeamMember,
 } from "./types";
-import { LoopingVideo, type DeviceFrame } from "./videos";
+import { LoopingVideo } from "./videos";
 
 /**
  * A pattern matching any contiguous group of alphanumeric characters joined
@@ -504,13 +508,6 @@ export const InsightHero = ({
     <Paragraph>{details}</Paragraph>
   </div>
 );
-
-/**
- * The width, in pixels, of the screen of each phone depicted in
- * recordings, and thus the width at which any picture of part of
- * said screen was designed.
- */
-const PHONE_SCREEN_WIDTH = 412;
 
 /**
  * The `sizes` attribute of each image in a {@link PhoneScreenCrop}. Assumes

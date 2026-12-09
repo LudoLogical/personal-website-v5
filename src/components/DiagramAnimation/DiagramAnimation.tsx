@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useRef, useState, type PointerEvent } from "react";
-import { twMerge } from "tailwind-merge";
 import useTapOutside from "@/hooks/useTapOutside";
 import useTextDimensions from "@/hooks/useTextDimensions";
+import { twMerge } from "@/lib/twMerge";
 import { getArrowheadPath, getMarkerPaths, rasterizeArrow } from "./paths";
 import { useDiagramAnimationTimeline } from "./timeline";
 import {

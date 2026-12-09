@@ -48,6 +48,24 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    // Route every `twMerge()` through the one that knows the custom utilities
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "tailwind-merge",
+              importNames: ["twMerge"],
+              message:
+                "Import `twMerge` from `@/lib/twMerge`, which recognizes this project's custom utilities.",
+            },
+          ],
+        },
+      ],
+    },
+  },
   prettier, // disables ESLint rules that conflict w/ Prettier
 ]);
 
