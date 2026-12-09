@@ -1,6 +1,6 @@
 # Visuals in case studies: target architecture (v3)
 
-This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`. It records the decisions made on 2026-12-08 (D1–D16, then D17–D29 from four rounds of answers to the open questions), the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `docs/architectures/visuals-v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. Nothing here is implemented yet. All [open questions](#open-questions) are answered. Names and signatures that a decision fixed are binding. The rest (e.g., the exact shapes of `CarouselBodyProps` and `Lightbox`'s props, and the `useCarousel()` signature) were sketches, which `implementation-plan.md` settles. The answers to the implementation questions in `docs/architectures/implementation-questions.md` refine this spec in places, each marked with its `I#`. Where the documents disagree, this order of precedence applies, from highest to lowest: `implementation-plan.md` (once it's written), the Answered section of `implementation-questions.md`, this spec, and the v3 brief (`architecture.md`).
+This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`. It records the decisions made on 2026-12-08 (D1–D16, then D17–D29 from four rounds of answers to the open questions), the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `docs/visuals-architecture/v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. Nothing here is implemented yet. All [open questions](#open-questions) are answered. Names and signatures that a decision fixed are binding. The rest (e.g., the exact shapes of `CarouselBodyProps` and `Lightbox`'s props, and the `useCarousel()` signature) were sketches, which `implementation-plan.md` settles. The answers to the implementation questions in `docs/visuals-architecture/implementation-questions.md` refine this spec in places, each marked with its `I#`. Where the documents disagree, this order of precedence applies, from highest to lowest: `implementation-plan.md` (once it's written), the Answered section of `implementation-questions.md`, this spec, and the v3 brief (`diagram-brief.md`).
 
 ## Decisions
 
@@ -360,4 +360,4 @@ These are answered, and the answers are folded into the spec above (O28 changes 
 
 ### Still open
 
-None. Every implementation question (I1–I20 in `docs/architectures/implementation-questions.md`) is answered too.
+None. Every implementation question (I1–I20 in `docs/visuals-architecture/implementation-questions.md`) is answered too.

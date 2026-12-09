@@ -1,6 +1,6 @@
 # Visuals in case studies: target architecture (v2)
 
-This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`. It records the decisions made on 2026-12-08, the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `agents/visuals-v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. Nothing here is implemented yet. Names and signatures are binding where a decision fixed them and provisional where an [open question](#open-questions) still touches them.
+This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`. It records the decisions made on 2026-12-08, the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `docs/visuals-architecture/v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. Nothing here is implemented yet. Names and signatures are binding where a decision fixed them and provisional where an [open question](#open-questions) still touches them.
 
 ## Decisions
 

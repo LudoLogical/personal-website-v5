@@ -1,8 +1,8 @@
 # Visuals overhaul: implementation questions
 
-These are the questions that implementing `visuals-v3/specification.md` raises and that the spec doesn't settle. They need answers before the implementation plan (`implementation-plan.md`) can be written in detail. Each one has background, options, and a recommendation, like the `O#` questions before them.
+These are the questions that implementing `v3/specification.md` raises and that the spec doesn't settle. They need answers before the implementation plan (`implementation-plan.md`) can be written in detail. Each one has background, options, and a recommendation, like the `O#` questions before them.
 
-Answers that change the spec are folded into it, each marked with its `I#`, and the v3 brief is kept in sync with the spec. The rest go into the plan. Where the documents disagree, this order of precedence applies, from highest to lowest: `implementation-plan.md` (once it's written), the Answered section below, `visuals-v3/specification.md`, and `visuals-v3/architecture.md`.
+Answers that change the spec are folded into it, each marked with its `I#`, and the v3 brief is kept in sync with the spec. The rest go into the plan. Where the documents disagree, this order of precedence applies, from highest to lowest: `implementation-plan.md` (once it's written), the Answered section below, `v3/specification.md`, and `v3/diagram-brief.md`.
 
 ## Answered
 
