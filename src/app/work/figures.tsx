@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { twMerge } from "@/lib/twMerge";
 import { Caption, Eyebrow } from "./atoms";
+import { CarouselBody, type CarouselBodyProps } from "./carousels";
 import type { DeviceFrame } from "./devices";
 import {
   PictureBody,
@@ -108,6 +109,33 @@ type SelfSized<T> = T & {
 };
 
 /**
+ * The caption of a carousel branch of {@link FigureProps}: either a caption
+ * for the carousel as a whole, which replaces its items' captions, or
+ * `noCaption`, which omits its items' captions. Never both.
+ */
+type CarouselCaption =
+  | {
+      /**
+       * The caption to be displayed beneath this {@link Figure}'s carousel
+       * as a whole, in place of the captions of its items. Omitted if the
+       * items' own captions (if any) should be displayed instead.
+       */
+      caption?: ReactNode;
+
+      /**
+       * `true` if the captions of the items in this {@link Figure}'s carousel
+       * should be omitted, `false` otherwise (and by default). Not allowed
+       * with a `caption`, which omits them too.
+       */
+      noCaption?: never;
+    }
+  | {
+      // Props inherit doc comments from the other branch
+      caption?: never;
+      noCaption?: boolean;
+    };
+
+/**
  * A {@link Visual} laid out by a {@link GroupBody},
  * which sets its `width` and `captionStyle`.
  */
@@ -164,6 +192,27 @@ const FigureFrame = ({
       const { kind, width, captionStyle, noCaption = false, ...props } = visual;
       body = <VideoBody {...props} />;
       caption = !noCaption && props.video.caption;
+      break;
+    }
+    case "carousel": {
+      // Rest (not each prop) to keep the carousels' union intact
+      const {
+        kind,
+        width,
+        captionStyle,
+        caption: carouselCaption,
+        noCaption = false,
+        ...props
+      } = visual;
+      body = (
+        <CarouselBody
+          {...props}
+          // A carousel-wide caption replaces the item captions
+          noCaption={noCaption || !!carouselCaption}
+          sizes={sizes}
+        />
+      );
+      caption = carouselCaption;
       break;
     }
     case "group": {
@@ -325,6 +374,36 @@ export type FigureProps = {
       >
     >
   | Sized<
+      // Props inherit doc comments from `CarouselCaption`
+      // and from `CarouselBodyProps`
+      { kind: "carousel" } & CarouselCaption &
+        Omit<
+          Extract<CarouselBodyProps, { pictures: Picture[] }>,
+          "noCaption" | "sizes"
+        >
+    >
+  | Sized<
+      // Props inherit doc comments from `CarouselCaption`
+      // and from `CarouselBodyProps`
+      { kind: "carousel" } & CarouselCaption &
+        Omit<
+          Extract<CarouselBodyProps, { videos: Video<"window">[] }>,
+          "noCaption" | "sizes"
+        >
+    >
+  | SelfSized<
+      // Props inherit doc comments from `CarouselCaption`
+      // and from `CarouselBodyProps`
+      { kind: "carousel" } & CarouselCaption &
+        Omit<
+          Extract<
+            CarouselBodyProps,
+            { videos: Video<"phone">[] | Video<"watch">[] }
+          >,
+          "noCaption" | "sizes"
+        >
+    >
+  | Sized<
       // Takes no caption, since its items have their own
       { kind: "group" } & Omit<GroupBodyProps, "width" | "captionStyle">
     >
@@ -355,8 +434,10 @@ export type Visual = FigureProps;
  * Renders the specified visual: its body, dispatched on its `kind` (or the
  * specified `children`), and its caption (if any) 24px beneath it. The
  * caption comes from the visual's asset (unless `noCaption` is set), or from
- * the `caption` prop for custom content. Groups, split pictures, and other
- * visuals whose bodies render their own captions get none here.
+ * the `caption` prop for a carousel or custom content. Groups, split
+ * pictures, carousels without a `caption` (whose items' captions sit in
+ * their controls), and other visuals whose bodies render their own
+ * captions get none here.
  *
  * The root is a `<figure>` iff there's a caption, and a `<div>` otherwise.
  * It's centered and as wide as its container allows, up to its `width`.

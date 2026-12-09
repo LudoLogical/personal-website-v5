@@ -147,6 +147,12 @@ export type CaptionProps = {
   detached?: boolean;
 
   /**
+   * Classes for the `<figcaption>` (or `<p>`) of this {@link Caption}.
+   * Applied after (and thus take precedence over) internal defaults.
+   */
+  className?: string;
+
+  /**
    * The content of this {@link Caption}.
    */
   children: ReactNode;
@@ -161,10 +167,19 @@ export type CaptionProps = {
  * of its bounding box to the cap height of the first line and the baseline of
  * the last line, respectively, making vertical spacing easier to optimize).
  */
-export const Caption = ({ detached = false, children }: CaptionProps) => {
+export const Caption = ({
+  detached = false,
+  className,
+  children,
+}: CaptionProps) => {
   const RootElement = detached ? "p" : "figcaption";
   return (
-    <RootElement className="px-4 text-center text-sm text-balance text-base-content/60 text-box-trim">
+    <RootElement
+      className={twMerge(
+        "px-4 text-center text-sm text-balance text-base-content/60 text-box-trim",
+        className,
+      )}
+    >
       {children}
     </RootElement>
   );

@@ -226,9 +226,10 @@ export type ProgressStepsProps = {
   /**
    * The captions of the items to which the steps in this
    * {@link ProgressSteps} correspond, in the order in which
-   * those items are shown.
+   * those items are shown. Each one is also the accessible
+   * name of its step, so it must contain text.
    */
-  labels: string[];
+  labels: ReactNode[];
 
   /**
    * The index (in `labels`) of the item that corresponds to the active step.
@@ -262,7 +263,8 @@ export const ProgressSteps = ({
 }: ProgressStepsProps) => (
   <ol className={twMerge("flex flex-col gap-2", className)}>
     {labels.map((label, i) => (
-      <li key={label}>
+      // The steps are a static sequence
+      <li key={i}>
         {/* Padded to enlarge the tap target */}
         <button
           type="button"

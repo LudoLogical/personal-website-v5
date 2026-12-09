@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** phases 1–3 done. Every question in `implementation-questions.md` is answered.
+**Status:** phases 1–4 done. Every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -140,12 +140,12 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
    );
    ```
 
-   Members are declared in AGENTS.md's order and documented in full.
+   Members are declared in AGENTS.md's order and documented in full. The video branches also declare the picture-only members (`itemDuration`, `aspectRatio`, `paddingClassName`, and `itemName`) as `?: never`, as `DeviceFrameProps`' `"static"` branch does, so that `CarouselBody` destructures every prop with its default in its parameter list. That destructuring uses the conventional order (`pictures`, `videos`, `itemDuration`, `aspectRatio`, `paddingClassName`, `itemName`, `expandable`, `noCaption`, `sizes`), as I31 allows.
 
 9. **`CarouselBody`'s structure:** one component that holds the state (`useCarousel` and expansion) and returns one of three layouts (pictures, window videos, or phone and watch videos), as `FeatureShowcase` returns one of its three. Its private parts stay the brief's three (`CarouselVideos`, `StatusBar`, and `CarouselControls`).
-10. **A picture carousel's own caption** sits 24px beneath its controls, matching I8's gap, up from 16px.
-11. **A video carousel with `noCaption`** (or a carousel-wide caption): the window carousel's status bar shows only its tracks, and phone and watch carousels use their narrow layout (tracks, no caption) at every width. No instance does this today.
-12. **`ProgressSteps`' `labels`** widen to `ReactNode[]`, because video captions are `ReactNode`s now. Its items are keyed by index, since they're a static sequence.
+10. **A picture carousel's own caption** sits 24px beneath its controls, matching I8's gap, up from 16px. Its item captions sit there too, all stacked in one grid cell, with all but the current one `invisible`, so that switching pictures never shifts the content beneath (I33). `Caption` gains `className` for this.
+11. **A video carousel with `noCaption`** (or a carousel-wide caption): the window carousel's status bar shows only its tracks, which fill it at every width (with `py-2.5` padding), and it has no invisible copy (I34). Phone and watch carousels use their narrow layout (tracks, no caption) at every width. No instance does this today.
+12. **`ProgressSteps`' `labels`** widen to `ReactNode[]`, because video captions are `ReactNode`s now. Its items are keyed by index, since they're a static sequence. A video without a caption gets its `alt` as its step's label, so that every step is named (I35).
 13. **`PictureBody` never draws a picture wider than its intrinsic `width`,** and it centers a narrower one. Today, only V8 needs this (the 662px state diagram isn't upscaled); every other picture is wider than its column.
 14. **`SplitPictureBody`'s labels** sit 24px beneath the image (I8's gap), up from 16px, matching the label captions of groups.
 15. **`CardsBody`:** omitting `columns` gives one column, and `2` and `3` apply from `sm` up (V17 and V18 both set it). Titles keep today's 0.875rem, which they inherit from daisyUI's `card-body` today and will set explicitly. Bodies use `text-base-content/75`, so SERVICES' text (`/70` today) darkens slightly.
@@ -257,8 +257,8 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
 3. **`carousels.tsx`:**
    - `CarouselVideos` takes `videos: Pick<Video, "src">[]`, which still fits the legacy carousels' `Demo`s.
    - `CarouselBodyProps` and `CarouselBody`, with three layouts:
-     - **Pictures:** an `aspectRatio` frame (`rounded-box`; `object-cover` on `bg-base-300`, or, with `paddingClassName`, `object-contain` on `bg-base-100` with the padding applied to each image, D18). Its pictures crossfade, and all but the current one are `aria-hidden`. Then `CarouselControls`, named by `itemName`. Then, unless `noCaption`, the current picture's caption as a `<Caption detached>`, 24px below. Iff `expandable`, a `FloatingExpandButton` in the frame opens a `Lightbox` with `picture.expanded ?? picture`, padded iff the carousel is (I10).
-     - **Window videos:** an `"interactive"` `DeviceFrame` holding `CarouselVideos`, with the `StatusBar` (the current caption and the tracks) in its `footer`. Beneath it in the same grid cell sits its invisible copy: a `"static"` frame with every caption stacked in its footer's `StatusBar` (I18). Iff `expandable`, the frame's `overlay` holds a `FloatingExpandButton` that opens a `ScrubbingPlayer` with the current video.
+     - **Pictures:** an `aspectRatio` frame (`rounded-box`; `object-cover` on `bg-base-300`, or, with `paddingClassName`, `object-contain` on `bg-base-100` with the padding applied to each image, D18). Its pictures crossfade, and all but the current one are `aria-hidden`. Then `CarouselControls`, named by `itemName`. Then, unless `noCaption`, every picture's caption as a `<Caption detached>`, stacked so that only the current one shows (I33), 24px below. Iff `expandable`, a `FloatingExpandButton` in the frame opens a `Lightbox` with `picture.expanded ?? picture`, padded iff the carousel is (I10).
+     - **Window videos:** an `"interactive"` `DeviceFrame` holding `CarouselVideos`, with the `StatusBar` (the current caption and the tracks, which it renders) in its `footer`. Beneath it in the same grid cell sits its invisible copy: a `"static"` frame with every caption stacked in its footer's `StatusBar` (I18). Iff `expandable`, the frame's `overlay` holds a `FloatingExpandButton` that opens a `ScrubbingPlayer` with the current video.
      - **Phone and watch videos:** as in `DeviceVideoCarousel`: `ProgressSteps` beside the frame when the container is wide enough, and otherwise tracks and the current caption beneath it.
 4. **`figures.tsx`:** add the three `"carousel"` branches, each with `caption?: ReactNode` XOR `noCaption?: boolean`, and dispatch them.
 5. **The preview route** adds the four carousels: VG's header videos and photos, and R&MC's header videos, user flows, and watch videos, built inline.

@@ -238,9 +238,10 @@ Draw `typed by` edges from `Picture`, `Video`, `Callout`, `CardItem`, `Quote`, a
   - **pictures:** `pictures: Picture[]`, `itemDuration?: number = 5000` (ms), `aspectRatio?: number = 16 / 9`, `paddingClassName?: string`, `itemName?: string = "image"`, `expandable?: boolean = false`
   - **window videos:** `videos: Video<"window">[]`, `expandable?: boolean = false`
   - **phone or watch videos:** `videos: Video<"phone">[] | Video<"watch">[]`, `expandable?: never`. Note: "one device per carousel."
+  - One note across both video sub-compartments: "The picture-only members are `?: never`."
 - `«component» CarouselBody` (client)
   - Member: `…props: CarouselBodyProps`.
-  - Footer: "Advance: videos when they end, pictures after `itemDuration`. Pictures sit in an `aspectRatio` frame: with no `paddingClassName`, `object-cover` on `bg-base-300`; with it, `object-contain` on `bg-base-100`. Item captions are never `<figcaption>`s: the picture carousel's is a `<Caption detached>`, and the video carousels' are plain text in their controls. A carousel-wide `caption` replaces them. Controls name items by `itemName` (pictures) or `video.alt` (videos). Expansion opens the current item, padded iff the carousel is."
+  - Footer: "Advance: videos when they end, pictures after `itemDuration`. Pictures sit in an `aspectRatio` frame: with no `paddingClassName`, `object-cover` on `bg-base-300`; with it, `object-contain` on `bg-base-100`. Item captions are never `<figcaption>`s: the picture carousel's are `<Caption detached>`s, stacked so that only the current one shows, and the video carousels' are plain text in their controls (a step falls back to its video's `alt`). A carousel-wide `caption` replaces them. Controls name items by `itemName` (pictures) or `video.alt` (videos). Expansion opens the current item, padded iff the carousel is."
   - renders:
     - `Image` ×n `[pictures]`
     - `− CarouselControls` `[pictures]`
@@ -291,7 +292,7 @@ Draw `typed by` edges from `Tone` to the `tone` members, bundled.
 ### `src/app/work/atoms.tsx`
 
 - `«component» Caption`
-  - Members: `detached?: boolean = false`, `children`.
+  - Members: `detached?: boolean = false`, `className?`, `children`.
   - Footer: "→ centered, small, muted caption text: a `<figcaption>`, or a `<p>` iff `detached` (for a caption that isn't a `<figure>`'s)."
 - `«component» Eyebrow`
   - Members: `icon?: LucideIcon`, `isCaption?: boolean = false`, `highlighted?: boolean = false`, `className?`, `children`.

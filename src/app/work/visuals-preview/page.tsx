@@ -5,6 +5,8 @@ import {
   CONNECTION_STAIRCASE_CAPTION,
   PICTURES as RMC_PICTURES,
   RETENTION_CAPTION,
+  USER_FLOWS,
+  USER_FLOWS_CAPTION,
 } from "@/app/work/rendezvous-and-meet-cute/content";
 import {
   CapabilityTable,
@@ -15,6 +17,7 @@ import {
 } from "@/app/work/rendezvous-and-meet-cute/illustrations";
 import type { Video } from "@/app/work/types";
 import {
+  CLIENT_NON_PROFIT_PHOTOS,
   GRANT_OPPORTUNITY_CAPTION,
   GRANT_OPPORTUNITY_LABEL,
   GRANT_OPPORTUNITY_PAGES,
@@ -25,6 +28,7 @@ import {
   ReceiptComparison,
   StakeholderDiagram,
 } from "@/app/work/vibrant-grants/illustrations";
+import ExternalLink from "@/components/ExternalLink";
 
 // TODO: Delete this temporary route once both case studies use `Figure`
 
@@ -34,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * The {@link Video}s in the features of `/work/vibrant-grants`,
+ * The {@link Video}s of `/work/vibrant-grants`,
  * built from today's data as phase 6 will build them.
  */
 const VG_VIDEOS = {
@@ -46,6 +50,14 @@ const VG_VIDEOS = {
     device: "window",
     caption: "Find the perfect grant opportunity",
   },
+  collaboration: {
+    src: "/case-studies/vibrant-grants/demos/collaboration.webm",
+    alt: "Team up with other like-minded organizations",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption: "Team up with other like-minded organizations",
+  },
   sources: {
     src: "/case-studies/vibrant-grants/demos/sources.webm",
     alt: "Draw from curated and familiar data sources",
@@ -53,6 +65,14 @@ const VG_VIDEOS = {
     height: 1200,
     device: "window",
     caption: "Draw from curated and familiar data sources",
+  },
+  conversation: {
+    src: "/case-studies/vibrant-grants/demos/conversation.webm",
+    alt: "Convert simple conversations into usable impact data",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption: "Convert simple conversations into usable impact data",
   },
   analysis: {
     src: "/case-studies/vibrant-grants/demos/analysis.webm",
@@ -63,6 +83,14 @@ const VG_VIDEOS = {
     caption:
       "Understand relevant data and use it to strengthen grant applications",
   },
+  tracking: {
+    src: "/case-studies/vibrant-grants/demos/tracking.webm",
+    alt: "Stay on top of every grant from start to finish",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption: "Stay on top of every grant from start to finish",
+  },
   noWriting: {
     src: "/case-studies/vibrant-grants/demos/no-writing.webm",
     alt: "Leave the Writing to the Experts",
@@ -70,20 +98,11 @@ const VG_VIDEOS = {
     height: 1200,
     device: "window",
   },
-  conversation: {
-    src: "/case-studies/vibrant-grants/demos/conversation.webm",
-    alt: "Convert simple conversations into usable impact data",
-    width: 1920,
-    height: 1200,
-    device: "window",
-    caption: "Convert simple conversations into usable impact data",
-  },
 } satisfies Record<string, Video>;
 
 /**
- * The {@link Video}s in the features of `/work/rendezvous-and-meet-cute`
- * (apart from its watch carousel's), built from today's data
- * as phase 6 will build them.
+ * The {@link Video}s of `/work/rendezvous-and-meet-cute`,
+ * built from today's data as phase 6 will build them.
  */
 const RMC_VIDEOS = {
   senderPremiumRendezvous: {
@@ -118,12 +137,36 @@ const RMC_VIDEOS = {
     device: "phone",
     caption: "See who wants to meet you IRL, even without Premium",
   },
+  config: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/config.webm",
+    alt: "Stay in control with opt-in location permissions",
+    width: 616,
+    height: 1336,
+    device: "phone",
+    caption: "Stay in control with opt-in location permissions",
+  },
   senderFree: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",
     alt: "Upsell in Context",
     width: 616,
     height: 1336,
     device: "phone",
+  },
+  watchSenderRendezvous: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
+    alt: "Sending a Rendezvous request",
+    width: 1098,
+    height: 1598,
+    device: "watch",
+    caption: "Sending a Rendezvous request",
+  },
+  watchReceiverRendezvous: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
+    alt: "Responding to a Rendezvous request",
+    width: 1098,
+    height: 1598,
+    device: "watch",
+    caption: "Responding to a Rendezvous request",
   },
   watchReceiverHelpMeFind: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
@@ -155,6 +198,37 @@ const VisualsPreview = () => (
   // Clears the navigation bar, which floats above the top of the page
   <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-36 pb-12">
     <h1 className="pb-12 text-3xl font-bold">Visuals preview</h1>
+
+    {/* The case studies' headers, which are wider than their content column */}
+    <div className="flex flex-col gap-16 pb-16">
+      <PreviewBlock label="VG / Header / carousel (window videos, expandable)">
+        <Figure
+          kind="carousel"
+          videos={[
+            VG_VIDEOS.search,
+            VG_VIDEOS.collaboration,
+            VG_VIDEOS.sources,
+            VG_VIDEOS.conversation,
+            VG_VIDEOS.analysis,
+            VG_VIDEOS.tracking,
+          ]}
+          expandable
+        />
+      </PreviewBlock>
+
+      <PreviewBlock label="R&MC / Header / carousel (phone videos)">
+        <Figure
+          kind="carousel"
+          videos={[
+            RMC_VIDEOS.senderPremiumRendezvous,
+            RMC_VIDEOS.receiverRendezvous,
+            RMC_VIDEOS.senderPremiumMeetCute,
+            RMC_VIDEOS.receiverMeetCute,
+            RMC_VIDEOS.config,
+          ]}
+        />
+      </PreviewBlock>
+    </div>
 
     {/* The case studies' content column, beside an empty
         stand-in for their table of contents */}
@@ -188,6 +262,25 @@ const VisualsPreview = () => (
               { kind: "picture", picture: VG_PICTURES.systemMappingFigurines },
               { kind: "picture", picture: VG_PICTURES.systemMappingInProgress },
             ]}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="VG / Field Work and SSIs / carousel (pictures, large)">
+          <Figure
+            kind="carousel"
+            pictures={CLIENT_NON_PROFIT_PHOTOS.map(
+              ({ caption, href, ...photo }) => ({
+                ...photo,
+                caption: (
+                  <ExternalLink kind="underline" href={href}>
+                    {caption}
+                  </ExternalLink>
+                ),
+              }),
+            )}
+            aspectRatio={4 / 3}
+            itemName="photo"
+            width="large"
           />
         </PreviewBlock>
 
@@ -276,6 +369,18 @@ const VisualsPreview = () => (
           <Figure>
             <NearbyIllustration />
           </Figure>
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Consider Every Outcome / carousel (pictures, padded, expandable)">
+          <Figure
+            kind="carousel"
+            pictures={USER_FLOWS}
+            itemDuration={10000}
+            paddingClassName="p-3 sm:p-5"
+            itemName="diagram"
+            expandable
+            caption={USER_FLOWS_CAPTION}
+          />
         </PreviewBlock>
 
         <PreviewBlock label="R&MC / Replicate Bumble's Design System / componentsLockup">
@@ -376,6 +481,16 @@ const VisualsPreview = () => (
               ...RMC_PICTURES.swapStatusesHorizontal,
               compact: RMC_PICTURES.swapStatusesVertical,
             }}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Ask and Answer / carousel (watch videos)">
+          <Figure
+            kind="carousel"
+            videos={[
+              RMC_VIDEOS.watchSenderRendezvous,
+              RMC_VIDEOS.watchReceiverRendezvous,
+            ]}
           />
         </PreviewBlock>
 
