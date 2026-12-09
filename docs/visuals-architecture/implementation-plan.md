@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** phases 1–4 done. Every question in `implementation-questions.md` is answered.
+**Status:** phases 1–5 done. Every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -270,17 +270,17 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
 **Goal:** `Card` and the three text bodies, in `cards.tsx` (no directive).
 
 1. **`Tone`** (`"normal" | "inset"`) and **`TONE_CLASS_NAMES`** (`bg-base-200` and `bg-base-100`).
-2. **`Card({ tone = "normal", flush = false, className, children })`:** one element with `flex flex-col rounded-box border border-base-content/10` and the tone's background. It pads `p-5 sm:p-6` unless `flush`, and `className` comes last, so that illustrations can set their own padding (I25). Card text that inherited `card-body`'s 0.875rem gets it explicitly.
+2. **`Card({ tone = "normal", flush = false, className, children })`:** one element with `flex flex-col rounded-box border border-base-content/10` and the tone's background. It pads `p-5 sm:p-6` unless `flush`, and `className` comes last, so that illustrations can set their own padding (I25) and bodies their own gap and layout (I38). Card text that inherited `card-body`'s 0.875rem gets it explicitly.
 3. **`CalloutBody({ callout, tone })`:**
-   - `"eyebrow"`: an `Eyebrow` (with its icon) above the body, as the Guiding Question looks today.
-   - `"mark"`: a `size-8` `text-primary` icon beside the body in a `Paragraph`, as the Award card looks today.
+   - `"eyebrow"`: an `Eyebrow` (with its icon) above the body, in plain text, as the Guiding Question looks today (I36).
+   - `"mark"`: a `size-8` `text-primary` icon beside the body in a `Paragraph`, as the Award card looks today. The row comes from the `Card`'s `className` (`flex-row items-center gap-5`, I38).
 4. **`TestimonialsBody({ quotes, tone })`:** one quote is a single `Card`, and several are `<ul className="columns-1 gap-4 sm:columns-2">` items with today's spacing (`mb-4 break-inside-avoid last:mb-0`). Each card holds the quote icon, then:
    - an attributed quote: a `<figure>` holding its `<blockquote>` and a `<figcaption>`. That holds the `mark` (if any) to the left of the linked name (`text-base`, bold) and the title (`text-sm`, muted) beneath it, laid out as today's two attributions are (I26).
    - an unattributed quote: a bare `<blockquote>`.
 
    `featured` gives a quote `border-primary/40` and larger text, as today.
 
-5. **`CardsBody({ cards, columns, headingLevel = 3, tone })`:** a `<ul>` grid (`gap-4`, with columns as [settled](#settled-in-this-plan)) of `Card`s. Each card holds the icon (if any) (`size-6 text-primary`), the title as an `<h3>` or `<h4>`, and the body. Its `caption` goes to `Figure`.
+5. **`CardsBody({ cards, columns, headingLevel = 3, tone })`:** a `<ul>` grid (`gap-4`, with columns as [settled](#settled-in-this-plan)) of `<li>`s, each wrapping an `h-full` `Card` (I37). Each card holds the icon (if any) (`size-6 text-primary`), the title as an `<h3>` or `<h4>`, and the body. Its `caption` goes to `Figure`.
 6. **`figures.tsx`:** add the `"callout"`, `"testimonials"`, and `"cards"` branches and dispatch them.
 7. **The preview route** adds every text instance, with the quotes, cards, and callouts built inline.
 

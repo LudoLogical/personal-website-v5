@@ -1,6 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import { twMerge } from "@/lib/twMerge";
 import { Caption, Eyebrow } from "./atoms";
+import {
+  CalloutBody,
+  CardsBody,
+  TestimonialsBody,
+  type CalloutBodyProps,
+  type CardsBodyProps,
+  type TestimonialsBodyProps,
+} from "./cards";
 import { CarouselBody, type CarouselBodyProps } from "./carousels";
 import type { DeviceFrame } from "./devices";
 import {
@@ -215,6 +223,36 @@ const FigureFrame = ({
       caption = carouselCaption;
       break;
     }
+    case "callout": {
+      const { callout, tone } = visual;
+      body = <CalloutBody callout={callout} tone={tone} />;
+      break;
+    }
+    case "testimonials": {
+      // Renders its quotes' attributions itself
+      const { quotes, tone } = visual;
+      body = <TestimonialsBody quotes={quotes} tone={tone} />;
+      break;
+    }
+    case "cards": {
+      const {
+        caption: cardsCaption,
+        cards,
+        columns,
+        headingLevel,
+        tone,
+      } = visual;
+      body = (
+        <CardsBody
+          cards={cards}
+          columns={columns}
+          headingLevel={headingLevel}
+          tone={tone}
+        />
+      );
+      caption = cardsCaption;
+      break;
+    }
     case "group": {
       // Groups take no caption, since their items have their own
       const { visuals, align } = visual;
@@ -407,6 +445,22 @@ export type FigureProps = {
       // Takes no caption, since its items have their own
       { kind: "group" } & Omit<GroupBodyProps, "width" | "captionStyle">
     >
+  | Sized<{ kind: "callout" } & CalloutBodyProps>
+  | Sized<
+      // Renders its quotes' attributions itself
+      { kind: "testimonials" } & TestimonialsBodyProps
+    >
+  | Sized<
+      {
+        kind: "cards";
+
+        /**
+         * The caption to be displayed beneath the cards in this
+         * {@link Figure}. Omitted if no caption is necessary.
+         */
+        caption?: ReactNode;
+      } & CardsBodyProps
+    >
   | Sized<{
       kind?: never;
 
@@ -434,10 +488,10 @@ export type Visual = FigureProps;
  * Renders the specified visual: its body, dispatched on its `kind` (or the
  * specified `children`), and its caption (if any) 24px beneath it. The
  * caption comes from the visual's asset (unless `noCaption` is set), or from
- * the `caption` prop for a carousel or custom content. Groups, split
- * pictures, carousels without a `caption` (whose items' captions sit in
- * their controls), and other visuals whose bodies render their own
- * captions get none here.
+ * the `caption` prop for a carousel, a card grid, or custom content. Groups,
+ * split pictures, testimonials, callouts, carousels without a `caption`
+ * (whose items' captions sit in their controls), and other visuals whose
+ * bodies render their own captions (or need none) get none here.
  *
  * The root is a `<figure>` iff there's a caption, and a `<div>` otherwise.
  * It's centered and as wide as its container allows, up to its `width`.

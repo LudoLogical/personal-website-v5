@@ -121,7 +121,7 @@ Put `sections.tsx` (the feature layout) at the far left, beside the content node
   Draw a `typed by` edge from `Device` to the type parameter `D`.
 
 - `«type» Callout` — a union. Draw two sub-compartments:
-  - `kind: "eyebrow"` → `heading: string`, `icon?: LucideIcon`, `body: ReactNode`. Note: "an eyebrow (icon + heading) above bold text."
+  - `kind: "eyebrow"` → `heading: string`, `icon?: LucideIcon`, `body: ReactNode`. Note: "an eyebrow (icon + heading) above plain text."
   - `kind: "mark"` → `icon: LucideIcon`, `body: ReactNode`. Note: "a large icon beside a paragraph."
 - `«type» CardItem`
   - `icon?: LucideIcon`
@@ -182,7 +182,7 @@ Draw `typed by` edges from `Picture`, `Video`, `Callout`, `CardItem`, `Quote`, a
     9. `kind: "group"` · `width?: Width`
     10. `kind: "callout"` · `width?: Width`
     11. `kind: "testimonials"` · `width?: Width`
-    12. `kind: "cards"` · `width?: Width`
+    12. `kind: "cards"` · `caption?: ReactNode` · `width?: Width`
     13. `kind?: never` · `caption?: ReactNode` · `children: ReactNode` · `width?: Width`. Label this one "custom".
 
   Put one note across branches 6–8: "`caption?: ReactNode` XOR `noCaption?: boolean`." Put one on branch 3: "`left` and `right` both have captions, or neither does."
@@ -264,15 +264,15 @@ Draw `typed by` edges from `Picture`, `Video`, `Callout`, `CardItem`, `Quote`, a
 - `«component» Card` — `tone?: Tone = "normal"`, `flush?: boolean = false`, `className?`, `children`. Footer: "→ the card surface (border, background by `tone`, radius, and `p-5 sm:p-6` padding unless `flush`). Callers may override the padding through `className`."
 - `«component» CalloutBody`
   - Members: `callout: Callout`, `tone?: Tone = "normal"`.
-  - Footer: "`eyebrow` → an `Eyebrow` above bold text; `mark` → a large icon beside a paragraph."
+  - Footer: "`eyebrow` → an `Eyebrow` above plain text; `mark` → a large icon beside a paragraph."
   - renders `Card` and `Eyebrow` `[kind = "eyebrow"]`.
 - `«component» TestimonialsBody`
   - Members: `quotes: Quote[]`, `tone?: Tone = "normal"`.
   - Footer: "One quote → one card; several → masonry columns. `featured` per quote. An attributed quote → `<figure>` with its attribution (`mark` beside the linked name and title) as `<figcaption>`; an unattributed quote → `<blockquote>`."
   - renders `Card` ×n.
 - `«component» CardsBody`
-  - Members: `cards: CardItem[]`, `columns?: 2 | 3`, `headingLevel?: 3 | 4 = 3`, `tone?: Tone = "normal"`, `caption?: ReactNode`.
-  - Footer: "→ grid of cards, each with an icon, a title (`<h3>` or `<h4>`, by `headingLevel`), and a body."
+  - Members: `cards: CardItem[]`, `columns?: 2 | 3`, `headingLevel?: 3 | 4 = 3`, `tone?: Tone = "normal"`.
+  - Footer: "→ grid of cards (each in an `<li>`), each with an icon, a title (`<h3>` or `<h4>`, by `headingLevel`), and a body. Its caption is `Figure`'s."
   - renders `Card` ×n.
 
 Draw `typed by` edges from `Tone` to the `tone` members, bundled.

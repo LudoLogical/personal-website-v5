@@ -180,8 +180,8 @@ export type Callout =
   | {
       /**
        * The layout of this {@link Callout}:
-       * - `"eyebrow"`: the `heading` (preceded by the `icon`, if any)
-       *                as an eyebrow above the `body`, which is bold
+       * - `"eyebrow"`: the `heading` (preceded by the `icon`,
+       *                if any) as an eyebrow above the `body`
        * - `"mark"`: the `icon`, enlarged, beside the `body`,
        *             which is set as body copy
        */

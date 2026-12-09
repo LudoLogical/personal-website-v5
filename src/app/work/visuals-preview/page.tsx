@@ -1,8 +1,16 @@
+import { Award } from "lucide-react";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { ClientLogo } from "@/app/work/atoms";
 import { Figure } from "@/app/work/figures";
 import {
   CONNECTION_STAIRCASE_CAPTION,
+  DESIGN_PRINCIPLES,
+  DESIGN_PRINCIPLES_CAPTION,
+  FEATURED_INSTRUCTOR_TESTIMONIAL,
+  GUIDING_QUESTION,
+  INSTRUCTOR,
+  INSTRUCTOR_TESTIMONIALS,
   PICTURES as RMC_PICTURES,
   RETENTION_CAPTION,
   USER_FLOWS,
@@ -17,11 +25,16 @@ import {
 } from "@/app/work/rendezvous-and-meet-cute/illustrations";
 import type { Video } from "@/app/work/types";
 import {
+  ACCEPTANCE_TESTING_TESTIMONIALS,
+  CLIENT,
+  CLIENT_EXECUTIVE_DIRECTOR,
   CLIENT_NON_PROFIT_PHOTOS,
+  EXECUTIVE_DIRECTOR_TESTIMONIAL,
   GRANT_OPPORTUNITY_CAPTION,
   GRANT_OPPORTUNITY_LABEL,
   GRANT_OPPORTUNITY_PAGES,
   PICTURES as VG_PICTURES,
+  SERVICES,
 } from "@/app/work/vibrant-grants/content";
 import {
   PageFan,
@@ -241,6 +254,18 @@ const VisualsPreview = () => (
           <Figure kind="picture" picture={VG_PICTURES.nsrTeam} />
         </PreviewBlock>
 
+        <PreviewBlock label="VG / The Client / cards (SERVICES, 3 columns)">
+          <Figure
+            kind="cards"
+            cards={SERVICES.map(({ name, description, icon }) => ({
+              icon,
+              title: name,
+              body: description,
+            }))}
+            columns={3}
+          />
+        </PreviewBlock>
+
         <PreviewBlock label="VG / The Opportunity / dataFlowModel (medium)">
           <Figure
             kind="picture"
@@ -364,11 +389,77 @@ const VisualsPreview = () => (
           />
         </PreviewBlock>
 
+        <PreviewBlock label="VG / Our Impact / testimonials">
+          <Figure
+            kind="testimonials"
+            quotes={ACCEPTANCE_TESTING_TESTIMONIALS.map((text) => ({ text }))}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="VG / Our Impact / testimonials (featured, attributed, with a mark)">
+          <Figure
+            kind="testimonials"
+            quotes={[
+              {
+                text: EXECUTIVE_DIRECTOR_TESTIMONIAL,
+                attribution: {
+                  name: CLIENT_EXECUTIVE_DIRECTOR.name,
+                  href: CLIENT_EXECUTIVE_DIRECTOR.href,
+                  title: `Executive Director, ${CLIENT.name}`,
+                  mark: <ClientLogo client={CLIENT} />,
+                },
+                featured: true,
+              },
+            ]}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label='VG / Our Impact / callout ("mark")'>
+          <Figure
+            kind="callout"
+            callout={{
+              kind: "mark",
+              icon: Award,
+              body: (
+                <>
+                  NSR had already <strong>secured partial funding</strong> less
+                  than two weeks after our initial presentation of the
+                  near-final concept.
+                </>
+              ),
+            }}
+          />
+        </PreviewBlock>
+
         {/* Rendezvous and Meet-Cute */}
         <PreviewBlock label="R&MC / The Opportunity / NearbyIllustration">
           <Figure>
             <NearbyIllustration />
           </Figure>
+        </PreviewBlock>
+
+        <PreviewBlock label='R&MC / The Opportunity / callout ("eyebrow")'>
+          <Figure
+            kind="callout"
+            callout={{ kind: "eyebrow", ...GUIDING_QUESTION }}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label='R&MC / Establish Design Principles / cards (2 columns, h4, "inset", captioned)'>
+          {/* Stands in for the `bg-base-200` accordion item that holds it */}
+          <div className="rounded-box border border-base-content/10 bg-base-200 p-4">
+            <Figure
+              kind="cards"
+              cards={DESIGN_PRINCIPLES.map(({ name, rule }) => ({
+                title: name,
+                body: rule,
+              }))}
+              columns={2}
+              headingLevel={4}
+              tone="inset"
+              caption={DESIGN_PRINCIPLES_CAPTION}
+            />
+          </div>
         </PreviewBlock>
 
         <PreviewBlock label="R&MC / Consider Every Outcome / carousel (pictures, padded, expandable)">
@@ -520,6 +611,26 @@ const VisualsPreview = () => (
 
         <PreviewBlock label="R&MC / Upsell in Context / senderFree">
           <Figure kind="video" video={RMC_VIDEOS.senderFree} />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Reception / testimonials (featured, attributed)">
+          <Figure
+            kind="testimonials"
+            quotes={[
+              {
+                text: FEATURED_INSTRUCTOR_TESTIMONIAL,
+                attribution: INSTRUCTOR,
+                featured: true,
+              },
+            ]}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Reception / testimonials">
+          <Figure
+            kind="testimonials"
+            quotes={INSTRUCTOR_TESTIMONIALS.map((text) => ({ text }))}
+          />
         </PreviewBlock>
       </div>
     </div>
