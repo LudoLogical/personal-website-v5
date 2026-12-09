@@ -511,7 +511,7 @@ Add two notes:
 
 Draw this section under the dispatch, as a three-way decision for `FeatureShowcase`:
 
-- `paired` (from `FeatureGroup.paired`) → **subgrid**: the copy takes one row, and each visual takes its own row, aligned with the partner feature. Note: "`asideVisuals` can't exist here (enforced by the types)."
+- `paired` (from `FeatureGroup.paired`) → **subgrid**: the copy takes one row, and each visual takes its own row, aligned with the partner feature and centered in that row. Note: "`asideVisuals` can't exist here (enforced by the types)."
 - `!paired && no asideVisuals` → **stacked**: `visuals` beneath the copy.
 - `!paired && asideVisuals` → **split**: copy plus `visuals` in one column, `asideVisuals` in the other. `reversed` (every other feature) swaps the sides.
 

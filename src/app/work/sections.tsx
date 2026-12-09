@@ -1,30 +1,22 @@
 import Image from "next/image";
-import { Fragment, type CSSProperties, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import ExternalLink from "@/components/ExternalLink";
 import InfoDialog from "@/components/InfoDialog";
 import Logo from "@/components/Logo";
 import { twMerge } from "@/lib/twMerge";
 import { ClientLogo, Eyebrow, Paragraph } from "./atoms";
-import { DeviceVideoCarousel } from "./carousels";
-import {
-  PHONE_SCREEN_WIDTH,
-  PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
-  type DeviceFrame,
-} from "./devices";
-import { LegacyFigure } from "./legacy-figures";
+import { Figure, type Visual } from "./figures";
 import type {
   AdditionalActivity,
   Client,
   Feature,
   FeaturedActivity,
   FeatureGroup,
-  FeatureMedia,
   Heading,
   Insight,
   SectionHeading,
   TeamMember,
 } from "./types";
-import { LoopingVideo } from "./videos";
 
 /**
  * A pattern matching any contiguous group of alphanumeric characters joined
@@ -509,151 +501,6 @@ export const InsightHero = ({
   </div>
 );
 
-/**
- * The `sizes` attribute of each image in a {@link PhoneScreenCrop}. Assumes
- * the width of the screen of a full-size phone {@link DeviceFrame} (i.e.,
- * 298px), an upper bound for that of any crop of said screen.
- */
-const PHONE_SCREEN_CROP_SIZES = "(min-width: 368px) 298px, 100vw";
-
-/**
- * Renders the specified `children`, a crop of a phone's screen that is
- * `width` pixels wide, at the scale of a phone {@link DeviceFrame} in the
- * same column. Exists so that such crops keep their proportions relative
- * to the screen recordings they accompany.
- */
-const PhoneScreenCrop = ({
-  width,
-  children,
-}: {
-  width: number;
-  children: ReactNode;
-}) => (
-  // As wide as a phone `DeviceFrame` in the same column, so
-  // `100%` below is the width of said frame, bezel included
-  <div
-    className={twMerge(
-      "mx-auto w-full",
-      PORTRAIT_FRAME_WIDTH_CLASS_NAMES.phone,
-    )}
-  >
-    <div
-      // 22px is the `mockup-phone`'s border plus padding on both sides
-      className="mx-auto w-[calc((100%-22px)*var(--phone-screen-crop-fraction))]"
-      style={
-        {
-          "--phone-screen-crop-fraction": width / PHONE_SCREEN_WIDTH,
-        } as CSSProperties
-      }
-    >
-      {children}
-    </div>
-  </div>
-);
-
-/**
- * Determines whether the specified {@link FeatureMedia} depicts
- * a phone or watch (and is thus taller than it is wide).
- * @param media the {@link FeatureMedia} to be checked
- * @returns `true` if the `media` depicts a phone or watch, `false` otherwise
- */
-const isPortrait = (media: FeatureMedia): boolean =>
-  (media.kind === "video" || media.kind === "video-carousel") &&
-  (media.device ?? "window") !== "window";
-
-/**
- * Renders the specified {@link FeatureMedia}.
- * @param media the {@link FeatureMedia} to be rendered
- * @param label a short description of the {@link Feature} to which
- *              the `media` belongs; exposed to ATs as the label of
- *              a video
- * @returns the rendered media
- */
-const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
-  switch (media.kind) {
-    case "video":
-      return (
-        <LoopingVideo
-          src={media.src}
-          label={label}
-          device={media.device}
-          className={
-            media.device && media.device !== "window"
-              ? twMerge(
-                  "w-full",
-                  PORTRAIT_FRAME_WIDTH_CLASS_NAMES[media.device],
-                )
-              : undefined
-          }
-        />
-      );
-    case "video-carousel":
-      return (
-        <DeviceVideoCarousel
-          demos={media.demos}
-          device={media.device}
-          className="w-full"
-        />
-      );
-    case "picture":
-      return media.device ? (
-        <PhoneScreenCrop width={media.picture.width}>
-          <LegacyFigure
-            picture={media.picture}
-            sizes={PHONE_SCREEN_CROP_SIZES}
-          />
-        </PhoneScreenCrop>
-      ) : (
-        <LegacyFigure
-          picture={media.picture}
-          sizes="(min-width: 400px) 320px, 100vw"
-          className="mx-auto max-w-xs"
-        />
-      );
-    case "labeled-pictures":
-      return (
-        // Side by side, each `<figure>` spans both rows of a subgrid so that
-        // the images share one row and the captions share the next
-        <div className="mx-auto grid w-full max-w-sm gap-6 sm:max-w-none sm:auto-cols-[minmax(0,20rem)] sm:grid-flow-col sm:grid-rows-[auto_auto] sm:justify-center sm:gap-y-4">
-          {media.pictures.map(({ src, alt, width, height, caption }) => {
-            const image = (
-              <Image
-                src={src}
-                alt={alt}
-                width={width}
-                height={height}
-                sizes={
-                  media.device
-                    ? PHONE_SCREEN_CROP_SIZES
-                    : "(min-width: 768px) 320px, (min-width: 432px) 384px, 100vw"
-                }
-                className="h-auto w-full"
-              />
-            );
-
-            return (
-              <figure
-                key={src}
-                className="grid gap-4 sm:row-span-2 sm:grid-rows-subgrid sm:items-center"
-              >
-                {media.device ? (
-                  <PhoneScreenCrop width={width}>{image}</PhoneScreenCrop>
-                ) : (
-                  image
-                )}
-                <figcaption className="self-start text-center text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim">
-                  {caption}
-                </figcaption>
-              </figure>
-            );
-          })}
-        </div>
-      );
-    case "illustration":
-      return media.illustration;
-  }
-};
-
 export type FeatureShowcaseProps = {
   /**
    * The {@link Feature} to be rendered in this {@link FeatureShowcase}.
@@ -664,32 +511,33 @@ export type FeatureShowcaseProps = {
    * `true` if this {@link FeatureShowcase} is one of a pair laid out side by
    * side in a parent grid, `false` otherwise (and by default). If `true`,
    * this {@link FeatureShowcase} spans one row of that grid for its copy and
-   * one for each of its media, so that those items line up with their
-   * counterparts in the other {@link FeatureShowcase} in the pair.
+   * one for each of its `visuals`, so that those items line up with their
+   * counterparts in the other {@link FeatureShowcase} in the pair, and its
+   * {@link Feature} can't have `asideVisuals`.
    */
   paired?: boolean;
 
   /**
-   * `true` if any portrait media (i.e., recordings of phones or watches)
-   * should appear to the left of (rather than to the right of) the rest of
-   * this {@link FeatureShowcase} on wide viewports, `false` otherwise (and by
-   * default). Ignored if this {@link FeatureShowcase} is `paired`.
+   * `true` if the `asideVisuals` of the {@link Feature} should appear to the
+   * left of (rather than to the right of) the rest of this
+   * {@link FeatureShowcase} on wide viewports, `false` otherwise (and by
+   * default). Ignored if this {@link FeatureShowcase} is `paired` or its
+   * {@link Feature} has no `asideVisuals`.
    */
   reversed?: boolean;
 };
 
 /**
- * Renders the specified {@link Feature}, preceded by its `eyebrow` (if any).
- * Unless this component is `paired`, its layout depends on its media: portrait
- * media (i.e., recordings of phones or watches) sit beside the rest of its
- * content (and beneath it on narrow viewports), whereas all other media sit
- * beneath its copy.
+ * Renders the specified {@link Feature}, preceded by its `eyebrow` (if any),
+ * with each of its {@link Visual}s in a {@link Figure}. Unless this component
+ * is `paired`, its `visuals` sit beneath its copy, and its `asideVisuals` (if
+ * any) sit beside both (and beneath them on narrow viewports).
  *
  * Note: This component renders the {@link Feature.headline} as an
  * `<h4>` and as such should be placed within a {@link Subsection}.
  */
 export const FeatureShowcase = ({
-  feature: { eyebrow, headline, description, media },
+  feature: { eyebrow, headline, description, visuals = [], asideVisuals = [] },
   paired = false,
   reversed = false,
 }: FeatureShowcaseProps) => {
@@ -710,6 +558,9 @@ export const FeatureShowcase = ({
       <Paragraph>{description}</Paragraph>
     </div>
   );
+  // Keyed by index, since visuals have no stable
+  // identity and every list of them is static
+  const figures = visuals.map((visual, i) => <Figure key={i} {...visual} />);
 
   if (paired) {
     return (
@@ -717,25 +568,24 @@ export const FeatureShowcase = ({
       // counterpart in the other `FeatureShowcase` in the pair
       <article
         className="grid grid-rows-subgrid gap-y-6"
-        style={{ gridRow: `span ${1 + media.length}` }}
+        style={{ gridRow: `span ${1 + visuals.length}` }}
       >
         {copy}
-        {media.map((item, i) => (
-          <div key={i} className="flex items-center justify-center">
-            {renderMedia(item, headline)}
+        {visuals.map((visual, i) => (
+          // Centered in its row, which its counterpart may make taller
+          <div key={i} className="flex items-center">
+            <Figure {...visual} />
           </div>
         ))}
       </article>
     );
   }
 
-  if (!media.some(isPortrait)) {
+  if (!asideVisuals.length) {
     return (
       <article className="flex flex-col gap-4">
         {copy}
-        {media.map((item, i) => (
-          <Fragment key={i}>{renderMedia(item, headline)}</Fragment>
-        ))}
+        {figures}
       </article>
     );
   }
@@ -744,11 +594,7 @@ export const FeatureShowcase = ({
     <article className="grid items-center gap-x-10 gap-y-6 sm:grid-cols-2">
       <div className="flex flex-col gap-6">
         {copy}
-        {media
-          .filter((item) => !isPortrait(item))
-          .map((item, i) => (
-            <Fragment key={i}>{renderMedia(item, headline)}</Fragment>
-          ))}
+        {figures}
       </div>
       <div
         className={twMerge(
@@ -756,8 +602,8 @@ export const FeatureShowcase = ({
           reversed && "sm:order-first",
         )}
       >
-        {media.filter(isPortrait).map((item, i) => (
-          <Fragment key={i}>{renderMedia(item, headline)}</Fragment>
+        {asideVisuals.map((visual, i) => (
+          <Figure key={i} {...visual} />
         ))}
       </div>
     </article>
@@ -777,7 +623,7 @@ export type FeatureGroupShowcaseProps = {
  * contains a {@link FeatureShowcase} for each of its {@link Feature}s. If the
  * {@link FeatureGroup} is `paired`, its {@link Feature}s are laid out side by
  * side in pairs (except on narrow viewports); otherwise, they're stacked, and
- * any portrait media alternate between their right and left sides.
+ * any `asideVisuals` alternate between their right and left sides.
  */
 export const FeatureGroupShowcase = ({
   group: { heading, features, paired = false },

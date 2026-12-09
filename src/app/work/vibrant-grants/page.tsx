@@ -1,8 +1,6 @@
-import { Award } from "lucide-react";
 import type { Metadata } from "next";
-import { Caption, ClientLogo, Paragraph, Testimonial } from "@/app/work/atoms";
-import { PhotoCarousel, VideoCarousel } from "@/app/work/carousels";
-import { LegacyFigure } from "@/app/work/legacy-figures";
+import { Paragraph } from "@/app/work/atoms";
+import { Figure } from "@/app/work/figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
@@ -17,17 +15,17 @@ import {
   ACCEPTANCE_TESTING_TESTIMONIALS,
   ADDITIONAL_RESEARCH_METHODS,
   CLIENT,
-  CLIENT_EXECUTIVE_DIRECTOR,
   CLIENT_NON_PROFIT_PHOTOS,
-  DEMOS,
   EXECUTIVE_DIRECTOR_TESTIMONIAL,
   FEATURE_GROUPS,
   FEATURED_RESEARCH_METHODS,
   GRANT_OPPORTUNITY_CAPTION,
   GRANT_OPPORTUNITY_LABEL,
   GRANT_OPPORTUNITY_PAGES,
+  HEADER_VIDEOS,
   INSIGHTS,
   OUTCOME,
+  PARTIAL_FUNDING_CALLOUT,
   PICTURES,
   SECTION_HEADINGS,
   SERVICES,
@@ -39,7 +37,6 @@ import {
 import {
   PageFan,
   ReceiptComparison,
-  SplitPicture,
   StakeholderDiagram,
 } from "./illustrations";
 
@@ -47,13 +44,6 @@ export const metadata: Metadata = {
   title: `${TITLE} | Daniel "Ludo" DeAnda`,
   description: SUBTITLE,
 };
-
-/**
- * The `sizes` prop/attribute of every {@link LegacyFigure} that fills
- * one of two equally wide columns (except on narrow viewports).
- */
-const HALF_WIDTH_SIZES =
-  "(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw";
 
 const VibrantGrants = () => (
   // Clears the navigation bar, which floats above the top of the page
@@ -71,7 +61,7 @@ const VibrantGrants = () => (
         </p>
       </div>
 
-      <VideoCarousel demos={DEMOS} />
+      <Figure kind="carousel" videos={HEADER_VIDEOS} expandable />
 
       <CaseStudySummary
         team={TEAM}
@@ -105,28 +95,13 @@ const VibrantGrants = () => (
               </ExternalLink>{" "}
               for public benefit initiatives.
             </Paragraph>
-            <LegacyFigure picture={PICTURES.nsrTeam} />
+            <Figure kind="picture" picture={PICTURES.nsrTeam} />
             <div className="flex flex-col gap-4">
               <Paragraph>
                 NSR delivers on its mission of inspiring community-driven
                 development in three key ways:
               </Paragraph>
-              <ul className="grid gap-4 sm:grid-cols-3">
-                {SERVICES.map(({ name, description, icon: Icon }) => (
-                  <li
-                    key={name}
-                    className="card border border-base-content/10 bg-base-200"
-                  >
-                    <div className="card-body gap-2 p-5">
-                      <Icon aria-hidden className="mb-1 size-6 text-primary" />
-                      <h3 className="leading-snug font-bold">{name}</h3>
-                      <p className="text-sm text-base-content/70">
-                        {description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
+              <Figure kind="cards" cards={SERVICES} columns={3} />
             </div>
           </div>
         </Section>
@@ -141,10 +116,10 @@ const VibrantGrants = () => (
               built to address a specific, emergent need. We were challenged to
               tackle this problem.
             </Paragraph>
-            <LegacyFigure
+            <Figure
+              kind="picture"
               picture={PICTURES.dataFlowModel}
-              sizes="(min-width: 640px) 448px, 100vw"
-              className="mx-auto max-w-md"
+              width="medium"
             />
           </div>
         </Section>
@@ -158,31 +133,39 @@ const VibrantGrants = () => (
               . We took care to ensure that our work would benefit them all by
               routinely seeking input from each one throughout the project.
             </Paragraph>
-            <StakeholderDiagram className="mx-auto max-w-80" />
+            <Figure width="small">
+              <StakeholderDiagram />
+            </Figure>
 
             <div className="join join-vertical [--radius-field:var(--radius-box)]">
               <ActivityAccordionItem
                 activity={FEATURED_RESEARCH_METHODS.systemMapping}
                 open
               >
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <LegacyFigure
-                    picture={PICTURES.systemMappingFigurines}
-                    sizes={HALF_WIDTH_SIZES}
-                  />
-                  <LegacyFigure
-                    picture={PICTURES.systemMappingInProgress}
-                    sizes={HALF_WIDTH_SIZES}
-                  />
-                </div>
+                <Figure
+                  kind="group"
+                  visuals={[
+                    {
+                      kind: "picture",
+                      picture: PICTURES.systemMappingFigurines,
+                    },
+                    {
+                      kind: "picture",
+                      picture: PICTURES.systemMappingInProgress,
+                    },
+                  ]}
+                />
               </ActivityAccordionItem>
 
               <ActivityAccordionItem
                 activity={FEATURED_RESEARCH_METHODS.fieldWorkAndSSIs}
               >
-                <PhotoCarousel
-                  photos={CLIENT_NON_PROFIT_PHOTOS}
-                  className="mx-auto w-full max-w-xl"
+                <Figure
+                  kind="carousel"
+                  pictures={CLIENT_NON_PROFIT_PHOTOS}
+                  aspectRatio={4 / 3}
+                  itemName="photo"
+                  width="large"
                 />
               </ActivityAccordionItem>
 
@@ -191,24 +174,22 @@ const VibrantGrants = () => (
                   FEATURED_RESEARCH_METHODS.cardSortingAndUsabilityTesting
                 }
               >
-                <div className="grid gap-6 sm:grid-cols-2">
-                  {/* `row-span-2` and `grid-rows-subgrid` so that the
-                      captions line up with each other even though the
-                      image heights differ */}
-                  <LegacyFigure
-                    picture={PICTURES.dendrogram}
-                    expandable
-                    sizes={HALF_WIDTH_SIZES}
-                    className="row-span-2 grid grid-rows-subgrid"
-                  />
-                  <LegacyFigure
-                    picture={PICTURES.usabilityTesting}
-                    expandable
-                    sizes={HALF_WIDTH_SIZES}
-                    className="row-span-2 grid grid-rows-subgrid"
-                    imageClassName="self-start"
-                  />
-                </div>
+                <Figure
+                  kind="group"
+                  align="start"
+                  visuals={[
+                    {
+                      kind: "picture",
+                      picture: PICTURES.dendrogram,
+                      expandable: true,
+                    },
+                    {
+                      kind: "picture",
+                      picture: PICTURES.usabilityTesting,
+                      expandable: true,
+                    },
+                  ]}
+                />
               </ActivityAccordionItem>
             </div>
 
@@ -223,7 +204,8 @@ const VibrantGrants = () => (
           <div className="flex flex-col gap-10">
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.communityOriented} />
-              <SplitPicture
+              <Figure
+                kind="split-picture"
                 left={PICTURES.communityOriented}
                 right={PICTURES.dataDriven}
               />
@@ -231,18 +213,19 @@ const VibrantGrants = () => (
 
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.grantFinding} />
-              <figure className="flex flex-col gap-4">
+              <Figure caption={GRANT_OPPORTUNITY_CAPTION}>
                 <PageFan
                   pages={GRANT_OPPORTUNITY_PAGES}
                   label={GRANT_OPPORTUNITY_LABEL}
                 />
-                <Caption>{GRANT_OPPORTUNITY_CAPTION}</Caption>
-              </figure>
+              </Figure>
             </article>
 
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.riskAversion} />
-              <ReceiptComparison />
+              <Figure>
+                <ReceiptComparison />
+              </Figure>
             </article>
           </div>
         </Section>
@@ -270,15 +253,10 @@ const VibrantGrants = () => (
                 NSR and its clients <strong>overwhelmingly endorsed</strong>{" "}
                 Vibrant Grants as useful, usable, and a powerful time saver.
               </Paragraph>
-              <ul className="columns-1 gap-4 sm:columns-2">
-                {ACCEPTANCE_TESTING_TESTIMONIALS.map((quote) => (
-                  // `mb-* last:mb-0` instead of `gap-y-*` on the
-                  // parent `<ul>` b/c `columns` can't space their rows
-                  <li key={quote} className="mb-4 break-inside-avoid last:mb-0">
-                    <Testimonial quote={quote} />
-                  </li>
-                ))}
-              </ul>
+              <Figure
+                kind="testimonials"
+                quotes={ACCEPTANCE_TESTING_TESTIMONIALS}
+              />
             </div>
 
             <div className="flex flex-col gap-6">
@@ -291,34 +269,11 @@ const VibrantGrants = () => (
                 </strong>
                 .
               </Paragraph>
-              <Testimonial quote={EXECUTIVE_DIRECTOR_TESTIMONIAL} featured>
-                <div className="flex items-center gap-3">
-                  <ClientLogo client={CLIENT} />
-                  <div className="flex flex-col text-sm text-base-content/70">
-                    <span className="text-base font-bold text-base-content">
-                      <ExternalLink
-                        kind="underline"
-                        href={CLIENT_EXECUTIVE_DIRECTOR.href}
-                      >
-                        {CLIENT_EXECUTIVE_DIRECTOR.name}
-                      </ExternalLink>
-                    </span>
-                    <span>Executive Director, {CLIENT.name}</span>
-                  </div>
-                </div>
-              </Testimonial>
-              {/* TODO: ask Scott about the exact amount he had secured back
-                  then and for a status update on the funding/integration */}
-              <div className="card border border-base-content/10 bg-base-200">
-                <div className="card-body flex-row items-center gap-5 p-5 text-base sm:p-6">
-                  <Award aria-hidden className="size-8 shrink-0 text-primary" />
-                  <Paragraph>
-                    NSR had already <strong>secured partial funding</strong>{" "}
-                    less than two weeks after our initial presentation of the
-                    near-final concept.
-                  </Paragraph>
-                </div>
-              </div>
+              <Figure
+                kind="testimonials"
+                quotes={[EXECUTIVE_DIRECTOR_TESTIMONIAL]}
+              />
+              <Figure kind="callout" callout={PARTIAL_FUNDING_CALLOUT} />
             </div>
 
             <Paragraph>

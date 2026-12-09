@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** phases 1–5 done. Every question in `implementation-questions.md` is answered.
+**Status:** phases 1–6 done. Every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -72,17 +72,18 @@ Each phase ends with a summary that gives:
 
 Until phase 6 switches the pages over, old and new code live side by side. Only `Figure` clashes by name.
 
-| Legacy                                                                                                                             | Where it lives meanwhile                | Replaced by                                                  | Deleted in                            |
-| ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------ | ------------------------------------- |
-| `Figure` and `FigureProps`, renamed `LegacyFigure` and `LegacyFigureProps`                                                         | `legacy-figures.tsx` (moved in phase 2) | `Figure` (`kind: "picture"`)                                 | 7                                     |
-| `ExpandedFigure`                                                                                                                   | `legacy-figures.tsx` (moved in phase 2) | `Lightbox`                                                   | 7                                     |
-| `LoopingVideo` and `ExpandedVideo`                                                                                                 | `videos.tsx`                            | `VideoBody` and `ScrubbingPlayer`                            | 7                                     |
-| `VideoCarousel`, `DeviceVideoCarousel`, `PhotoCarousel`, `DiagramCarousel`, `PHOTO_PLAYBACK_DURATION`, `DIAGRAM_PLAYBACK_DURATION` | `carousels.tsx`                         | `CarouselBody`                                               | 7                                     |
-| `useTimedCarousel` and `useVideoCarousel`                                                                                          | `playback.ts`                           | `useCarousel`                                                | 7                                     |
-| `Callout` and `Testimonial`                                                                                                        | `atoms.tsx`                             | `CalloutBody` and `TestimonialsBody`                         | 7                                     |
-| `SplitPicture`                                                                                                                     | `vibrant-grants/illustrations.tsx`      | `SplitPictureBody`                                           | 7                                     |
-| `Demo`, `LinkCaptionedPicture`, `FeatureMedia`, and `Feature.media`                                                                | `types.ts`                              | `Video`, `Picture`, `Visual`, and `visuals` / `asideVisuals` | 6, with the rewrite that orphans them |
-| `renderMedia()`, `isPortrait()`, `PhoneScreenCrop`, and `PHONE_SCREEN_CROP_SIZES`                                                  | `sections.tsx`                          | `Figure` and `PictureBody`                                   | 6, with the rewrite that orphans them |
+| Legacy                                                                                                                             | Where it lives meanwhile                | Replaced by                              | Deleted in                            |
+| ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------- | ------------------------------------- |
+| `Figure` and `FigureProps`, renamed `LegacyFigure` and `LegacyFigureProps`                                                         | `legacy-figures.tsx` (moved in phase 2) | `Figure` (`kind: "picture"`)             | 7                                     |
+| `ExpandedFigure`                                                                                                                   | `legacy-figures.tsx` (moved in phase 2) | `Lightbox`                               | 7                                     |
+| `LoopingVideo` and `ExpandedVideo`                                                                                                 | `videos.tsx`                            | `VideoBody` and `ScrubbingPlayer`        | 7                                     |
+| `VideoCarousel`, `DeviceVideoCarousel`, `PhotoCarousel`, `DiagramCarousel`, `PHOTO_PLAYBACK_DURATION`, `DIAGRAM_PLAYBACK_DURATION` | `carousels.tsx`                         | `CarouselBody`                           | 7                                     |
+| `useTimedCarousel` and `useVideoCarousel`                                                                                          | `playback.ts`                           | `useCarousel`                            | 7                                     |
+| `Callout` and `Testimonial`                                                                                                        | `atoms.tsx`                             | `CalloutBody` and `TestimonialsBody`     | 7                                     |
+| `SplitPicture`                                                                                                                     | `vibrant-grants/illustrations.tsx`      | `SplitPictureBody`                       | 7                                     |
+| `Demo` and `LinkCaptionedPicture`                                                                                                  | `types.ts`                              | `Video` and `Picture`                    | 7, with the legacy carousels (I39)    |
+| `FeatureMedia` and `Feature.media`                                                                                                 | `types.ts`                              | `Visual`, and `visuals` / `asideVisuals` | 6, with the rewrite that orphans them |
+| `renderMedia()`, `isPortrait()`, `PhoneScreenCrop`, and `PHONE_SCREEN_CROP_SIZES`                                                  | `sections.tsx`                          | `Figure` and `PictureBody`               | 6, with the rewrite that orphans them |
 
 The old `Figure` moves to its own file because the new `Figure` must be a server component (D2), and `figures.tsx` is `"use client"` today because the old one holds state. `Visual` data carries `LucideIcon`s, which are functions and can't be passed into a client component. Moving the old pieces out lets `figures.tsx` drop the directive.
 
@@ -290,10 +291,10 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
 
 **Goal:** both pages and `FeatureShowcase` move onto `Figure`, and the content moves to its new shapes.
 
-1. **`types.ts`:** `Feature` takes `visuals?` and `asideVisuals?` instead of `media`, and `FeatureGroup` becomes the spec's `paired` union. Delete `Demo`, `LinkCaptionedPicture`, and `FeatureMedia`, along with the import of `DeviceVideoCarouselProps`. `types.ts` imports `Visual` with `import type` (D26).
+1. **`types.ts`:** `Feature` takes `visuals?` and `asideVisuals?` instead of `media`, and `FeatureGroup` becomes the spec's `paired` union. Delete `FeatureMedia`, along with the import of `DeviceVideoCarouselProps`. `Demo` and `LinkCaptionedPicture` stay until phase 7, since the legacy carousels still use them (I39). `types.ts` imports `Visual` with `import type` (D26).
 2. **`sections.tsx`:**
    - `FeatureShowcase` renders each visual as `<Figure {...visual} />` and picks its layout:
-     - paired: a subgrid, as today, spanning one row for the copy plus one per visual;
+     - paired: a subgrid, as today, spanning one row for the copy plus one per visual, with each visual wrapped in a `<div className="flex items-center">` so that it stays centered in its row (I40);
      - stacked: no `asideVisuals`; the visuals go beneath the copy (`gap-4`);
      - split: there are `asideVisuals`; the copy and `visuals` go in one column, and `asideVisuals` in the other (`items-center`), with `reversed` swapping the sides.
    - Delete `renderMedia()`, `isPortrait()`, `PhoneScreenCrop`, and `PHONE_SCREEN_CROP_SIZES`, along with the imports they alone used.
@@ -335,6 +336,7 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
    - `legacy-figures.tsx`;
    - `LoopingVideo`, `ExpandedVideo`, and their props types;
    - the four old carousels, their props types, and `PHOTO_PLAYBACK_DURATION` and `DIAGRAM_PLAYBACK_DURATION`;
+   - `Demo` and `LinkCaptionedPicture` in `types.ts`, which only the old carousels used (I39);
    - `useTimedCarousel`, `useVideoCarousel`, and their state types;
    - `atoms.tsx`'s `Callout` and `Testimonial`, with their props types and the imports they alone used.
 4. **TODO.md (I13):** remove "- De-parameterize PageFan".

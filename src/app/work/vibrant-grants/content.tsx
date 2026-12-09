@@ -1,15 +1,18 @@
-import { ChartColumn, HandCoins, Sprout } from "lucide-react";
+import { Award, ChartColumn, HandCoins, Sprout } from "lucide-react";
+import { ClientLogo } from "@/app/work/atoms";
 import type {
   AdditionalActivity,
+  Callout,
+  CardItem,
   Client,
-  Demo,
   FeaturedActivity,
   FeatureGroup,
   Insight,
-  LinkCaptionedPicture,
   Picture,
+  Quote,
   SectionHeading,
   TeamMember,
+  Video,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
 
@@ -18,33 +21,73 @@ export const TITLE = "Vibrant Grants";
 export const SUBTITLE =
   "An end-to-end grant workflow for community-driven non-profit leaders";
 
-// Listed in the order in which a non-profit leader would encounter them
-export const DEMOS: Demo[] = [
-  {
+export const VIDEOS = {
+  search: {
     src: "/case-studies/vibrant-grants/demos/search.webm",
+    alt: "Find the perfect grant opportunity",
+    width: 1920,
+    height: 1200,
+    device: "window",
     caption: "Find the perfect grant opportunity",
   },
-  {
+  collaboration: {
     src: "/case-studies/vibrant-grants/demos/collaboration.webm",
+    alt: "Team up with other like-minded organizations",
+    width: 1920,
+    height: 1200,
+    device: "window",
     caption: "Team up with other like-minded organizations",
   },
-  {
+  sources: {
     src: "/case-studies/vibrant-grants/demos/sources.webm",
+    alt: "Draw from curated and familiar data sources",
+    width: 1920,
+    height: 1200,
+    device: "window",
     caption: "Draw from curated and familiar data sources",
   },
-  {
+  conversation: {
     src: "/case-studies/vibrant-grants/demos/conversation.webm",
+    alt: "Convert simple conversations into usable impact data",
+    width: 1920,
+    height: 1200,
+    device: "window",
     caption: "Convert simple conversations into usable impact data",
   },
-  {
+  analysis: {
     src: "/case-studies/vibrant-grants/demos/analysis.webm",
+    alt: "Understand relevant data and use it to strengthen grant applications",
+    width: 1920,
+    height: 1200,
+    device: "window",
     caption:
       "Understand relevant data and use it to strengthen grant applications",
   },
-  {
+  tracking: {
     src: "/case-studies/vibrant-grants/demos/tracking.webm",
+    alt: "Stay on top of every grant from start to finish",
+    width: 1920,
+    height: 1200,
+    device: "window",
     caption: "Stay on top of every grant from start to finish",
   },
+  noWriting: {
+    src: "/case-studies/vibrant-grants/demos/no-writing.webm",
+    alt: "Leave the Writing to the Experts",
+    width: 1920,
+    height: 1200,
+    device: "window",
+  },
+} satisfies Record<string, Video>;
+
+// Listed in the order in which a non-profit leader would encounter them
+export const HEADER_VIDEOS: Video<"window">[] = [
+  VIDEOS.search,
+  VIDEOS.collaboration,
+  VIDEOS.sources,
+  VIDEOS.conversation,
+  VIDEOS.analysis,
+  VIDEOS.tracking,
 ];
 
 export const TIMELINE = { start: "2026-01", end: "2026-07" };
@@ -102,22 +145,21 @@ export const TEAM: TeamMember[] = [
   },
 ];
 
-export const SERVICES = [
+export const SERVICES: CardItem[] = [
   {
-    name: "Capacity Building",
-    description: "Growing from an idea to a fully developed organization",
     icon: Sprout,
+    title: "Capacity Building",
+    body: "Growing from an idea to a fully developed organization",
   },
   {
-    name: "Accessible Funding",
-    description: "Raising the capital necessary to deliver impact",
     icon: HandCoins,
+    title: "Accessible Funding",
+    body: "Raising the capital necessary to deliver impact",
   },
   {
-    name: "Data and Advocacy",
-    description:
-      "Helping orgs leverage data to communicate their impact and value",
     icon: ChartColumn,
+    title: "Data and Advocacy",
+    body: "Helping orgs leverage data to communicate their impact and value",
   },
 ];
 
@@ -248,46 +290,76 @@ export const PICTURES = {
   },
 } satisfies Record<string, Picture>;
 
-export const CLIENT_NON_PROFIT_PHOTOS: LinkCaptionedPicture[] = [
+export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
   {
     src: "/case-studies/vibrant-grants/photos/client-non-profits-001.png",
     alt: "Four children crouching to examine a tree stump.",
     width: 1458,
     height: 1084,
-    caption: "Art in the Garden",
-    href: "https://www.newsunrising.org/project/art-in-the-garden/",
+    caption: (
+      <ExternalLink
+        kind="underline"
+        href="https://www.newsunrising.org/project/art-in-the-garden/"
+      >
+        Art in the Garden
+      </ExternalLink>
+    ),
   },
   {
     src: "/case-studies/vibrant-grants/photos/client-non-profits-002.jpg",
     alt: 'A room full of people seated at round tables and listening to a presenter. A slide projected on the walls reads "Who is in the room?"',
     width: 2560,
     height: 1920,
-    caption: "Millvale Food + Energy Hub",
-    href: "https://www.newsunrising.org/project/millvale-food-and-energy-hub/",
+    caption: (
+      <ExternalLink
+        kind="underline"
+        href="https://www.newsunrising.org/project/millvale-food-and-energy-hub/"
+      >
+        Millvale Food + Energy Hub
+      </ExternalLink>
+    ),
   },
   {
     src: "/case-studies/vibrant-grants/photos/client-non-profits-003.jpg",
     alt: "A large room in which many neat rows of packed brown paper bags cover the floor.",
     width: 2016,
     height: 1512,
-    caption: "Millvale Food + Energy Hub",
-    href: "https://www.newsunrising.org/project/millvale-food-and-energy-hub/",
+    caption: (
+      <ExternalLink
+        kind="underline"
+        href="https://www.newsunrising.org/project/millvale-food-and-energy-hub/"
+      >
+        Millvale Food + Energy Hub
+      </ExternalLink>
+    ),
   },
   {
     src: "/case-studies/vibrant-grants/photos/client-non-profits-004.jpg",
     alt: "Three people posing with a painting of raised fists in many skin tones and symbols from various religions above a single yellow bridge.",
     width: 1169,
     height: 894,
-    caption: "Building Bridges Day",
-    href: "https://www.newsunrising.org/project/building-bridges-day/",
+    caption: (
+      <ExternalLink
+        kind="underline"
+        href="https://www.newsunrising.org/project/building-bridges-day/"
+      >
+        Building Bridges Day
+      </ExternalLink>
+    ),
   },
   {
     src: "/case-studies/vibrant-grants/photos/client-non-profits-005.jpg",
     alt: "A handful of people sharing coffee and doughnuts around a table in a colorful café.",
     width: 2048,
     height: 1536,
-    caption: "Arts Excursions Unlimited",
-    href: "https://www.newsunrising.org/project/arts-excursions-unlimited/",
+    caption: (
+      <ExternalLink
+        kind="underline"
+        href="https://www.newsunrising.org/project/arts-excursions-unlimited/"
+      >
+        Arts Excursions Unlimited
+      </ExternalLink>
+    ),
   },
 ];
 
@@ -379,7 +451,13 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             extraction workload.
           </>
         ),
-        media: [{ kind: "picture", picture: PICTURES.ingestionMechanism }],
+        visuals: [
+          {
+            kind: "picture",
+            picture: PICTURES.ingestionMechanism,
+            width: "small",
+          },
+        ],
       },
       {
         headline: "Holistic Relevance Assessments",
@@ -390,10 +468,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             factors and features 21 fine-tunable hyperparameters.
           </>
         ),
-        media: [
+        visuals: [
           {
             kind: "video",
-            src: "/case-studies/vibrant-grants/demos/search.webm",
+            video: VIDEOS.search,
+            noCaption: true,
+            expandable: true,
           },
         ],
       },
@@ -414,10 +494,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             that users supply to it.
           </>
         ),
-        media: [
+        visuals: [
           {
             kind: "video",
-            src: "/case-studies/vibrant-grants/demos/sources.webm",
+            video: VIDEOS.sources,
+            noCaption: true,
+            expandable: true,
           },
         ],
       },
@@ -434,10 +516,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             grantees.
           </>
         ),
-        media: [
+        visuals: [
           {
             kind: "video",
-            src: "/case-studies/vibrant-grants/demos/analysis.webm",
+            video: VIDEOS.analysis,
+            noCaption: true,
+            expandable: true,
           },
         ],
       },
@@ -455,12 +539,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             , so we deliberately chose not to.
           </>
         ),
-        media: [
-          {
-            kind: "video",
-            src: "/case-studies/vibrant-grants/demos/no-writing.webm",
-          },
-        ],
+        visuals: [{ kind: "video", video: VIDEOS.noWriting, expandable: true }],
       },
     ],
   },
@@ -484,10 +563,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             that better aligns with how non-profit leaders actually think.
           </>
         ),
-        media: [
+        visuals: [
           {
             kind: "video",
-            src: "/case-studies/vibrant-grants/demos/conversation.webm",
+            video: VIDEOS.conversation,
+            noCaption: true,
+            expandable: true,
           },
         ],
       },
@@ -508,12 +589,41 @@ export const SECTION_HEADINGS = {
   impact: { id: "impact", label: "Our Impact" },
 } satisfies Record<string, SectionHeading>;
 
-export const ACCEPTANCE_TESTING_TESTIMONIALS = [
-  "[The interface is] not too much for my brain and not overwhelming.",
-  "The plain[-]language [analysis] is great! This is where we see a lot of people struggle.",
-  "This is all amazing! Who would've thought grants could be exciting[?]",
-  "This is awesome! I can already see the increase in grant apps going out!",
+export const ACCEPTANCE_TESTING_TESTIMONIALS: Quote[] = [
+  {
+    text: "[The interface is] not too much for my brain and not overwhelming.",
+  },
+  {
+    text: "The plain[-]language [analysis] is great! This is where we see a lot of people struggle.",
+  },
+  {
+    text: "This is all amazing! Who would've thought grants could be exciting[?]",
+  },
+  {
+    text: "This is awesome! I can already see the increase in grant apps going out!",
+  },
 ];
 
-export const EXECUTIVE_DIRECTOR_TESTIMONIAL =
-  "The UI [of Vibrant Grants] can help us set more modern, more accessible, cleaner ways for the information to be presented on [NSR's Vibrancy Portal].";
+export const EXECUTIVE_DIRECTOR_TESTIMONIAL: Quote = {
+  text: "The UI [of Vibrant Grants] can help us set more modern, more accessible, cleaner ways for the information to be presented on [NSR's Vibrancy Portal].",
+  attribution: {
+    name: CLIENT_EXECUTIVE_DIRECTOR.name,
+    href: CLIENT_EXECUTIVE_DIRECTOR.href,
+    title: `Executive Director, ${CLIENT.name}`,
+    mark: <ClientLogo client={CLIENT} />,
+  },
+  featured: true,
+};
+
+// TODO: ask Scott about the exact amount he had secured back
+// then and for a status update on the funding/integration
+export const PARTIAL_FUNDING_CALLOUT: Callout = {
+  kind: "mark",
+  icon: Award,
+  body: (
+    <>
+      NSR had already <strong>secured partial funding</strong> less than two
+      weeks after our initial presentation of the near-final concept.
+    </>
+  ),
+};

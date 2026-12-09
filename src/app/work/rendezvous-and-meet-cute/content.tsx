@@ -1,14 +1,16 @@
 import { Compass, Info } from "lucide-react";
-import Image from "next/image";
 import type {
   AdditionalActivity,
+  Callout,
+  CardItem,
   Client,
-  Demo,
   FeaturedActivity,
   FeatureGroup,
   Insight,
   Picture,
+  Quote,
   SectionHeading,
+  Video,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
 import { CapabilityTable } from "./illustrations";
@@ -18,28 +20,86 @@ export const TITLE = "Bumble Rendezvous and Meet-Cute";
 export const SUBTITLE =
   "Consent-first location swapping that brings the joy of serendipity back to dating";
 
-// Listed in the order in which a match would encounter them
-export const DEMOS: Demo[] = [
-  {
+export const VIDEOS = {
+  senderPremiumRendezvous: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
+    alt: "Ask a match to meet up right from your chat",
+    width: 616,
+    height: 1336,
+    device: "phone",
     caption: "Ask a match to meet up right from your chat",
   },
-  {
+  receiverRendezvous: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
+    alt: "Agree to see each other on a map for 30 minutes",
+    width: 616,
+    height: 1336,
+    device: "phone",
     caption: "Agree to see each other on a map for 30 minutes",
   },
-  {
+  senderPremiumMeetCute: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
+    alt: "Swipe right on someone nearby and ask to meet up",
+    width: 616,
+    height: 1336,
+    device: "phone",
     caption: "Swipe right on someone nearby and ask to meet up",
   },
-  {
+  receiverMeetCute: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
+    alt: "See who wants to meet you IRL, even without Premium",
+    width: 616,
+    height: 1336,
+    device: "phone",
     caption: "See who wants to meet you IRL, even without Premium",
   },
-  {
+  config: {
     src: "/case-studies/rendezvous-and-meet-cute/demos/config.webm",
+    alt: "Stay in control with opt-in location permissions",
+    width: 616,
+    height: 1336,
+    device: "phone",
     caption: "Stay in control with opt-in location permissions",
   },
+  senderFree: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",
+    alt: "Upsell in Context",
+    width: 616,
+    height: 1336,
+    device: "phone",
+  },
+  watchSenderRendezvous: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
+    alt: "Sending a Rendezvous request",
+    width: 1098,
+    height: 1598,
+    device: "watch",
+    caption: "Sending a Rendezvous request",
+  },
+  watchReceiverRendezvous: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
+    alt: "Responding to a Rendezvous request",
+    width: 1098,
+    height: 1598,
+    device: "watch",
+    caption: "Responding to a Rendezvous request",
+  },
+  watchReceiverHelpMeFind: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
+    alt: "Close the Distance",
+    width: 1098,
+    height: 1598,
+    device: "watch",
+  },
+} satisfies Record<string, Video>;
+
+// Listed in the order in which a match would encounter them
+export const HEADER_VIDEOS: Video<"phone">[] = [
+  VIDEOS.senderPremiumRendezvous,
+  VIDEOS.receiverRendezvous,
+  VIDEOS.senderPremiumMeetCute,
+  VIDEOS.receiverMeetCute,
+  VIDEOS.config,
 ];
 
 export const ROLE = "Sole UX Designer";
@@ -72,7 +132,8 @@ export const TIMELINE = {
   duration: "5 weeks",
 };
 
-export const GUIDING_QUESTION = {
+export const GUIDING_QUESTION: Callout = {
+  kind: "eyebrow",
   heading: "Guiding Question",
   icon: Compass,
   body: "How might we help people who actually like each other meet up IRL without revealing their exact locations to anyone else?",
@@ -144,22 +205,22 @@ export const HESITATIONS = [
 export const HESITATIONS_CAPTION =
   "My reframing focused on what keeps matches from meeting in person. (The above quotes are illustrative, not from actual research participants.)";
 
-export const DESIGN_PRINCIPLES = [
+export const DESIGN_PRINCIPLES: CardItem[] = [
   {
-    name: "Safety first.",
-    rule: "Maximize user safety by default, even if doing so reduces the number of nearby matches that show up for subscribers.",
+    title: "Safety first.",
+    body: "Maximize user safety by default, even if doing so reduces the number of nearby matches that show up for subscribers.",
   },
   {
-    name: "Empower users.",
-    rule: "Ensure users always have control over others' access to their location, even if it increases feature and/or flow complexity.",
+    title: "Empower users.",
+    body: "Ensure users always have control over others' access to their location, even if it increases feature and/or flow complexity.",
   },
   {
-    name: "Profit without inequity.",
-    rule: "Deliver a higher-value experience to paying subscribers, but not in a way that affords them more privacy than non-paying users.",
+    title: "Profit without inequity.",
+    body: "Deliver a higher-value experience to paying subscribers, but not in a way that affords them more privacy than non-paying users.",
   },
   {
-    name: "Responsible promotion.",
-    rule: "Do not solicit precise location data collection from users who have declined to enable it before, even if doing so means a smaller data set for internal analysis.",
+    title: "Responsible promotion.",
+    body: "Do not solicit precise location data collection from users who have declined to enable it before, even if doing so means a smaller data set for internal analysis.",
   },
 ];
 
@@ -233,18 +294,21 @@ export const PICTURES = {
     alt: 'An Android notification from Bumble that reads "Jasmine wants to swap locations. Swaps last for 30 minutes. Either of you can stop the swap early at any time." It has Accept and Decline buttons.',
     width: 380,
     height: 152,
+    device: "phone",
   },
   receivedMeetCuteRequest: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/received-meet-cute-request.png",
     alt: 'An Android notification from Bumble that reads "Someone new wants to meet you! Open the app to see who it is and arrange a meet-cute with them."',
     width: 380,
     height: 124,
+    device: "phone",
   },
   swapActive: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-active.png",
     alt: 'An Android notification from Bumble that reads "You\'re swapping locations! Jasmine can see where you are. Time remaining: 29:59." It has View map and Stop swapping buttons.',
     width: 380,
     height: 152,
+    device: "phone",
     caption: "During a swap",
   },
   swapEndedEarly: {
@@ -252,31 +316,34 @@ export const PICTURES = {
     alt: 'An Android notification from Bumble that reads "Location swap ended early. Jasmine stopped swapping locations with you."',
     width: 380,
     height: 124,
+    device: "phone",
     caption: "If a swap ends early",
   },
-  swapStatusesHorizontal: {
+  swapStatuses: {
     src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-horizontal.png",
     alt: SWAP_STATUSES_ALT,
     width: 662,
     height: 229,
-  },
-  swapStatusesVertical: {
-    src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-vertical.png",
-    alt: SWAP_STATUSES_ALT,
-    width: 313,
-    height: 374,
+    compact: {
+      src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-vertical.png",
+      alt: SWAP_STATUSES_ALT,
+      width: 313,
+      height: 374,
+    },
   },
   almostThereCheckWatch: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/almost-there-check-watch.png",
     alt: 'An Android notification from Bumble that reads "You\'re almost there! Need help finding Jasmine? Check the Bumble app on your Pixel Watch 4!"',
     width: 380,
     height: 124,
+    device: "phone",
   },
   nearbyUpsell: {
     src: "/case-studies/rendezvous-and-meet-cute/notifications/nearby-upsell.png",
     alt: 'An Android notification from Bumble that reads "Jasmine is nearby! Arrange a rendezvous with Premium."',
     width: 380,
     height: 104,
+    device: "phone",
   },
 } satisfies Record<string, Picture>;
 
@@ -327,15 +394,9 @@ export const RETENTION_CAPTION =
 export const CONNECTION_STAIRCASE_CAPTION =
   "Each way to connect with a match is a little more intimate than the one that precedes it.";
 
-export const WATCH_DEMOS: Demo[] = [
-  {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
-    caption: "Sending a Rendezvous request",
-  },
-  {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
-    caption: "Responding to a Rendezvous request",
-  },
+export const WATCH_VIDEOS: Video<"watch">[] = [
+  VIDEOS.watchSenderRendezvous,
+  VIDEOS.watchReceiverRendezvous,
 ];
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
@@ -356,11 +417,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             meet up happens there already.
           </>
         ),
-        media: [
+        visuals: [
           {
             kind: "video",
-            src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
-            device: "phone",
+            video: VIDEOS.senderPremiumRendezvous,
+            noCaption: true,
           },
         ],
       },
@@ -379,11 +440,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             what&apos;s going on.
           </>
         ),
-        media: [
+        visuals: [
           {
             kind: "video",
-            src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
-            device: "phone",
+            video: VIDEOS.senderPremiumMeetCute,
+            noCaption: true,
           },
         ],
       },
@@ -405,17 +466,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             that they <strong>immediately grab users&apos; attention</strong>.
           </>
         ),
-        media: [
-          {
-            kind: "picture",
-            picture: PICTURES.receivedRendezvousRequest,
-            device: "phone",
-          },
-          {
-            kind: "video",
-            src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
-            device: "phone",
-          },
+        visuals: [
+          { kind: "picture", picture: PICTURES.receivedRendezvousRequest },
+          { kind: "video", video: VIDEOS.receiverRendezvous, noCaption: true },
         ],
       },
       {
@@ -423,17 +476,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         headline: "Requests That Skip the Paywall",
         description:
           "Normally, only Premium users can see who has liked them, but Meet-Cutes don't work unless you can see who sent them. Letting every Meet-Cute through the paywall circumvents this issue without reducing the value of Premium because it makes the ability to send Meet-Cutes even more powerful.",
-        media: [
-          {
-            kind: "picture",
-            picture: PICTURES.receivedMeetCuteRequest,
-            device: "phone",
-          },
-          {
-            kind: "video",
-            src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
-            device: "phone",
-          },
+        visuals: [
+          { kind: "picture", picture: PICTURES.receivedMeetCuteRequest },
+          { kind: "video", video: VIDEOS.receiverMeetCute, noCaption: true },
         ],
       },
     ],
@@ -455,11 +500,14 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             to stop a swap at any time.
           </>
         ),
-        media: [
+        visuals: [
           {
-            kind: "labeled-pictures",
-            pictures: [PICTURES.swapActive, PICTURES.swapEndedEarly],
-            device: "phone",
+            kind: "group",
+            captionStyle: "label",
+            visuals: [
+              { kind: "picture", picture: PICTURES.swapActive },
+              { kind: "picture", picture: PICTURES.swapEndedEarly },
+            ],
           },
         ],
       },
@@ -478,31 +526,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             Snapchat displays when someone screenshots a snap.
           </>
         ),
-        media: [
-          {
-            kind: "illustration",
-            illustration: (
-              // `41.375rem` is the horizontal diagram's
-              // width, so it's never shown below 1x
-              <div className="@container">
-                <Image
-                  src={PICTURES.swapStatusesHorizontal.src}
-                  alt={PICTURES.swapStatusesHorizontal.alt}
-                  width={PICTURES.swapStatusesHorizontal.width}
-                  height={PICTURES.swapStatusesHorizontal.height}
-                  className="mx-auto hidden @min-[41.375rem]:block"
-                />
-                <Image
-                  src={PICTURES.swapStatusesVertical.src}
-                  alt={PICTURES.swapStatusesVertical.alt}
-                  width={PICTURES.swapStatusesVertical.width}
-                  height={PICTURES.swapStatusesVertical.height}
-                  className="mx-auto @min-[41.375rem]:hidden"
-                />
-              </div>
-            ),
-          },
-        ],
+        visuals: [{ kind: "picture", picture: PICTURES.swapStatuses }],
       },
     ],
   },
@@ -526,9 +550,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             discovering someone new deserves a larger screen.
           </>
         ),
-        media: [
-          { kind: "video-carousel", demos: WATCH_DEMOS, device: "watch" },
-        ],
+        asideVisuals: [{ kind: "carousel", videos: WATCH_VIDEOS }],
       },
       {
         headline: "Close the Distance",
@@ -543,17 +565,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             </strong>
           </>
         ),
-        media: [
-          {
-            kind: "picture",
-            picture: PICTURES.almostThereCheckWatch,
-            device: "phone",
-          },
-          {
-            kind: "video",
-            src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
-            device: "watch",
-          },
+        visuals: [{ kind: "picture", picture: PICTURES.almostThereCheckWatch }],
+        asideVisuals: [
+          { kind: "video", video: VIDEOS.watchReceiverHelpMeFind },
         ],
       },
     ],
@@ -575,7 +589,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             paywall, but by mutual consent.
           </>
         ),
-        media: [{ kind: "illustration", illustration: <CapabilityTable /> }],
+        visuals: [{ children: <CapabilityTable /> }],
       },
       {
         headline: "Upsell in Context",
@@ -592,18 +606,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
             for them.
           </>
         ),
-        media: [
-          {
-            kind: "picture",
-            picture: PICTURES.nearbyUpsell,
-            device: "phone",
-          },
-          {
-            kind: "video",
-            src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",
-            device: "phone",
-          },
-        ],
+        visuals: [{ kind: "picture", picture: PICTURES.nearbyUpsell }],
+        asideVisuals: [{ kind: "video", video: VIDEOS.senderFree }],
       },
     ],
   },
@@ -621,12 +625,25 @@ export const SECTION_HEADINGS = {
   reception: { id: "reception", label: "Reception" },
 } satisfies Record<string, SectionHeading>;
 
-export const FEATURED_INSTRUCTOR_TESTIMONIAL =
-  "This project demonstrates a high-quality, highly consistent body of work with unusually deep end-to-end systems thinking.";
+export const FEATURED_INSTRUCTOR_TESTIMONIAL: Quote = {
+  text: "This project demonstrates a high-quality, highly consistent body of work with unusually deep end-to-end systems thinking.",
+  attribution: {
+    name: INSTRUCTOR.name,
+    href: INSTRUCTOR.href,
+    title: INSTRUCTOR.title,
+  },
+  featured: true,
+};
 
-export const INSTRUCTOR_TESTIMONIALS = [
-  "[The designs] show a mature ability to reason about how a feature impacts the full product ecosystem, not just individual screens.",
-  "No other student, for example, is telling me the differences in different types of notifications in Android's system, in terms of how long they persist.",
-  "[The project] overall was extremely well thought-through and beautifully executed.",
-  "You should feel very proud of what you've produced here.",
+export const INSTRUCTOR_TESTIMONIALS: Quote[] = [
+  {
+    text: "[The designs] show a mature ability to reason about how a feature impacts the full product ecosystem, not just individual screens.",
+  },
+  {
+    text: "No other student, for example, is telling me the differences in different types of notifications in Android's system, in terms of how long they persist.",
+  },
+  {
+    text: "[The project] overall was extremely well thought-through and beautifully executed.",
+  },
+  { text: "You should feel very proud of what you've produced here." },
 ];

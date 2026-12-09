@@ -2,8 +2,8 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type InfoDialog from "@/components/InfoDialog";
 import type { ClientLogo } from "./atoms";
-import type { DeviceVideoCarouselProps } from "./carousels";
 import type { DeviceFrame } from "./devices";
+import type { Visual } from "./figures";
 import type { Section, Subsection } from "./sections";
 
 /**
@@ -407,85 +407,6 @@ export type Insight = {
 };
 
 /**
- * A visual related to a {@link Feature}.
- */
-export type FeatureMedia =
-  | {
-      /**
-       * The type of this {@link FeatureMedia}.
-       */
-      kind: "video";
-
-      /**
-       * A path (in `public/`) to a screen recording
-       * that demonstrates the {@link Feature}.
-       */
-      src: string;
-
-      /**
-       * The {@link Device} on which the screen
-       * recording was made. Defaults to `"window"`.
-       */
-      device?: Device;
-    }
-  | {
-      kind: "video-carousel"; // inherits doc comment from other `kind`s
-
-      /**
-       * The {@link Demo}s that demonstrate the {@link Feature},
-       * in the order in which they are to be played.
-       */
-      demos: Demo[];
-
-      /**
-       * The {@link Device} on which the {@link Demo}s were recorded.
-       */
-      device: DeviceVideoCarouselProps["device"];
-    }
-  | {
-      kind: "picture"; // inherits doc comment from other `kind`s
-
-      /**
-       * An image that shows or explains the {@link Feature}.
-       */
-      picture: Picture;
-
-      /**
-       * The {@link Device} from whose screen the `picture` was cropped, if
-       * any, in which case it's sized as it would appear on the screen of
-       * said {@link Device}'s {@link DeviceFrame}. Omit if the `picture`
-       * isn't part of a screen.
-       */
-      device?: Extract<Device, "phone">;
-    }
-  | {
-      kind: "labeled-pictures"; // inherits doc comment from other `kind`s
-
-      /**
-       * Images that show or explain the {@link Feature}, in order from left to
-       * right on wide viewports (and from top to bottom otherwise). Each
-       * `caption` is rendered as a label centered beneath its image.
-       */
-      pictures: (Picture & { caption: string })[];
-
-      /**
-       * The {@link Device} from whose screen the `pictures` were cropped, if
-       * any, in which case they're sized as they would appear on the screen
-       * of said {@link Device}'s {@link DeviceFrame}. Omit if the `pictures`
-       * aren't part of a screen.
-       */
-      device?: Extract<Device, "phone">;
-    }
-  | {
-      kind: "illustration"; // inherits doc comment from other `kind`s
-
-      /**
-       * A custom illustration that shows or explains the {@link Feature}.
-       */
-      illustration: ReactNode;
-    };
-
-/**
  * A single capability of a product presented in a case study.
  */
 export type Feature = {
@@ -507,10 +428,18 @@ export type Feature = {
   description: ReactNode;
 
   /**
-   * The visuals related to this {@link Feature},
-   * in the order in which they are to be displayed.
+   * The {@link Visual}s related to this {@link Feature}, in the order in which
+   * they are to be displayed beneath its copy. Omitted if it has none.
    */
-  media: FeatureMedia[];
+  visuals?: Visual[];
+
+  /**
+   * The {@link Visual}s to be displayed beside (rather than beneath) the copy
+   * and `visuals` of this {@link Feature} on wide viewports (and beneath them
+   * otherwise), in the order in which they are to be displayed. Omitted if
+   * it has none, in which case nothing is displayed beside its copy.
+   */
+  asideVisuals?: Visual[];
 };
 
 /**
@@ -521,17 +450,25 @@ export type FeatureGroup = {
    * The {@link Heading} that labels this {@link FeatureGroup}.
    */
   heading: Heading;
+} & (
+  | {
+      /**
+       * `true` if the {@link Feature}s in this {@link FeatureGroup} parallel
+       * one another and should thus be laid out side by side in pairs,
+       * `false` otherwise (and by default). Paired {@link Feature}s can't
+       * have `asideVisuals`.
+       */
+      paired: true;
 
-  /**
-   * The {@link Feature}s in this {@link FeatureGroup},
-   * in the order in which they are to be displayed.
-   */
-  features: Feature[];
-
-  /**
-   * `true` if the {@link Feature}s in this {@link FeatureGroup} parallel
-   * one another and should thus be laid out side by side in pairs,
-   * `false` otherwise (and by default).
-   */
-  paired?: boolean;
-};
+      /**
+       * The {@link Feature}s in this {@link FeatureGroup},
+       * in the order in which they are to be displayed.
+       */
+      features: Omit<Feature, "asideVisuals">[];
+    }
+  | {
+      // Props inherit doc comments from the other branch
+      paired?: false;
+      features: Feature[];
+    }
+);

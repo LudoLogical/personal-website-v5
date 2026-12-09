@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Callout, Caption, Paragraph, Testimonial } from "@/app/work/atoms";
-import { DeviceVideoCarousel, DiagramCarousel } from "@/app/work/carousels";
-import { LegacyFigure } from "@/app/work/legacy-figures";
+import { Paragraph } from "@/app/work/atoms";
+import { Figure } from "@/app/work/figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
@@ -11,22 +10,20 @@ import {
   InsightHero,
   Section,
 } from "@/app/work/sections";
-import ExternalLink from "@/components/ExternalLink";
 import {
   ADDITIONAL_ACTIVITIES,
   CLIENT,
   CONNECTION_STAIRCASE_CAPTION,
-  DEMOS,
   DESIGN_PRINCIPLES,
   DESIGN_PRINCIPLES_CAPTION,
   FEATURE_GROUPS,
   FEATURED_ACTIVITIES,
   FEATURED_INSTRUCTOR_TESTIMONIAL,
   GUIDING_QUESTION,
+  HEADER_VIDEOS,
   HESITATIONS,
   HESITATIONS_CAPTION,
   INSIGHTS,
-  INSTRUCTOR,
   INSTRUCTOR_TESTIMONIALS,
   PICTURES,
   PLATFORMS,
@@ -67,7 +64,7 @@ const RendezvousAndMeetCute = () => (
         </p>
       </div>
 
-      <DeviceVideoCarousel demos={DEMOS} device="phone" />
+      <Figure kind="carousel" videos={HEADER_VIDEOS} />
 
       <CaseStudySummary
         role={ROLE}
@@ -98,7 +95,9 @@ const RendezvousAndMeetCute = () => (
               </strong>
               .
             </Paragraph>
-            <NearbyIllustration />
+            <Figure>
+              <NearbyIllustration />
+            </Figure>
             <Paragraph>
               Location-aware notifications could definitely make meeting up feel
               more effortless and spontaneous, but I saw an opportunity to make
@@ -111,12 +110,7 @@ const RendezvousAndMeetCute = () => (
               help protect the trust that Bumble has built in the safety of its
               platform.
             </Paragraph>
-            <Callout
-              heading={GUIDING_QUESTION.heading}
-              icon={GUIDING_QUESTION.icon}
-            >
-              {GUIDING_QUESTION.body}
-            </Callout>
+            <Figure kind="callout" callout={GUIDING_QUESTION} />
           </div>
         </Section>
 
@@ -127,7 +121,7 @@ const RendezvousAndMeetCute = () => (
                 activity={FEATURED_ACTIVITIES.reframing}
                 open
               >
-                <figure className="flex flex-col gap-8">
+                <Figure caption={HESITATIONS_CAPTION}>
                   <ul className="flex flex-col items-center gap-3">
                     {HESITATIONS.map(({ reason, quote }) => (
                       <li key={reason} className="chat-start mr-3 chat w-9/10">
@@ -142,45 +136,39 @@ const RendezvousAndMeetCute = () => (
                       </li>
                     ))}
                   </ul>
-                  <Caption>{HESITATIONS_CAPTION}</Caption>
-                </figure>
+                </Figure>
               </ActivityAccordionItem>
 
               <ActivityAccordionItem activity={FEATURED_ACTIVITIES.principles}>
-                <figure className="flex flex-col gap-6">
-                  <ul className="grid gap-4 sm:grid-cols-2">
-                    {DESIGN_PRINCIPLES.map(({ name, rule }) => (
-                      <li
-                        key={name}
-                        className="card border border-base-content/10 bg-base-100"
-                      >
-                        <div className="card-body gap-2 p-5">
-                          <h4 className="leading-snug font-bold">{name}</h4>
-                          <p className="text-sm text-base-content/75">{rule}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                  <Caption>{DESIGN_PRINCIPLES_CAPTION}</Caption>
-                </figure>
+                <Figure
+                  kind="cards"
+                  cards={DESIGN_PRINCIPLES}
+                  columns={2}
+                  headingLevel={4}
+                  tone="inset"
+                  caption={DESIGN_PRINCIPLES_CAPTION}
+                />
               </ActivityAccordionItem>
 
               <ActivityAccordionItem activity={FEATURED_ACTIVITIES.outcomes}>
-                <DiagramCarousel
-                  diagrams={USER_FLOWS}
-                  caption={USER_FLOWS_CAPTION}
+                <Figure
+                  kind="carousel"
+                  pictures={USER_FLOWS}
+                  itemDuration={10000}
+                  paddingClassName="p-3 sm:p-5"
+                  itemName="diagram"
                   expandable
+                  caption={USER_FLOWS_CAPTION}
                 />
               </ActivityAccordionItem>
 
               <ActivityAccordionItem
                 activity={FEATURED_ACTIVITIES.designSystem}
               >
-                <LegacyFigure
+                <Figure
+                  kind="picture"
                   picture={PICTURES.componentsLockup}
                   expandable
-                  sizes="(min-width: 1024px) 694px, 100vw"
-                  className="gap-6"
                 />
               </ActivityAccordionItem>
             </div>
@@ -196,23 +184,23 @@ const RendezvousAndMeetCute = () => (
           <div className="flex flex-col gap-10">
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.mutualInterest} />
-              <figure className="flex flex-col gap-4">
+              <Figure caption={RETENTION_CAPTION}>
                 <RetentionChart />
-                <Caption>{RETENTION_CAPTION}</Caption>
-              </figure>
+              </Figure>
             </article>
 
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.nextRung} />
-              <figure className="flex flex-col gap-6">
+              <Figure caption={CONNECTION_STAIRCASE_CAPTION}>
                 <ConnectionStaircase />
-                <Caption>{CONNECTION_STAIRCASE_CAPTION}</Caption>
-              </figure>
+              </Figure>
             </article>
 
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.chanceEncounters} />
-              <FirstDateTimelines />
+              <Figure>
+                <FirstDateTimelines />
+              </Figure>
             </article>
           </div>
         </Section>
@@ -245,25 +233,11 @@ const RendezvousAndMeetCute = () => (
                 <strong>depth of thinking</strong> behind them and the{" "}
                 <strong>craftsmanship</strong> with which they were implemented.
               </Paragraph>
-              <Testimonial quote={FEATURED_INSTRUCTOR_TESTIMONIAL} featured>
-                <div className="flex flex-col text-sm text-base-content/70">
-                  <span className="text-base font-bold text-base-content">
-                    <ExternalLink kind="underline" href={INSTRUCTOR.href}>
-                      {INSTRUCTOR.name}
-                    </ExternalLink>
-                  </span>
-                  <span>{INSTRUCTOR.title}</span>
-                </div>
-              </Testimonial>
-              <ul className="columns-1 gap-4 sm:columns-2">
-                {INSTRUCTOR_TESTIMONIALS.map((quote) => (
-                  // `mb-* last:mb-0` instead of `gap-y-*` on the
-                  // parent `<ul>` b/c `columns` can't space their rows
-                  <li key={quote} className="mb-4 break-inside-avoid last:mb-0">
-                    <Testimonial quote={quote} />
-                  </li>
-                ))}
-              </ul>
+              <Figure
+                kind="testimonials"
+                quotes={[FEATURED_INSTRUCTOR_TESTIMONIAL]}
+              />
+              <Figure kind="testimonials" quotes={INSTRUCTOR_TESTIMONIALS} />
             </div>
 
             <Paragraph>

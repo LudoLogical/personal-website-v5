@@ -237,7 +237,7 @@ Each body's props type omits what `Figure` supplies (`sizes`, `captionStyle`) fr
 
 `FeatureShowcase` renders `visuals` and `asideVisuals` with `<Figure {...visual} />` and picks one of three layouts:
 
-- **paired:** a subgrid in which the copy takes one row and each visual takes its own row, lined up with its partner. `asideVisuals` can't occur, because the types forbid it.
+- **paired:** a subgrid in which the copy takes one row and each visual takes its own row, lined up with its partner and centered in that row (I40). `asideVisuals` can't occur, because the types forbid it.
 - **stacked:** used when there are no `asideVisuals`. Visuals sit beneath the copy.
 - **split:** used when there are `asideVisuals`. Copy and `visuals` go in one column, and `asideVisuals` in the other. `reversed` alternates the sides.
 
