@@ -10,7 +10,7 @@ import type { Device } from "./types";
 /**
  * The classes shared by every `mockup-window` in which videos are framed.
  */
-export const WINDOW_CLASS_NAMES =
+const WINDOW_CLASS_NAMES =
   "mockup-window border border-base-content/10 bg-base-200 shadow-lg";
 
 /**

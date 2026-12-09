@@ -20,8 +20,6 @@ import {
   FEATURE_GROUPS,
   FEATURED_RESEARCH_METHODS,
   GRANT_OPPORTUNITY_CAPTION,
-  GRANT_OPPORTUNITY_LABEL,
-  GRANT_OPPORTUNITY_PAGES,
   HEADER_VIDEOS,
   INSIGHTS,
   OUTCOME,
@@ -214,10 +212,7 @@ const VibrantGrants = () => (
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.grantFinding} />
               <Figure caption={GRANT_OPPORTUNITY_CAPTION}>
-                <PageFan
-                  pages={GRANT_OPPORTUNITY_PAGES}
-                  label={GRANT_OPPORTUNITY_LABEL}
-                />
+                <PageFan />
               </Figure>
             </article>
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
-import type { Picture } from "@/app/work/types";
+import type { CSSProperties } from "react";
+import { Card } from "@/app/work/cards";
 import { twMerge } from "@/lib/twMerge";
 
 /**
@@ -36,14 +36,6 @@ const RING_CLASS_NAMES: { ring: string; label: string }[] = [
   },
 ];
 
-export type StakeholderDiagramProps = {
-  /**
-   * Classes for the container `<div>` of this {@link StakeholderDiagram}.
-   * Used to set its width (which its height will always match).
-   */
-  className?: string;
-};
-
 /**
  * Renders the stakeholder groups implicated in the
  * design of Vibrant Grants as labeled concentric circles.
@@ -51,13 +43,13 @@ export type StakeholderDiagramProps = {
  * Exposed to ATs as a single image labeled with an
  * ordered list of the stakeholder groups depicted.
  */
-export const StakeholderDiagram = ({ className }: StakeholderDiagramProps) => (
+export const StakeholderDiagram = () => (
   <div
     role="img"
     aria-label={
       'Nested circles depicting groups of stakeholders. From smallest to largest, their labels are: "NSR," "client non-profits," "all non-profits," and "community members."'
     }
-    className={twMerge("relative aspect-square w-full", className)}
+    className="relative aspect-square w-full"
   >
     {STAKEHOLDERS.map((stakeholder, i) => (
       <div
@@ -80,92 +72,41 @@ export const StakeholderDiagram = ({ className }: StakeholderDiagramProps) => (
   </div>
 );
 
-export type SplitPictureProps = {
-  /**
-   * The {@link Picture} whose left half is rendered in this
-   * {@link SplitPicture}. Its intrinsic dimensions must match those
-   * of its partner, and it must have a `caption` iff its partner does.
-   */
-  left: Picture;
+/**
+ * The number of pages in the notice of funding
+ * opportunity that the {@link PageFan} fans out.
+ */
+export const NUM_GRANT_OPPORTUNITY_PAGES = 16;
 
-  /**
-   * The {@link Picture} whose right half is rendered in this
-   * {@link SplitPicture}. Its intrinsic dimensions must match those
-   * of its partner, and it must have a `caption` iff its partner does.
-   */
-  right: Picture;
-} & (
-  | { left: { caption: ReactNode }; right: { caption: ReactNode } }
-  | { left: { caption?: never }; right: { caption?: never } }
+/**
+ * The paths (in `public/`) to the images of the pages that the
+ * {@link PageFan} fans out, in order from its first page to its last one.
+ */
+const GRANT_OPPORTUNITY_PAGES = Array.from(
+  { length: NUM_GRANT_OPPORTUNITY_PAGES },
+  (_, i) =>
+    `/case-studies/vibrant-grants/grant-pages/page-${String(i + 1).padStart(2, "0")}.png`,
 );
 
 /**
- * Renders the left half of the specified `left` {@link Picture} and the right
- * half of the specified `right` {@link Picture} as a single image with rounded
- * corners and no visible boundary between the halves. If the {@link Picture}s
- * have `caption`s, they are rendered as eyebrows and appear centered under
- * the halves to which they correspond.
+ * Renders the pages of a notice of funding opportunity fanned out like a
+ * hand of playing cards. The first page lies on top of the others at the
+ * left end of the fan, and each subsequent page peeks out from beneath the
+ * right edge of the one before it.
  *
- * Exposed to ATs as two images, each with its own `alt` text,
- * inside a `<figure>` whose `<figcaption>` contains both captions.
+ * Exposed to ATs as a single image.
  */
-export const SplitPicture = ({ left, right }: SplitPictureProps) => (
-  <figure className="flex flex-col gap-4">
-    {/* Both pictures share the one and only grid cell,
-        so they overlap exactly */}
-    <div className="grid overflow-hidden rounded-box *:col-start-1 *:row-start-1">
-      <Image
-        src={left.src}
-        alt={left.alt}
-        width={left.width}
-        height={left.height}
-        className="h-auto w-full"
-      />
-      <Image
-        src={right.src}
-        alt={right.alt}
-        width={right.width}
-        height={right.height}
-        className="h-auto w-full [clip-path:inset(0_0_0_50%)]"
-      />
-    </div>
-    {left.caption && (
-      <figcaption className="grid grid-cols-2 text-center text-xs font-bold tracking-widest text-base-content/50 uppercase text-box-trim *:px-2">
-        <span>{left.caption}</span>
-        <span>{right.caption}</span>
-      </figcaption>
-    )}
-  </figure>
-);
-
-export type PageFanProps = {
-  /**
-   * The paths (in `public/`) to the images of the pages that comprise
-   * this {@link PageFan}, in order from its first page to its last one.
-   */
-  pages: string[];
-
-  /**
-   * A description of this {@link PageFan}. Only exposed to ATs.
-   */
-  label: string;
-};
-
-/**
- * Renders the specified `pages` fanned out like a hand of playing cards.
- * The first page lies on top of the others at the left end of the fan,
- * and each subsequent page peeks out from beneath the right edge of the
- * one before it.
- *
- * Exposed to ATs as a single image with the specified `label`.
- */
-export const PageFan = ({ pages, label }: PageFanProps) => (
+export const PageFan = () => (
   // Note for AI agents: Every page turns about a shared pivot located 1.6
   // page widths below its bottom edge. The fan that results is 3.76 page
   // widths wide and, w/ a little room for shadows, 1.86 tall, and its lowest
   // corners sit 0.49 page widths below the bottom edge of an unturned page.
-  <div role="img" aria-label={label} className="relative aspect-[3.76/1.86]">
-    {pages.map((src, i) => (
+  <div
+    role="img"
+    aria-label={`The ${NUM_GRANT_OPPORTUNITY_PAGES} pages of a notice of funding opportunity, fanned out like a hand of playing cards.`}
+    className="relative aspect-[3.76/1.86]"
+  >
+    {GRANT_OPPORTUNITY_PAGES.map((src, i) => (
       <Image
         key={src}
         src={src}
@@ -177,8 +118,8 @@ export const PageFan = ({ pages, label }: PageFanProps) => (
         style={
           {
             // The angle between the first and last pages is 60 degrees
-            "--page-fan-angle": `${(i / (pages.length - 1) - 0.5) * 60}deg`,
-            zIndex: pages.length - i,
+            "--page-fan-angle": `${(i / (NUM_GRANT_OPPORTUNITY_PAGES - 1) - 0.5) * 60}deg`,
+            zIndex: NUM_GRANT_OPPORTUNITY_PAGES - i,
           } as CSSProperties
         }
       />
@@ -224,31 +165,32 @@ const ReceiptCard = ({
   const hoursDue = items.reduce((sum, { hours }) => sum + hours, 0);
 
   return (
-    <div className="card w-full max-w-72 border border-base-content/10 bg-base-200 text-sm">
-      <div className="card-body gap-4 p-5">
-        <p className="text-center font-bold tracking-widest uppercase">
-          {headline}
-        </p>
-        <hr className="border-dashed border-base-content/20" />
-        <dl className="flex flex-col gap-1.5 text-base-content/50">
-          {items.map(({ label, hours }) => (
-            <div key={label} className="flex justify-between gap-4">
-              <dt>{label}</dt>
-              <dd className="whitespace-nowrap tabular-nums">
-                {formatHours(hours)}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <hr className="border-dashed border-base-content/20" />
-        <dl className="flex justify-between gap-4 font-bold">
-          <dt className="tracking-wide uppercase">Amount due</dt>
-          <dd className="whitespace-nowrap text-primary tabular-nums">
-            {formatHours(hoursDue)}
-          </dd>
-        </dl>
-      </div>
-    </div>
+    <Card
+      // `sm:p-5` overrides the 24px that `Card` pads from `sm` up
+      className="w-full max-w-72 gap-4 text-sm sm:p-5"
+    >
+      <p className="text-center font-bold tracking-widest uppercase">
+        {headline}
+      </p>
+      <hr className="border-dashed border-base-content/20" />
+      <dl className="flex flex-col gap-1.5 text-base-content/50">
+        {items.map(({ label, hours }) => (
+          <div key={label} className="flex justify-between gap-4">
+            <dt>{label}</dt>
+            <dd className="whitespace-nowrap tabular-nums">
+              {formatHours(hours)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <hr className="border-dashed border-base-content/20" />
+      <dl className="flex justify-between gap-4 font-bold">
+        <dt className="tracking-wide uppercase">Amount due</dt>
+        <dd className="whitespace-nowrap text-primary tabular-nums">
+          {formatHours(hoursDue)}
+        </dd>
+      </dl>
+    </Card>
   );
 };
 

@@ -98,22 +98,6 @@ export type Picture = {
 };
 
 /**
- * A {@link Picture} whose *entire* caption links to an external site.
- */
-export type LinkCaptionedPicture = Omit<Picture, "caption"> & {
-  /**
-   * The caption to be displayed beneath this {@link LinkCaptionedPicture}.
-   */
-  caption: string;
-
-  /**
-   * The external link to be applied to the caption
-   * beneath this {@link LinkCaptionedPicture}.
-   */
-  href: string;
-};
-
-/**
  * A screen recording of a product presented in a case study. Generic in its
  * `device` so that a collection of {@link Video}s can require them all to
  * have been recorded on the same {@link Device}.
@@ -155,22 +139,6 @@ export type Video<D extends Device = Device> = {
    * no explanation is necessary.
    */
   caption?: ReactNode;
-};
-
-/**
- * A screen recording showing a workflow
- * from a product presented in a case study.
- */
-export type Demo = {
-  /**
-   * The path (in `public/`) to the video file for this {@link Demo}.
-   */
-  src: string;
-
-  /**
-   * A summary of the workflow shown in this {@link Demo}.
-   */
-  caption: string;
 };
 
 /**

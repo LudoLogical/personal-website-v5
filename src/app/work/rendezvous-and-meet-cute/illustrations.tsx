@@ -18,6 +18,8 @@ import {
   MdOutlineEmergencyShare,
   MdOutlineVideocam,
 } from "react-icons/md";
+import { Eyebrow } from "@/app/work/atoms";
+import { Card } from "@/app/work/cards";
 import { twMerge } from "@/lib/twMerge";
 
 /**
@@ -81,6 +83,52 @@ export const NearbyIllustration = () => (
       You
     </span>
   </div>
+);
+
+/**
+ * The quotes about what keeps matches from meeting in person rendered
+ * by the {@link HesitationBubbles}, in order from top to bottom, each
+ * with the reason for hesitating that it illustrates.
+ */
+const HESITATIONS = [
+  {
+    reason: "Planning",
+    quote:
+      "Finding a time and place that works for both of us is always harder than it should be.",
+  },
+  {
+    reason: "Travel",
+    quote:
+      "If my match lives across town, even a simple coffee date means a two-hour commitment. That's a lot to ask for someone I've never met.",
+  },
+  {
+    reason: "Trust",
+    quote:
+      "Part of me is always worried that the guy I've matched with will turn out to be some creep with a VPN.",
+  },
+];
+
+/**
+ * Renders a column of chat bubbles, each of which quotes one of the
+ * {@link HESITATIONS} beneath a badge that names its reason.
+ *
+ * Exposed to ATs as a list of quotes, each preceded by its reason.
+ */
+export const HesitationBubbles = () => (
+  <ul className="flex flex-col items-center gap-3">
+    {HESITATIONS.map(({ reason, quote }) => (
+      <li key={reason} className="chat-start mr-3 chat w-9/10">
+        <div className="chat-header mb-1">
+          <span className="badge badge-soft badge-sm badge-primary">
+            {reason}
+          </span>
+        </div>
+        <blockquote className="chat-bubble max-w-full bg-base-100 text-base-content/85">
+          {quote}
+        </blockquote>
+      </li>
+    ))}
+  </ul>
 );
 
 /**
@@ -150,13 +198,12 @@ const getRetentionY = (retentionPercent: number): number => {
  * Exposed to ATs as a table of the plotted values.
  */
 export const RetentionChart = () => (
-  <div className="card border border-base-content/10 bg-base-200">
+  <Card className="p-4 sm:p-6">
     <div
       aria-hidden
-      className="card-body grid grid-cols-[auto_1fr] gap-x-1 gap-y-3 p-4 text-xs text-base-content/50 sm:p-6"
+      className="grid grid-cols-[auto_1fr] gap-x-1 gap-y-3 text-xs text-base-content/50"
     >
-      {/* `flex-none` b/c daisyUI makes every `<p>` in a `card-body` grow */}
-      <p className="flex-none rotate-180 text-center [writing-mode:vertical-rl]">
+      <p className="rotate-180 text-center [writing-mode:vertical-rl]">
         Retention rate (%)
       </p>
       {/* Padded to make room for the tick labels */}
@@ -297,7 +344,7 @@ export const RetentionChart = () => (
         </tbody>
       </table>
     </div>
-  </div>
+  </Card>
 );
 
 /**
@@ -365,8 +412,8 @@ export const ConnectionStaircase = () => (
 
 /**
  * The timelines in the {@link FirstDateTimelines}, in order from top to
- * bottom, with the steps in each (and the icon that depicts each step) and
- * the classes that color each one.
+ * bottom, with the steps in each (and the icon that depicts each step),
+ * whether each one's label is highlighted, and the classes that color it.
  */
 const FIRST_DATE_TIMELINES = [
   {
@@ -379,7 +426,6 @@ const FIRST_DATE_TIMELINES = [
       { label: "Travel", icon: Car },
       { label: "Meet", icon: HeartHandshake },
     ],
-    labelClassName: "text-base-content/50",
     markClassName: "bg-base-content/25",
     iconClassName: "text-base-content/80",
   },
@@ -392,7 +438,7 @@ const FIRST_DATE_TIMELINES = [
       { label: "Swap locations", icon: MdOutlineEmergencyShare },
       { label: "Meet", icon: HeartHandshake },
     ],
-    labelClassName: "text-primary",
+    highlighted: true,
     markClassName: "bg-primary",
     iconClassName: "text-neutral-900",
   },
@@ -415,16 +461,9 @@ const NUM_TIMELINE_SLOTS = Math.max(
 export const FirstDateTimelines = () => (
   <div className="flex flex-col gap-8">
     {FIRST_DATE_TIMELINES.map(
-      ({ label, steps, labelClassName, markClassName, iconClassName }) => (
+      ({ label, steps, highlighted, markClassName, iconClassName }) => (
         <div key={label} className="flex flex-col gap-3">
-          <p
-            className={twMerge(
-              "text-xs font-bold tracking-widest uppercase",
-              labelClassName,
-            )}
-          >
-            {label}
-          </p>
+          <Eyebrow highlighted={highlighted}>{label}</Eyebrow>
           {/* `timeline-compact` collapses the empty start row, which would
               otherwise grow with the step labels as they wrap */}
           <ol aria-label={label} className="timeline timeline-compact">
@@ -497,7 +536,7 @@ const renderAvailability = (available: boolean): ReactNode => {
  * are highlighted.
  */
 export const CapabilityTable = () => (
-  <div className="overflow-x-auto rounded-box border border-base-content/10 bg-base-200">
+  <Card flush className="overflow-x-auto">
     <table className="table">
       <thead>
         <tr>
@@ -536,5 +575,5 @@ export const CapabilityTable = () => (
         ))}
       </tbody>
     </table>
-  </div>
+  </Card>
 );

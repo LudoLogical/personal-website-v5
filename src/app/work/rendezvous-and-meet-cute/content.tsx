@@ -184,24 +184,6 @@ export const FEATURED_ACTIVITIES = {
   },
 } satisfies Record<string, FeaturedActivity>;
 
-export const HESITATIONS = [
-  {
-    reason: "Planning",
-    quote:
-      "Finding a time and place that works for both of us is always harder than it should be.",
-  },
-  {
-    reason: "Travel",
-    quote:
-      "If my match lives across town, even a simple coffee date means a two-hour commitment. That's a lot to ask for someone I've never met.",
-  },
-  {
-    reason: "Trust",
-    quote:
-      "Part of me is always worried that the guy I've matched with will turn out to be some creep with a VPN.",
-  },
-];
-
 export const HESITATIONS_CAPTION =
   "My reframing focused on what keeps matches from meeting in person. (The above quotes are illustrative, not from actual research participants.)";
 

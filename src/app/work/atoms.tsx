@@ -1,4 +1,4 @@
-import { Quote, type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { twMerge } from "@/lib/twMerge";
@@ -107,38 +107,6 @@ export const Eyebrow = ({
   );
 };
 
-export type CalloutProps = {
-  /**
-   * The label that introduces this {@link Callout} (e.g., "Disclaimer").
-   */
-  heading: string;
-
-  /**
-   * The icon to be displayed before the `heading`.
-   * Omitted if no icon should be displayed.
-   */
-  icon?: LucideIcon;
-
-  /**
-   * The body of this {@link Callout}, which must be phrasing content.
-   */
-  children: ReactNode;
-};
-
-/**
- * Renders the specified `children` in bold beneath the specified
- * `heading` (preceded by the specified `icon`, if any) in a card.
- */
-export const Callout = ({ heading, icon, children }: CalloutProps) => (
-  <div className="card border border-base-content/10 bg-base-200">
-    {/* `text-base` overrides the smaller font size of `card-body` */}
-    <div className="card-body gap-3 p-5 text-base sm:p-6">
-      <Eyebrow icon={icon}>{heading}</Eyebrow>
-      <p>{children}</p>
-    </div>
-  </div>
-);
-
 export type CaptionProps = {
   /**
    * `true` if this {@link Caption} is detached from any `<figure>` and
@@ -184,55 +152,6 @@ export const Caption = ({
     </RootElement>
   );
 };
-
-export type TestimonialProps = {
-  /**
-   * The content of this {@link Testimonial}
-   * (without surrounding quotation marks).
-   */
-  quote: string;
-
-  /**
-   * `true` if this {@link Testimonial} should be visually
-   * emphasized, `false` otherwise (and by default).
-   */
-  featured?: boolean;
-
-  /**
-   * The attribution to be displayed beneath the `quote`.
-   */
-  children?: ReactNode;
-};
-
-/**
- * Renders the specified `quote` as a callout,
- * followed by the specified attribution (if any).
- */
-export const Testimonial = ({
-  quote,
-  featured = false,
-  children,
-}: TestimonialProps) => (
-  <figure
-    className={twMerge(
-      "card border border-base-content/10 bg-base-200",
-      featured && "border-primary/40",
-    )}
-  >
-    <div className="card-body gap-4 p-5 sm:p-6">
-      <Quote aria-hidden className="size-5 fill-current text-primary" />
-      <blockquote
-        className={twMerge(
-          "text-base font-semibold",
-          featured && "text-lg leading-snug sm:text-2xl",
-        )}
-      >
-        {quote}
-      </blockquote>
-      {children && <figcaption>{children}</figcaption>}
-    </div>
-  </figure>
-);
 
 export type ClientLogoProps = {
   /**

@@ -332,7 +332,7 @@ Ghost frame `src/hooks/`: `useEveryAnimationFrame`, `useInView`, `usePrefersRedu
   - renders `FloatingPlaybackButton` `[interactive]` and `ProgressTrack` `[if tracked]`.
   - `styles with` `− FRAME_CLASS_NAMES`.
 - `− «constant» FRAME_CLASS_NAMES: Record<Device, { frame; bezel?; screen }>`. Draw a `styles with` edge from `WINDOW_CLASS_NAMES`.
-- `«constant» WINDOW_CLASS_NAMES`
+- `− «constant» WINDOW_CLASS_NAMES`
 - `«constant» PORTRAIT_FRAME_WIDTH_CLASS_NAMES: Record<"phone" | "watch", string>` — phone `max-w-80` (a 320px frame), watch `max-w-96` (384px with its bezel).
 - `«constant» PHONE_SCREEN_WIDTH = 412` — note: "the width, in pixels, of the phone screen in every recording, and thus of the source of every phone-scaled picture."
 

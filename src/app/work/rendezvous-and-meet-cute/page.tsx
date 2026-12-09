@@ -21,7 +21,6 @@ import {
   FEATURED_INSTRUCTOR_TESTIMONIAL,
   GUIDING_QUESTION,
   HEADER_VIDEOS,
-  HESITATIONS,
   HESITATIONS_CAPTION,
   INSIGHTS,
   INSTRUCTOR_TESTIMONIALS,
@@ -39,6 +38,7 @@ import {
 import {
   ConnectionStaircase,
   FirstDateTimelines,
+  HesitationBubbles,
   NearbyIllustration,
   RetentionChart,
 } from "./illustrations";
@@ -122,20 +122,7 @@ const RendezvousAndMeetCute = () => (
                 open
               >
                 <Figure caption={HESITATIONS_CAPTION}>
-                  <ul className="flex flex-col items-center gap-3">
-                    {HESITATIONS.map(({ reason, quote }) => (
-                      <li key={reason} className="chat-start mr-3 chat w-9/10">
-                        <div className="chat-header mb-1">
-                          <span className="badge badge-soft badge-sm badge-primary">
-                            {reason}
-                          </span>
-                        </div>
-                        <blockquote className="chat-bubble max-w-full bg-base-100 text-base-content/85">
-                          {quote}
-                        </blockquote>
-                      </li>
-                    ))}
-                  </ul>
+                  <HesitationBubbles />
                 </Figure>
               </ActivityAccordionItem>
 

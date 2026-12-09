@@ -15,6 +15,7 @@ import type {
   Video,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
+import { NUM_GRANT_OPPORTUNITY_PAGES } from "./illustrations";
 
 export const TITLE = "Vibrant Grants";
 
@@ -414,17 +415,9 @@ export const INSIGHTS = {
   },
 } satisfies Record<string, Insight>;
 
-export const GRANT_OPPORTUNITY_PAGES = Array.from(
-  { length: 16 },
-  (_, i) =>
-    `/case-studies/vibrant-grants/grant-pages/page-${String(i + 1).padStart(2, "0")}.png`,
-);
-
-export const GRANT_OPPORTUNITY_LABEL = `The ${GRANT_OPPORTUNITY_PAGES.length} pages of a notice of funding opportunity, fanned out like a hand of playing cards.`;
-
 export const GRANT_OPPORTUNITY_CAPTION = (
   <>
-    An early, {GRANT_OPPORTUNITY_PAGES.length}-page(!) outline of a single grant
+    An early, {NUM_GRANT_OPPORTUNITY_PAGES}-page(!) outline of a single grant
     opportunity published on <time dateTime="2026-05-04">2026-05-04</time> (
     <ExternalLink
       kind="inline"

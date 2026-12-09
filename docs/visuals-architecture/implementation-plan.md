@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** phases 1–6 done. Every question in `implementation-questions.md` is answered.
+**Status:** done. All seven phases are implemented, and every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -325,11 +325,11 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
 
 1. **R&MC `illustrations.tsx`:**
    - `HesitationBubbles` (D21), with `HESITATIONS` moved here from `content.tsx`. The page renders `<Figure caption={HESITATIONS_CAPTION}><HesitationBubbles /></Figure>`.
-   - `FirstDateTimelines`' two labels become `Eyebrow`s, and `highlighted: true` on the second timeline replaces its `labelClassName`.
+   - `FirstDateTimelines`' two labels become `Eyebrow`s. `highlighted: true` on the second timeline replaces its `labelClassName`, and the first timeline drops its `labelClassName` without stating `highlighted` (I42).
    - `RetentionChart` is built on `<Card className="p-4 sm:p-6 …">`, and `CapabilityTable` on `<Card flush className="overflow-x-auto">` (I25).
 2. **VG `illustrations.tsx`:**
    - `PageFan` takes no props (I13). It owns its pages (built from the exported `NUM_GRANT_OPPORTUNITY_PAGES` = 16, I16) and its AT label. `content.tsx` imports `NUM_GRANT_OPPORTUNITY_PAGES` for `GRANT_OPPORTUNITY_CAPTION` and drops `GRANT_OPPORTUNITY_PAGES` and `GRANT_OPPORTUNITY_LABEL`. The page renders `<PageFan />`.
-   - `ReceiptCard` is built on `<Card className="… p-5">`, keeping its padding (I25).
+   - `ReceiptCard` is built on `<Card className="… sm:p-5">`, keeping its 20px of padding (I25). `twMerge` resolves conflicts per variant, so a bare `p-5` would leave `Card`'s `sm:p-6` in place (I41).
    - Delete `SplitPicture` and `SplitPictureProps`.
    - `StakeholderDiagram` drops its `className` prop, which `width="small"` replaced.
 3. **Delete the legacy code:**
@@ -338,7 +338,8 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
    - the four old carousels, their props types, and `PHOTO_PLAYBACK_DURATION` and `DIAGRAM_PLAYBACK_DURATION`;
    - `Demo` and `LinkCaptionedPicture` in `types.ts`, which only the old carousels used (I39);
    - `useTimedCarousel`, `useVideoCarousel`, and their state types;
-   - `atoms.tsx`'s `Callout` and `Testimonial`, with their props types and the imports they alone used.
+   - `atoms.tsx`'s `Callout` and `Testimonial`, with their props types and the imports they alone used;
+   - the `export` on `devices.tsx`'s `WINDOW_CLASS_NAMES`, which only the legacy players imported (I43).
 4. **TODO.md (I13):** remove "- De-parameterize PageFan".
 5. **Docs:** the spec's intro says it's implemented, and the questions file and this plan say they're done.
 6. **A final sweep** with `grep` for leftovers: `Demo`, `FeatureMedia`, `LinkCaptionedPicture`, `LoopingVideo`, `Legacy`, `media:`, `HALF_WIDTH_SIZES`, `devices.ts"`, and `visuals-preview`.
