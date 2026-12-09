@@ -13,6 +13,7 @@ import {
   NearbyIllustration,
   RetentionChart,
 } from "@/app/work/rendezvous-and-meet-cute/illustrations";
+import type { Video } from "@/app/work/types";
 import {
   GRANT_OPPORTUNITY_CAPTION,
   GRANT_OPPORTUNITY_LABEL,
@@ -31,6 +32,107 @@ export const metadata: Metadata = {
   title: "Visuals preview",
   robots: { index: false },
 };
+
+/**
+ * The {@link Video}s in the features of `/work/vibrant-grants`,
+ * built from today's data as phase 6 will build them.
+ */
+const VG_VIDEOS = {
+  search: {
+    src: "/case-studies/vibrant-grants/demos/search.webm",
+    alt: "Find the perfect grant opportunity",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption: "Find the perfect grant opportunity",
+  },
+  sources: {
+    src: "/case-studies/vibrant-grants/demos/sources.webm",
+    alt: "Draw from curated and familiar data sources",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption: "Draw from curated and familiar data sources",
+  },
+  analysis: {
+    src: "/case-studies/vibrant-grants/demos/analysis.webm",
+    alt: "Understand relevant data and use it to strengthen grant applications",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption:
+      "Understand relevant data and use it to strengthen grant applications",
+  },
+  noWriting: {
+    src: "/case-studies/vibrant-grants/demos/no-writing.webm",
+    alt: "Leave the Writing to the Experts",
+    width: 1920,
+    height: 1200,
+    device: "window",
+  },
+  conversation: {
+    src: "/case-studies/vibrant-grants/demos/conversation.webm",
+    alt: "Convert simple conversations into usable impact data",
+    width: 1920,
+    height: 1200,
+    device: "window",
+    caption: "Convert simple conversations into usable impact data",
+  },
+} satisfies Record<string, Video>;
+
+/**
+ * The {@link Video}s in the features of `/work/rendezvous-and-meet-cute`
+ * (apart from its watch carousel's), built from today's data
+ * as phase 6 will build them.
+ */
+const RMC_VIDEOS = {
+  senderPremiumRendezvous: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
+    alt: "Ask a match to meet up right from your chat",
+    width: 616,
+    height: 1336,
+    device: "phone",
+    caption: "Ask a match to meet up right from your chat",
+  },
+  receiverRendezvous: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
+    alt: "Agree to see each other on a map for 30 minutes",
+    width: 616,
+    height: 1336,
+    device: "phone",
+    caption: "Agree to see each other on a map for 30 minutes",
+  },
+  senderPremiumMeetCute: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
+    alt: "Swipe right on someone nearby and ask to meet up",
+    width: 616,
+    height: 1336,
+    device: "phone",
+    caption: "Swipe right on someone nearby and ask to meet up",
+  },
+  receiverMeetCute: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
+    alt: "See who wants to meet you IRL, even without Premium",
+    width: 616,
+    height: 1336,
+    device: "phone",
+    caption: "See who wants to meet you IRL, even without Premium",
+  },
+  senderFree: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",
+    alt: "Upsell in Context",
+    width: 616,
+    height: 1336,
+    device: "phone",
+  },
+  watchReceiverHelpMeFind: {
+    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
+    alt: "Close the Distance",
+    width: 1098,
+    height: 1598,
+    device: "watch",
+  },
+} satisfies Record<string, Video>;
 
 /**
  * Renders the specified visual beneath the specified `label`,
@@ -139,6 +241,36 @@ const VisualsPreview = () => (
           />
         </PreviewBlock>
 
+        <PreviewBlock label="VG / Holistic Relevance Assessments / search (expandable)">
+          <Figure kind="video" video={VG_VIDEOS.search} noCaption expandable />
+        </PreviewBlock>
+
+        <PreviewBlock label="VG / Leverage Existing Sources / sources (expandable)">
+          <Figure kind="video" video={VG_VIDEOS.sources} noCaption expandable />
+        </PreviewBlock>
+
+        <PreviewBlock label="VG / Generate Step-by-Step Guidance / analysis (expandable)">
+          <Figure
+            kind="video"
+            video={VG_VIDEOS.analysis}
+            noCaption
+            expandable
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="VG / Leave the Writing to the Experts / noWriting (expandable)">
+          <Figure kind="video" video={VG_VIDEOS.noWriting} expandable />
+        </PreviewBlock>
+
+        <PreviewBlock label="VG / Conversational Data Gathering / conversation (expandable)">
+          <Figure
+            kind="video"
+            video={VG_VIDEOS.conversation}
+            noCaption
+            expandable
+          />
+        </PreviewBlock>
+
         {/* Rendezvous and Meet-Cute */}
         <PreviewBlock label="R&MC / The Opportunity / NearbyIllustration">
           <Figure>
@@ -172,6 +304,22 @@ const VisualsPreview = () => (
           </Figure>
         </PreviewBlock>
 
+        <PreviewBlock label="R&MC / Meet Up With Current Matches / senderPremiumRendezvous">
+          <Figure
+            kind="video"
+            video={RMC_VIDEOS.senderPremiumRendezvous}
+            noCaption
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Meet Up With Potential Matches / senderPremiumMeetCute">
+          <Figure
+            kind="video"
+            video={RMC_VIDEOS.senderPremiumMeetCute}
+            noCaption
+          />
+        </PreviewBlock>
+
         <PreviewBlock label="R&MC / Requests You Can't Miss / receivedRendezvousRequest (phone)">
           <Figure
             kind="picture"
@@ -179,6 +327,14 @@ const VisualsPreview = () => (
               ...RMC_PICTURES.receivedRendezvousRequest,
               device: "phone",
             }}
+          />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Requests You Can't Miss / receiverRendezvous">
+          <Figure
+            kind="video"
+            video={RMC_VIDEOS.receiverRendezvous}
+            noCaption
           />
         </PreviewBlock>
 
@@ -190,6 +346,10 @@ const VisualsPreview = () => (
               device: "phone",
             }}
           />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Requests That Skip the Paywall / receiverMeetCute">
+          <Figure kind="video" video={RMC_VIDEOS.receiverMeetCute} noCaption />
         </PreviewBlock>
 
         <PreviewBlock label='R&MC / Persistent Notifications / group (captionStyle: "label", phone)'>
@@ -226,6 +386,10 @@ const VisualsPreview = () => (
           />
         </PreviewBlock>
 
+        <PreviewBlock label="R&MC / Close the Distance / watchReceiverHelpMeFind">
+          <Figure kind="video" video={RMC_VIDEOS.watchReceiverHelpMeFind} />
+        </PreviewBlock>
+
         <PreviewBlock label="R&MC / Paywall Proposals, Not Participation / CapabilityTable">
           <Figure>
             <CapabilityTable />
@@ -237,6 +401,10 @@ const VisualsPreview = () => (
             kind="picture"
             picture={{ ...RMC_PICTURES.nearbyUpsell, device: "phone" }}
           />
+        </PreviewBlock>
+
+        <PreviewBlock label="R&MC / Upsell in Context / senderFree">
+          <Figure kind="video" video={RMC_VIDEOS.senderFree} />
         </PreviewBlock>
       </div>
     </div>

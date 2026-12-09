@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** phases 1 and 2 done. Every question in `implementation-questions.md` is answered.
+**Status:** phases 1–3 done. Every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -237,14 +237,14 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
 **Goal:** `VideoBody`, `ScrubbingPlayer`, and the `Lightbox`'s window chrome.
 
 1. **`dialogs.tsx`:**
-   - `Lightbox` gains `device?: "window"` and `controls?: ReactNode`. With `device`, its chrome is `<DeviceFrame kind="static" device="window" footer={controls}>` holding `children`, with the window's chrome height. The close button stays in the positioned wrapper, over the title bar, which a `mockup-window` draws as padding (I17). Its doc comment gets the `@privateRemarks` [below](#lightbox-i5) (I5).
+   - `Lightbox` gains `device?: "window"` and `controls?: ReactNode`. With `device`, its chrome is `<DeviceFrame kind="static" device="window" footer={controls}>` holding `children`, with the window's chrome height. Without `device`, the card holds any `controls` beneath its content area, so that the prop is never dropped. The close button stays in the positioned wrapper, over the title bar, which a `mockup-window` draws as padding (I17). It takes `z-1`, since the window's frame is positioned and follows it (for focus order), so it would otherwise paint over the button. Its doc comment gets the `@privateRemarks` [below](#lightbox-i5) (I5).
    - `ScrubbingPlayer({ video, initialTime, initiallyPaused, onClose })`, from `ExpandedVideo`: it renders a `Lightbox` with `device="window"`, an `aspectRatio` of `video.width / video.height`, and the label "Expanded video: {alt}", passing its `<video>` as `children` and its control bar as `controls`. It keeps `ExpandedVideo`'s playback state, scrubbing, and progress loop, but sets `currentTime` in its own effect.
 2. **`videos.tsx`:** `VideoBodyProps` is `{ video: Video<"window">; expandable?: boolean } | { video: Video<"phone" | "watch">; expandable?: never }`. `VideoBody`, from `LoopingVideo`:
    - an `"interactive"`, `tracked` `DeviceFrame` labeled `video.alt`;
    - phone and watch frames sized `w-full`, plus their `PORTRAIT_FRAME_WIDTH_CLASS_NAMES`, and centered;
    - iff `expandable`, a `FloatingExpandButton` in its `overlay`, which opens a `ScrubbingPlayer` and suspends this player while it's open.
 3. **`figures.tsx`:** add the two `"video"` branches and dispatch them.
-4. **The preview route** adds every video instance (VG's six feature videos, and R&MC's phone and watch videos), with `alt`, sizes, and `device` built inline from today's data.
+4. **The preview route** adds every video instance (VG's five feature videos, and R&MC's six phone and watch feature videos), with `alt`, sizes, and `device` built from today's data in two module constants, `VG_VIDEOS` and `RMC_VIDEOS`, shaped as phase 6's `VIDEOS` will be.
 
 **Expected differences:** none on either page.
 

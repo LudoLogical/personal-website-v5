@@ -8,7 +8,8 @@ import {
   type PictureBodyProps,
   type SplitPictureBodyProps,
 } from "./pictures";
-import type { Device, Picture } from "./types";
+import type { Device, Picture, Video } from "./types";
+import { VideoBody, type VideoBodyProps } from "./videos";
 
 /**
  * A preset width for a {@link Figure}, which sets both its maximum width
@@ -158,6 +159,13 @@ const FigureFrame = ({
       body = <SplitPictureBody {...props} sizes={sizes} />;
       break;
     }
+    case "video": {
+      // Rest (not each prop) to keep the videos' `expandable` union intact
+      const { kind, width, captionStyle, noCaption = false, ...props } = visual;
+      body = <VideoBody {...props} />;
+      caption = !noCaption && props.video.caption;
+      break;
+    }
     case "group": {
       // Groups take no caption, since their items have their own
       const { visuals, align } = visual;
@@ -299,6 +307,21 @@ export type FigureProps = {
       { kind: "split-picture" } & DistributiveOmit<
         SplitPictureBodyProps,
         "sizes"
+      >
+    >
+  | Sized<
+      {
+        // Props inherit doc comments from the `"picture"`
+        // branches and from `VideoBodyProps`
+        kind: "video";
+        noCaption?: boolean;
+      } & Extract<VideoBodyProps, { video: Video<"window"> }>
+    >
+  | SelfSized<
+      // Props inherit doc comments from the other `"video"` branch
+      { kind: "video"; noCaption?: boolean } & Extract<
+        VideoBodyProps,
+        { video: Video<"phone" | "watch"> }
       >
     >
   | Sized<
