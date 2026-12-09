@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Callout, Caption, Paragraph, Testimonial } from "@/app/work/atoms";
 import { DeviceVideoCarousel, DiagramCarousel } from "@/app/work/carousels";
-import { Figure } from "@/app/work/figures";
+import { LegacyFigure } from "@/app/work/legacy-figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
@@ -176,7 +176,7 @@ const RendezvousAndMeetCute = () => (
               <ActivityAccordionItem
                 activity={FEATURED_ACTIVITIES.designSystem}
               >
-                <Figure
+                <LegacyFigure
                   picture={PICTURES.componentsLockup}
                   expandable
                   sizes="(min-width: 1024px) 694px, 100vw"

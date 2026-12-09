@@ -101,6 +101,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 
 - Derive types from data instead of restating them: `SkillGroup = (typeof SKILL_GROUPS)[number]` with `as const`, `SkillID = keyof typeof SKILLS_BY_ID` with `satisfies`, `ExternalLinkProps["kind"]`, `Required<NonNullable<NameProps["options"]>>`. Extend existing props with `Omit<ComponentProps<"a">, "target" | "rel" | "children"> & {…}` or `Omit<ExpandableProps, "labels"> & {…}`.
 - Use string literal unions for props (`shape?: "underline" | "circle"`), inlined unless they're reused elsewhere; string `enum`s for closed sets used as data and as `Record` keys (`Side`, `MarkerShape`); and tuples for fixed lengths (`Levels = [Level, Level, Level, Level]`).
+- To drop keys from an object, destructure them beside a rest element (`const { kind, width, ...props } = visual;`), which keeps a union in the rest intact; `no-unused-vars` ignores the dropped names.
 - Don't add `| undefined` to optional members. Annotate the return types of hooks and of helpers that return values, never those of components. Cast style objects that set CSS variables `as CSSProperties`, and use `!` only where a value is guaranteed (`char.codePointAt(0)!`).
 - Guard with early returns (`if (!svg || !parent) return;`), and drop the braces only when the whole `if` fits on one line. Read callback props inside effects through `useEffectEvent` (`useTapOutside`), and give every listener and observer a cleanup.
 

@@ -18,7 +18,7 @@ import {
   PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
   WINDOW_CLASS_NAMES,
 } from "./devices";
-import { ExpandedFigure } from "./figures";
+import { ExpandedFigure } from "./legacy-figures";
 import { useTimedCarousel, useVideoCarousel } from "./playback";
 import type { Demo, Device, LinkCaptionedPicture, Picture } from "./types";
 import { ExpandedVideo } from "./videos";

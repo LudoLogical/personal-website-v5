@@ -1,193 +1,341 @@
-"use client";
-
-import { X } from "lucide-react";
-import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { twMerge } from "@/lib/twMerge";
-import { Caption } from "./atoms";
-import { FloatingExpandButton } from "./controls";
-import type { Picture } from "./types";
+import { Caption, Eyebrow } from "./atoms";
+import type { DeviceFrame } from "./devices";
+import {
+  PictureBody,
+  SplitPictureBody,
+  type PictureBodyProps,
+  type SplitPictureBodyProps,
+} from "./pictures";
+import type { Device, Picture } from "./types";
 
-export type ExpandedFigureProps = {
-  /**
-   * The {@link Picture} to be rendered in this {@link ExpandedFigure}.
-   */
-  picture: Omit<Picture, "caption" | "expanded">;
+/**
+ * A preset width for a {@link Figure}, which sets both its maximum width
+ * and the `sizes` of its images (see {@link WIDTH_PRESETS}).
+ */
+type Width = "full" | "large" | "medium" | "small";
 
-  /**
-   * A short description of this {@link ExpandedFigure}
-   * (e.g., "Expanded image"). Only exposed to ATs.
-   */
-  label: string;
+/**
+ * The appearance of the caption of a {@link Figure}: a {@link Caption}
+ * (`"caption"`) or an {@link Eyebrow} (`"label"`).
+ */
+type CaptionStyle = "caption" | "label";
 
-  /**
-   * `true` if the {@link Picture} should be inset from the edges of this
-   * {@link ExpandedFigure} (e.g., to give a diagram some breathing room),
-   * `false` otherwise (and by default).
-   */
-  padded?: boolean;
-
-  /**
-   * The callback to be invoked when this {@link ExpandedFigure} is closed.
-   */
-  onClose: () => void;
+/**
+ * The settings of each {@link Width}: the class that caps the width of a
+ * {@link Figure} (`className`, omitted if it fills its container), the
+ * width, in pixels, of the column that it spans on wide viewports
+ * (`columnWidth`), and the narrowest viewport width, in pixels, at which
+ * it spans said column (`minViewportWidth`).
+ */
+const WIDTH_PRESETS: Record<
+  Width,
+  { className?: string; columnWidth: number; minViewportWidth: number }
+> = {
+  // The content column is 728px wide from `lg` up, beside the table of
+  // contents, but wider below that (when it spans the whole page)
+  full: { columnWidth: 728, minViewportWidth: 1024 },
+  // Each other threshold is the column plus the page's 48px of padding
+  large: { className: "max-w-xl", columnWidth: 576, minViewportWidth: 624 },
+  medium: { className: "max-w-md", columnWidth: 448, minViewportWidth: 496 },
+  small: { className: "max-w-xs", columnWidth: 320, minViewportWidth: 368 },
 };
 
 /**
- * Renders the specified {@link Picture} in a modal dialog that darkens
- * everything beneath it. The {@link Picture} sits beneath a title bar in a
- * card that is as large as the viewport allows without cropping or distorting
- * the {@link Picture}.
- *
- * The dialog closes (and invokes the specified `onClose` callback) when
- * the user clicks (or taps) on its "X" button, presses Escape, or clicks
- * (or taps) anywhere outside of its card.
+ * The viewport width, in pixels, from which a {@link GroupBody}
+ * lays its items side by side (Tailwind's `sm` breakpoint).
  */
-export const ExpandedFigure = ({
-  picture: { src, alt, width, height },
-  label,
-  padded = false,
-  onClose,
-}: ExpandedFigureProps) => {
-  const dialogRef = useRef<HTMLDialogElement>(null);
+const GROUP_COLUMNS_MIN_VIEWPORT_WIDTH = 640;
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
+/**
+ * Computes the `sizes` attribute of the images in a {@link Figure} of the
+ * specified {@link Width}, or in one of the columns of a {@link GroupBody}
+ * of said {@link Width}.
+ * @param width the {@link Width} of the {@link Figure} or {@link GroupBody}
+ * @param numColumns the number of columns into which the {@link GroupBody}
+ *                   divides its width from `sm` up (1 for a {@link Figure}
+ *                   that isn't part of a {@link GroupBody})
+ * @returns the `sizes` attribute
+ */
+const getSizes = (width: Width, numColumns = 1): string => {
+  const { columnWidth, minViewportWidth } = WIDTH_PRESETS[width];
+  if (numColumns === 1)
+    return `(min-width: ${minViewportWidth}px) ${columnWidth}px, 100vw`;
 
-    // Guarded b/c this effect gets run twice when in strict mode
-    if (!dialog.open) dialog.showModal();
-  }, []);
+  // Groups stack below `sm`, so only wider viewports divide the width
+  const dividedColumnWidth = `${Math.ceil(columnWidth / numColumns)}px`;
+  if (minViewportWidth <= GROUP_COLUMNS_MIN_VIEWPORT_WIDTH)
+    return `(min-width: ${GROUP_COLUMNS_MIN_VIEWPORT_WIDTH}px) ${dividedColumnWidth}, (min-width: ${minViewportWidth}px) ${columnWidth}px, 100vw`;
+  return `(min-width: ${minViewportWidth}px) ${dividedColumnWidth}, (min-width: ${GROUP_COLUMNS_MIN_VIEWPORT_WIDTH}px) ${Math.ceil(100 / numColumns)}vw, 100vw`;
+};
 
-  const close = () => dialogRef.current?.close();
+/**
+ * The `sizes` attribute of every phone-scaled {@link Picture}. Assumes the
+ * width of the screen of a full-size phone {@link DeviceFrame} (i.e., 298px),
+ * an upper bound for that of any picture of part of said screen.
+ */
+const PHONE_SCALED_SIZES = "(min-width: 368px) 298px, 100vw";
 
+/**
+ * Like `Omit`, but applied to each member of a union separately
+ * (plain `Omit` would collapse the union to its common keys).
+ */
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown
+  ? Omit<T, K>
+  : never;
+
+/**
+ * A branch of {@link FigureProps} whose body fills its {@link Figure},
+ * which thus accepts a {@link Width}.
+ */
+type Sized<T> = T & {
+  /**
+   * The preset width of this {@link Figure}, which sets both its
+   * maximum width and the `sizes` of its images. Defaults to `"full"`.
+   */
+  width?: Width;
+};
+
+/**
+ * A branch of {@link FigureProps} whose body sizes itself from its
+ * {@link Device}, which thus forbids a {@link Width}.
+ */
+type SelfSized<T> = T & {
+  // Inherits its doc comment from `Sized`
+  width?: never;
+};
+
+/**
+ * A {@link Visual} laid out by a {@link GroupBody},
+ * which sets its `width` and `captionStyle`.
+ */
+type GroupItem = DistributiveOmit<
+  Exclude<Visual, { kind: "group" }>,
+  "width" | "captionStyle"
+>;
+
+/**
+ * Renders the specified `visual` (or `group` item): its body, dispatched on
+ * its `kind`, and its caption (if any) 24px beneath it. The root is a
+ * `<figure>` iff there's a caption, and a `<div>` otherwise.
+ */
+const FigureFrame = ({
+  visual,
+  group,
+}: {
+  visual: Visual;
+  group?: {
+    width: Width;
+    captionStyle: CaptionStyle;
+    align: NonNullable<GroupBodyProps["align"]>;
+    numColumns: number;
+  };
+}) => {
+  const width = group?.width ?? visual.width ?? "full";
+  const captionStyle = group?.captionStyle ?? visual.captionStyle ?? "caption";
+  const sizes = getSizes(width, group?.numColumns);
+
+  let body: ReactNode;
+  let caption: ReactNode;
+  switch (visual.kind) {
+    case "picture": {
+      const { noCaption = false, picture, expandable } = visual;
+      body = (
+        <PictureBody
+          picture={picture}
+          expandable={expandable}
+          sizes={picture.device ? PHONE_SCALED_SIZES : sizes}
+        />
+      );
+      caption = !noCaption && picture.caption;
+      break;
+    }
+    case "split-picture": {
+      // Renders its own captions (as labels)
+      // Rest (not each prop) to keep the pictures' caption union intact
+      const { kind, width, captionStyle, ...props } = visual;
+      body = <SplitPictureBody {...props} sizes={sizes} />;
+      break;
+    }
+    case "group": {
+      // Groups take no caption, since their items have their own
+      const { visuals, align } = visual;
+      body = (
+        <GroupBody
+          visuals={visuals}
+          align={align}
+          width={width}
+          captionStyle={captionStyle}
+        />
+      );
+      break;
+    }
+    default:
+      body = visual.children;
+      caption = visual.caption;
+  }
+
+  const RootElement = caption ? "figure" : "div";
   return (
-    <dialog
-      ref={dialogRef}
-      aria-label={label}
-      className="modal motion-reduce:transition-none"
-      onClose={onClose}
+    <RootElement
+      className={twMerge(
+        "flex flex-col gap-6",
+        group
+          ? [
+              // Spans both rows of the group's subgrid so that the bodies
+              // share one row and the captions share the next
+              "sm:row-span-2 sm:grid sm:grid-rows-subgrid",
+              group.align === "start" ? "sm:items-start" : "sm:items-center",
+              "sm:[&>figcaption]:self-start",
+            ]
+          : ["mx-auto w-full", WIDTH_PRESETS[width].className],
+      )}
     >
-      {/* The card is as wide as the `--expanded-figure-margins` (which are
-          sized based on the viewport's smaller dimension) allow, capped to
-          prevent the sum of its height and those margins from exceeding
-          the height of the viewport */}
-      {/* Math: the rest of the card adds 3rem (title bar) + 0.125rem
-          (border) = 3.125rem to the height of the picture */}
-      <div
-        className="w-[min(100%-var(--expanded-figure-margins),(100dvh-var(--expanded-figure-margins)-3.125rem)*var(--expanded-figure-aspect-ratio))] overflow-hidden rounded-box border border-base-content/10 bg-base-200 shadow-lg [--expanded-figure-margins:clamp(1rem,5vmin,4rem)] [grid-area:1/1]"
-        style={
-          { "--expanded-figure-aspect-ratio": width / height } as CSSProperties
-        }
-      >
-        <div className="flex h-12 items-center justify-end px-2">
-          <button
-            type="button"
-            aria-label="Close"
-            className="btn btn-circle btn-ghost btn-sm hover:border-transparent hover:bg-base-content/20"
-            onClick={close}
-          >
-            <X aria-hidden className="size-4" />
-          </button>
-        </div>
-
-        <div className="relative aspect-(--expanded-figure-aspect-ratio) bg-base-100">
-          <Image
-            src={src}
-            alt={alt}
-            fill
-            sizes="100vw"
-            className={twMerge("object-contain", padded && "p-3 sm:p-5")}
-          />
-        </div>
-      </div>
-
-      <div aria-hidden className="modal-backdrop" onClick={close} />
-    </dialog>
+      {body}
+      {caption &&
+        (captionStyle === "label" ? (
+          <Eyebrow isCaption>{caption}</Eyebrow>
+        ) : (
+          <Caption>{caption}</Caption>
+        ))}
+    </RootElement>
   );
 };
+
+export type GroupBodyProps = {
+  /**
+   * The {@link Visual}s to be laid out side by side in this
+   * {@link GroupBody}, in order from left to right.
+   */
+  visuals: GroupItem[];
+
+  /**
+   * The vertical alignment of the bodies of the `visuals` within the
+   * row that they share: `"center"` (by default) or `"start"`.
+   */
+  align?: "center" | "start";
+
+  /**
+   * The {@link Width} of the {@link Figure} that renders this
+   * {@link GroupBody}, which its columns divide equally.
+   */
+  width: Width;
+
+  /**
+   * The {@link CaptionStyle} of every caption in this {@link GroupBody}.
+   */
+  captionStyle: CaptionStyle;
+};
+
+/**
+ * Renders the specified `visuals` side by side in equally wide columns,
+ * their bodies sharing one row and their captions the next. On narrow
+ * viewports, they're stacked instead.
+ */
+export const GroupBody = ({
+  visuals,
+  align = "center",
+  width,
+  captionStyle,
+}: GroupBodyProps) => (
+  <div
+    className="grid gap-6 sm:grid-cols-[repeat(var(--group-columns),minmax(0,1fr))] sm:grid-rows-[auto_auto]"
+    style={{ "--group-columns": visuals.length } as CSSProperties}
+  >
+    {visuals.map((visual, i) => (
+      <FigureFrame
+        // Visuals have no stable identity, and the list is static
+        key={i}
+        visual={visual}
+        group={{ width, captionStyle, align, numColumns: visuals.length }}
+      />
+    ))}
+  </div>
+);
 
 export type FigureProps = {
   /**
-   * The {@link Picture} to be rendered in this {@link Figure}.
+   * The {@link CaptionStyle} of the caption of this {@link Figure} (or of
+   * each of its items, for a group). Defaults to `"caption"`.
    */
-  picture: Picture;
+  captionStyle?: CaptionStyle;
+} & (
+  | Sized<
+      {
+        /**
+         * The kind of visual that this {@link Figure} renders, which
+         * determines its body and its other props. Omitted for custom
+         * content (`children`), such as an illustration.
+         */
+        kind: "picture";
 
-  /**
-   * `true` if this {@link Figure} should feature a button that opens an
-   * {@link ExpandedFigure} version of its {@link Picture}, `false`
-   * otherwise (and by default).
-   */
-  expandable?: boolean;
+        /**
+         * `true` if the `caption` of the asset that this {@link Figure}
+         * renders should be omitted, `false` otherwise (and by default).
+         */
+        noCaption?: boolean;
 
-  /**
-   * The `sizes` attribute of the `<img>` in this {@link Figure}. Defaults
-   * to a value that assumes a {@link Figure} as wide as the page's content.
-   */
-  sizes?: string;
+        // Inherits its doc comment from `PictureBodyProps`
+        picture: Picture & { device?: never };
+      } & Omit<PictureBodyProps, "sizes">
+    >
+  | SelfSized<
+      {
+        // Apart from `picture`, props inherit doc comments from
+        // the other `"picture"` branch
+        kind: "picture";
+        noCaption?: boolean;
 
-  /**
-   * Classes for the container `<figure>` of this {@link Figure}.
-   */
-  className?: string;
+        /**
+         * The phone-scaled {@link Picture} to be
+         * rendered in this {@link Figure}.
+         */
+        picture: Picture & { device: "phone" };
+      } & Omit<PictureBodyProps, "sizes">
+    >
+  | Sized<
+      // Renders its pictures' captions itself, as labels
+      { kind: "split-picture" } & DistributiveOmit<
+        SplitPictureBodyProps,
+        "sizes"
+      >
+    >
+  | Sized<
+      // Takes no caption, since its items have their own
+      { kind: "group" } & Omit<GroupBodyProps, "width" | "captionStyle">
+    >
+  | Sized<{
+      kind?: never;
 
-  /**
-   * Classes for the `<img>` in this {@link Figure}. Applied
-   * after (and thus take precedence over) internal defaults.
-   */
-  imageClassName?: string;
-};
+      /**
+       * The caption to be displayed beneath the `children`.
+       * Omitted if no caption is necessary.
+       */
+      caption?: ReactNode;
+
+      /**
+       * The custom content (e.g., an illustration)
+       * to be rendered in this {@link Figure}.
+       */
+      children: ReactNode;
+    }>
+);
 
 /**
- * Renders the specified {@link Picture} with
- * rounded corners and above its `caption` (if any).
- *
- * If this component is `expandable`, a {@link FloatingExpandButton} in the
- * top-right corner of the {@link Picture} opens an {@link ExpandedFigure}
- * version of it (or of its `expanded` counterpart, if any) when clicked
- * (or tapped).
+ * A visual in a case study, described as data: the props of the
+ * {@link Figure} that renders it.
  */
-export const Figure = ({
-  picture: { src, alt, width, height, caption, expanded: expandedPicture },
-  expandable = false,
-  sizes = "(min-width: 1024px) 728px, 100vw",
-  className,
-  imageClassName,
-}: FigureProps) => {
-  const [expanded, setExpanded] = useState(false);
+export type Visual = FigureProps;
 
-  return (
-    <figure className={twMerge("relative flex flex-col gap-4", className)}>
-      <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
-        sizes={sizes}
-        className={twMerge("h-auto w-full rounded-box", imageClassName)}
-      />
-
-      {/* Positioned relative to the `<figure>`, whose top-right corner
-          is the image's, since the image spans its width at the top */}
-      {expandable && (
-        <FloatingExpandButton
-          label="Expand image"
-          visible
-          onClick={() => setExpanded(true)}
-        />
-      )}
-
-      {/* Precedes the `Caption` b/c a `<figcaption>`
-          must be the first or last child of its `<figure>` */}
-      {expanded && (
-        <ExpandedFigure
-          picture={expandedPicture ?? { src, alt, width, height }}
-          label="Expanded image"
-          onClose={() => setExpanded(false)}
-        />
-      )}
-
-      {caption && <Caption>{caption}</Caption>}
-    </figure>
-  );
-};
+/**
+ * Renders the specified visual: its body, dispatched on its `kind` (or the
+ * specified `children`), and its caption (if any) 24px beneath it. The
+ * caption comes from the visual's asset (unless `noCaption` is set), or from
+ * the `caption` prop for custom content. Groups, split pictures, and other
+ * visuals whose bodies render their own captions get none here.
+ *
+ * The root is a `<figure>` iff there's a caption, and a `<div>` otherwise.
+ * It's centered and as wide as its container allows, up to its `width`.
+ */
+export const Figure = (visual: FigureProps) => <FigureFrame visual={visual} />;

@@ -2,7 +2,7 @@ import { Award } from "lucide-react";
 import type { Metadata } from "next";
 import { Caption, ClientLogo, Paragraph, Testimonial } from "@/app/work/atoms";
 import { PhotoCarousel, VideoCarousel } from "@/app/work/carousels";
-import { Figure } from "@/app/work/figures";
+import { LegacyFigure } from "@/app/work/legacy-figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 /**
- * The `sizes` prop/attribute of every {@link Figure} that fills
+ * The `sizes` prop/attribute of every {@link LegacyFigure} that fills
  * one of two equally wide columns (except on narrow viewports).
  */
 const HALF_WIDTH_SIZES =
@@ -105,7 +105,7 @@ const VibrantGrants = () => (
               </ExternalLink>{" "}
               for public benefit initiatives.
             </Paragraph>
-            <Figure picture={PICTURES.nsrTeam} />
+            <LegacyFigure picture={PICTURES.nsrTeam} />
             <div className="flex flex-col gap-4">
               <Paragraph>
                 NSR delivers on its mission of inspiring community-driven
@@ -141,7 +141,7 @@ const VibrantGrants = () => (
               built to address a specific, emergent need. We were challenged to
               tackle this problem.
             </Paragraph>
-            <Figure
+            <LegacyFigure
               picture={PICTURES.dataFlowModel}
               sizes="(min-width: 640px) 448px, 100vw"
               className="mx-auto max-w-md"
@@ -166,11 +166,11 @@ const VibrantGrants = () => (
                 open
               >
                 <div className="grid gap-6 sm:grid-cols-2">
-                  <Figure
+                  <LegacyFigure
                     picture={PICTURES.systemMappingFigurines}
                     sizes={HALF_WIDTH_SIZES}
                   />
-                  <Figure
+                  <LegacyFigure
                     picture={PICTURES.systemMappingInProgress}
                     sizes={HALF_WIDTH_SIZES}
                   />
@@ -195,13 +195,13 @@ const VibrantGrants = () => (
                   {/* `row-span-2` and `grid-rows-subgrid` so that the
                       captions line up with each other even though the
                       image heights differ */}
-                  <Figure
+                  <LegacyFigure
                     picture={PICTURES.dendrogram}
                     expandable
                     sizes={HALF_WIDTH_SIZES}
                     className="row-span-2 grid grid-rows-subgrid"
                   />
-                  <Figure
+                  <LegacyFigure
                     picture={PICTURES.usabilityTesting}
                     expandable
                     sizes={HALF_WIDTH_SIZES}

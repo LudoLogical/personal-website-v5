@@ -49,6 +49,15 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    // Allow omitting keys from an object by destructuring the rest of it
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { ignoreRestSiblings: true },
+      ],
+    },
+  },
+  {
     // Route every `twMerge()` through the one that knows the custom utilities
     rules: {
       "no-restricted-imports": [

@@ -2,7 +2,7 @@
 
 This plan implements `v3/specification.md`, as refined by the answers in `implementation-questions.md`. It settles the shapes the spec left as sketches and says, phase by phase, what changes, how it's checked, and how the pages should look afterward. Where the documents disagree, this plan wins, followed by the Answered section of `implementation-questions.md`, the spec, and the v3 brief (`v3/diagram-brief.md`).
 
-**Status:** phase 1 done. Every question in `implementation-questions.md` is answered.
+**Status:** phases 1 and 2 done. Every question in `implementation-questions.md` is answered.
 
 ## Ground rules
 
@@ -203,7 +203,7 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
 
 1. **Move the old figure out.** Create `legacy-figures.tsx` (`"use client"`) holding `ExpandedFigure` and the old `Figure`, renamed `LegacyFigure` (and `LegacyFigureProps`). Update the imports in both pages, `sections.tsx`, and `carousels.tsx`.
 2. **`figures.tsx`** (a server module, without `"use client"`):
-   - File-private: `Width`, `CaptionStyle` (`"caption" | "label"`), `WIDTH_PRESETS`, `getSizes()`, `PHONE_SCALED_SIZES`, `DistributiveOmit`, and `GroupItem` (D22).
+   - File-private: `Width`, `CaptionStyle` (`"caption" | "label"`), `WIDTH_PRESETS`, `getSizes()`, `GROUP_COLUMNS_MIN_VIEWPORT_WIDTH` (640), `PHONE_SCALED_SIZES`, `DistributiveOmit`, the spec's `Sized` and `SelfSized`, and `GroupItem` (D22).
    - `GroupBodyProps`: `{ visuals: GroupItem[]; align?: "center" | "start" }`, plus `width` and `captionStyle` from `Figure`. `align` defaults to `"center"` (I28).
    - `FigureProps` and `Visual`, with the branches whose bodies exist so far: the two `"picture"` branches, `"split-picture"`, `"group"`, and the custom branch. Phases 3–5 add the rest. The branches compose the bodies' props types, minus what `Figure` supplies.
    - `FigureFrame` (file-private), which owns:
@@ -211,7 +211,7 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
      - **the outer element:** a `<figure>` iff it renders a caption, else a `<div>`, with `flex flex-col gap-6` (I8);
      - **the caption's markup:** `Caption`, or `<Eyebrow isCaption>` for `"label"`;
      - **the width:** a centered (`mx-auto w-full`) max-width from the preset, and `sizes` from `getSizes()` (or `PHONE_SCALED_SIZES` for a phone-scaled picture);
-     - **dispatch on `kind`;**
+     - **dispatch on `kind`,** forwarding a branch's props to its body with a rest pattern (`const { kind, width, captionStyle, ...props } = visual`) where a union must survive, as `SplitPictureBodyProps`' caption union must (I32);
      - **grouped layout:** given `group`, it takes its width, `captionStyle`, and `align` from the group, spans the group's two subgrid rows from `sm` up (`sm:row-span-2 sm:grid sm:grid-rows-subgrid`), aligns its body by `align` (`self-center` or `self-start`), and start-aligns its caption.
    - `GroupBody`: a grid with `gap-6` that stacks below `sm` and, from `sm` up, has equal columns (`sm:grid-cols-[repeat(var(--group-columns),minmax(0,1fr))]`, with `--group-columns` set to its item count) and two rows. It renders each item as `<FigureFrame visual={item} group={…} />`.
    - `Figure`: `(visual: FigureProps) => <FigureFrame visual={visual} />`.
@@ -227,8 +227,8 @@ The spec left these as sketches for this plan, or didn't address them. Each one 
    - closing on the close button, Escape, and backdrop clicks, then calling `onClose`;
    - the sizing described in [Settled in this plan](#settled-in-this-plan), through `--lightbox-margins`, `--lightbox-aspect-ratio`, and `--lightbox-chrome-height`;
    - the card: a bordered `bg-base-200` box with an empty 3rem title bar, above a `bg-base-100` area at `aspectRatio` that holds `children`;
-   - the close button, in a positioned wrapper around the chrome, at its top right (`top-2 right-2`), which centers it in the title bar.
-5. **The preview route** (I21), `src/app/work/visuals-preview/page.tsx`, with `metadata.robots` set to `noindex`. It has the pages' `<main>` and content-column layout (an empty 13rem column beside the content from `lg` up), and one labeled block per instance. This phase adds every picture, group, and split-picture instance from both pages, with content adapted inline where needed: `device: "phone"` on the notification pictures, and `compact` for the state diagram.
+   - the close button, in a positioned wrapper around the chrome, at its top right (`top-2.25 right-2.25`: 8px inside the chrome's 1px border, which centers it in the title bar, exactly where `ExpandedFigure` puts it).
+5. **The preview route** (I21), `src/app/work/visuals-preview/page.tsx`, with `metadata.robots` set to `noindex`. It has the pages' `<main>` and content-column layout (an empty 13rem column beside the content from `lg` up), and one labeled block per instance. This phase adds every picture, group, and split-picture instance from both pages, plus every custom-branch instance apart from the hesitation bubbles, with content adapted inline where needed: `device: "phone"` on the notification pictures, and `compact` for the state diagram.
 
 **Expected differences:** none on either page or in the ARIA snapshots. Only `LegacyFigure` was renamed and moved.
 

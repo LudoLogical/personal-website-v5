@@ -11,7 +11,7 @@ import {
   PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
   type DeviceFrame,
 } from "./devices";
-import { Figure } from "./figures";
+import { LegacyFigure } from "./legacy-figures";
 import type {
   AdditionalActivity,
   Client,
@@ -598,10 +598,13 @@ const renderMedia = (media: FeatureMedia, label: string): ReactNode => {
     case "picture":
       return media.device ? (
         <PhoneScreenCrop width={media.picture.width}>
-          <Figure picture={media.picture} sizes={PHONE_SCREEN_CROP_SIZES} />
+          <LegacyFigure
+            picture={media.picture}
+            sizes={PHONE_SCREEN_CROP_SIZES}
+          />
         </PhoneScreenCrop>
       ) : (
-        <Figure
+        <LegacyFigure
           picture={media.picture}
           sizes="(min-width: 400px) 320px, 100vw"
           className="mx-auto max-w-xs"
