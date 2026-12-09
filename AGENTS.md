@@ -19,7 +19,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 
 ## Project layout
 
-- `src/app/` holds routes. A route folder holds `page.tsx`, its authored data in `content.tsx`, the data's types in `types.ts`, and route-only components grouped by role into plural-noun files (`resume/atoms.tsx`, `resume/timelines.tsx`), not in `src/components/`.
+- `src/app/` holds routes. A route folder holds `page.tsx`, its authored data in `content.tsx` (apart from its illustrations' own, per Colocation), the data's types in `types.ts`, and route-only components grouped by role into plural-noun files (`resume/atoms.tsx`, `resume/timelines.tsx`), not in `src/components/`.
 - Components, types, and helper modules shared by sibling routes live in their parent route folder (`src/app/work/` for the case studies beneath it), in the same plural-noun component files plus lowercase-noun helper modules (`work/sections.tsx`, `work/types.ts`, `work/playback.ts`). Routes import them through `@/app/…` (`@/app/work/atoms`), and each route folder keeps only what is specific to it (`vibrant-grants/illustrations.tsx`).
 - `src/components/` holds shared components. A single-file component is `src/components/Name.tsx`. A component with a CSS module, its own content, helper modules, or subcomponents is a folder `Name/` containing `Name.tsx` and an `index.ts` barrel.
 - In a component folder, other modules are lowercase nouns named for their concern (`dots.ts`, `timing.ts`, `paths.ts`, `timeline.ts`, `types.ts`, `levels.ts`, `content.ts`), and extracted subcomponents are PascalCase siblings (`LevelPanels.tsx`, `Iceberg.tsx`).
@@ -29,7 +29,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Colocation
 
 - Keep each constant, type, helper, and style in the file of its only consumer (`LEVEL_CLASS_NAMES` lives in `LevelPanels.tsx`, not `levels.ts`). Move it to `src/components/`, `src/hooks/`, or `globals.css` only once something else needs it.
-- Keep authored content (copy, URLs, lists, tuning data) out of markup. A route's content goes in its `content.tsx`, and a self-contained component's goes in a `content.ts` beside it (`PrimaryNav/content.ts`). Content that belongs to a page reaches components as props (`TIPS` lives in `app/content.tsx`, not in `SpokenTips/`).
+- Keep authored content (copy, URLs, lists, tuning data) out of markup. A route's content goes in its `content.tsx`, except content that is part of one of its illustrations (labels, quotes, AT text, plotted data), whose preferred home is beside the drawing code in the route's `illustrations.tsx` (`RETENTION_SERIES` lives in `rendezvous-and-meet-cute/illustrations.tsx`). Captions that a page puts around an illustration aren't part of it, so they stay in `content.tsx`. Imports between the two run one way: `content.tsx` may import from `illustrations.tsx` (an illustration to place in its data, like `CapabilityTable`, or a fact that a caption repeats), but `illustrations.tsx` never imports from `content.tsx`. A self-contained component's content goes in a `content.ts` beside it (`PrimaryNav/content.ts`). Content that belongs to a page reaches components as props (`TIPS` lives in `app/content.tsx`, not in `SpokenTips/`).
 - When a component grows unwieldy, extract coherent pieces into subcomponents in its folder and pass them slices of its props (`LevelPanels` receives `childClassNames.panel` as `panelClassName`).
 
 ## Exports
@@ -52,6 +52,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 
 - Order imports in three groups with no blank lines between them: packages, then `@/` aliases, then same-folder `./` paths. Sort each group case-insensitively by path, and put global CSS and CSS modules last.
 - Reach other folders through `@/` (`@/components/Expandable`, `@/hooks/useTapOutside`), never `../`, and import components through their barrels.
+- Within a route, `content.tsx` may import from `illustrations.tsx`, never the reverse (see Colocation).
 - Sort the names inside braces case-insensitively, values first and then inline `type` specifiers: `{ along, anchor, free, MarkerShape, Side, type Arrow }`.
 - Use `import type { … }` when every name is a type, inline `type` when mixing, `import Logo, { type LogoProps } from "@/components/Logo";` for a default plus types, and `import type { default as Name, NameOptions } from "./Name";` when the default is needed only as a type. `default` sorts as the word "default" (`{ ConnectingDotsTextOptions, default as ConnectingDotsText }`).
 - `pnpm lint` enforces these rules (except for side-effect imports like `import "./globals.css";`). `import/order` checks the ordering, and `pnpm exec eslint --fix <paths>` applies it. `no-restricted-syntax` flags `import { type … }` and `export { type … }` statements whose names are all types, but it can't fix them since it is a custom rule.
