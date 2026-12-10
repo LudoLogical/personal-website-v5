@@ -75,23 +75,29 @@ export type LightboxProps = {
  * Videos recorded on a phone or a watch can't be expanded yet. To support
  * them:
  *
- * - Widen `device` to {@link Device}, and draw a `"static"`
- *   {@link DeviceFrame} for it, as for a window.
+ * - Widen `device` to {@link Device}. The `"static"` {@link DeviceFrame}
+ *   already draws every device's shell, but {@link ScrubbingPlayer} must
+ *   pass its video's `device` instead of `"window"`.
  * - Size the chrome differently. These frames are portrait, so the height
  *   of the viewport bounds them, and their chrome is fixed on every side
  *   (a phone's border and padding are 11px a side, and a watch's bezel is
  *   32px), so the width can't come from `aspectRatio` alone. Instead, take
  *   the height left after the margins, the vertical chrome, and any
- *   `controls`; multiply it by the screen's aspect ratio; and add the
- *   horizontal chrome.
+ *   `controls` (plus the frame's 0.75rem gap above them); multiply it by
+ *   the screen's aspect ratio; and add the horizontal chrome.
  * - Move the close button outside of the frame (e.g., beside it, at the
  *   top right of the dialog). Neither frame has a title bar, and an
  *   `overlay` would cover the screen.
  * - `controls` can stay in the frame's `footer`, which renders beneath
- *   the frame of any {@link Device} other than a window.
- * - Lift the `expandable?: never` restrictions on phone and watch videos
- *   (in `VideoBodyProps`, `CarouselBodyProps`, and `FigureProps`), and widen
- *   the `video` of {@link ScrubbingPlayer} to {@link Video}.
+ *   the frame of any {@link Device} other than a window. The look and
+ *   feel of those `controls` is an unresolved design question.
+ * - Lift the `expandable?: never` restrictions in the phone and watch
+ *   branches of `VideoBodyProps` and `CarouselBodyProps`, and widen
+ *   the `video` of {@link ScrubbingPlayer} to {@link Video}. Then drop the
+ *   `device === "window"` checks that guard {@link ScrubbingPlayer} in
+ *   `VideoBody` and `CarouselBody`, and give the latter's phone and watch
+ *   layout the expand button and {@link ScrubbingPlayer} of its window
+ *   layout.
  * - Revisit D5, D17, and I5 in `docs/visuals-architecture/`.
  */
 export const Lightbox = ({

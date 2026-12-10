@@ -12,18 +12,7 @@ The items fall into three groups:
 
 ### 1. Inconsistency #7 is marked "Resolved", but the screen aspect ratios are still hard-coded (FIXED)
 
-### 2. The `Lightbox`'s `@privateRemarks` point to IDs that no longer exist
-
-**Spec:** Shared parts says "the `Lightbox`'s doc comment carries `@privateRemarks` on how to add" the phone and watch chrome. The plan (Doc comments → `Lightbox`) gives the last step as "Revisit the spec's expansion rules and `Lightbox` chrome, and the brief."
-
-**Code:** The last bullet reads "Revisit D5, D17, and I5 in `docs/visuals-architecture/`" (`src/app/work/dialogs.tsx:95`). None of these resolve:
-
-- The v3 spec has no D-numbers. They were dropped in `a93cc4a`.
-- D5 survives only in `v2/specification.md`.
-- D17 appears nowhere in `docs/`.
-- I5 was in `implementation-questions.md`, which `a93cc4a` deleted.
-
-**Ways to resolve:** replace the IDs with the plan's wording: the spec's expansion rules (Bodies → `PictureBody` / `VideoBody` / `CarouselBody`, and Shared parts → `Lightbox`) and the v3 brief.
+### 2. The `Lightbox`'s `@privateRemarks` point to IDs that no longer exist (FIXED)
 
 ## Out-of-date spec wording
 
