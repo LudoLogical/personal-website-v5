@@ -1,6 +1,6 @@
-# Visuals in case studies: target architecture (v3)
+# Visuals in case studies: target architecture (v4)
 
-This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`: the decisions made on 2026-12-08 and 2026-12-09, the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `docs/visuals-architecture/v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. It's implemented: `implementation-plan.md` carried it out in seven phases, finished on 2026-12-09. The names and signatures it gives are binding, apart from sketches (e.g., the exact shapes of `CarouselBodyProps` and `Lightbox`'s props, and the `useCarousel()` signature), which `implementation-plan.md` settles. Where the documents disagree, this order of precedence applies, from highest to lowest: `implementation-plan.md`, this spec, and the v3 brief (`diagram-brief.md`).
+This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`: the decisions made on 2026-12-08 and 2026-12-09, the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `docs/visuals-architecture/v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. It was successfully implemented in seven phases, the last of which was completed on 2026-12-09. This document is an ultimate authority; its contents take precedence over the v4 brief (`diagram-brief.md`).
 
 ## Types (`types.ts`)
 
@@ -241,7 +241,7 @@ Deleted: `isPortrait()`, `renderMedia()`, `PhoneScreenCrop`, `PHONE_SCREEN_CROP_
 ```
 src/app/work/
   types.ts       Device, Picture, Video, Callout, CardItem, Quote, Feature, FeatureGroup, …
-  figures.tsx    Figure, Visual (= FigureProps), GroupBody, − FigureFrame, − width presets
+  figures.tsx    Figure, Visual (= FigureProps), GroupBody, − FigureFrame, − WIDTH_PRESETS
   pictures.tsx   PictureBody, SplitPictureBody
   videos.tsx     VideoBody
   carousels.tsx  CarouselBody
