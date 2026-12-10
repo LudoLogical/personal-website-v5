@@ -449,7 +449,8 @@ export const CarouselBody = ({
           footer={
             <StatusBar
               caption={
-                !noCaption && (
+                !noCaption &&
+                currentVideo.caption && (
                   <p className="text-box-trim">{currentVideo.caption}</p>
                 )
               }

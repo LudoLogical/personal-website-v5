@@ -183,11 +183,12 @@ export type CarouselBodyProps = {
 
 ### Carousel captions
 
-A carousel's captions follow three rules:
+A carousel's captions follow four rules:
 
 1. By default, its controls show the `caption` of the current `Picture` or `Video`, in a place set by its type.
 2. `noCaption` on its `Figure` hides those item captions.
 3. A `caption` on its `Figure` replaces them with one caption for the whole carousel, which `Figure` renders and which stays the same whichever item is shown. `Figure` passes `noCaption` to the `CarouselBody` to hide the item captions.
+4. An item without a `caption` leaves its caption's place blank, so that the layout doesn't change between items. There are three exceptions. A window carousel's status bar drops its caption column for that item, and its tracks fill the bar. A phone or watch carousel's step falls back to the video's `alt`, so that every step is named. And a picture carousel none of whose pictures has a caption drops its caption row.
 
 A carousel takes `caption`, `noCaption`, or neither, never both. `CarouselBody` takes `noCaption` only so that `Figure` can pass it on.
 

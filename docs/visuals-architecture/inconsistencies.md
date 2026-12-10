@@ -30,9 +30,9 @@ The items fall into three groups:
 
 ## Noticed in passing
 
-### 9. A window-video carousel with an uncaptioned video would show an empty caption
+### 9. A window-video carousel with an uncaptioned video would show an empty caption (INTENDED)
 
-`src/app/work/carousels.tsx:446–449` passes `<p className="text-box-trim">{currentVideo.caption}</p>` to `StatusBar` whenever `noCaption` is unset. If that video has no caption, the `<p>` is still a truthy `caption`, so `StatusBar` reserves the caption column and leaves it blank. Other carousels handle a missing caption differently: phone and watch carousels fall back to `alt` in their steps, and a picture carousel drops its captions only if _none_ of its pictures has one. No instance hits this today, since all six of `HEADER_VIDEOS` (VG) have captions. Carousel captions rule 1 doesn't say what should happen.
+Each carousel type's handling of an uncaptioned item is intended, and Carousel captions rule 4 in the spec now covers it.
 
 ### 10. `FeatureShowcase` builds `figures` even when it doesn't use them
 
