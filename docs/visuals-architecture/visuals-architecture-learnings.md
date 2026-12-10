@@ -1,6 +1,6 @@
 # Visuals architecture: learnings
 
-This file keeps what the visuals overhaul learned that its spec (`docs/visuals-architecture/v3/specification.md`) doesn't say: why the design is the way it is, the pitfalls found while implementing it, and what it deferred. The spec says what the architecture is, so read it first.
+This file keeps what the visuals overhaul learned that its final spec (`docs/visuals-architecture/v4/specification.md`) doesn't say: why the design is the way it is, the pitfalls found while implementing it, and what it deferred. The spec says what the architecture is, so read it first.
 
 ## Why the design is the way it is
 
