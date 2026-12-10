@@ -32,12 +32,9 @@ This file keeps what the visuals overhaul learned that its spec (`docs/visuals-a
 
 ## Pitfalls found while implementing
 
-- **`text-box-trim` has no effect on flex or grid containers.** In Chrome 158, a flex `<p>` measured 16px tall with it, against 8.25px as a block. That's why `Eyebrow`'s root is `flex` only when it has an icon, and why the old split-picture labels, whose `<figcaption>` was a grid, were never trimmed.
-- **`tailwind-merge` mistakes `text-box-trim` for a text color** and drops one of the two. `src/lib/twMerge.ts` exports a `twMerge` built with `extendTailwindMerge` that registers it as its own class group (`"text-box"`), and a `no-restricted-imports` rule makes every module import that one.
 - **Destructuring a union member by member loses the union.** `FigureFrame` strips `Figure`'s own keys with a rest pattern (`const { kind, width, captionStyle, ...props } = visual`) and spreads the rest into the body, because destructuring `left` and `right` one by one loses `SplitPictureBodyProps`' both-or-neither caption union. Carousels need the same. `eslint.config.mjs` sets `ignoreRestSiblings: true` on `@typescript-eslint/no-unused-vars`, so the stripped names don't warn.
 - **Probes report a video's encoded size, not its display size.** The window recordings are encoded at 1920×1080 with 9:10 pixels, so they display at 1920×1200 (16:10), which the window frames match. Check the pixel aspect ratio before deciding that a frame's aspect ratio is wrong. A `Video`'s `width` and `height` are its display size.
 
-## Deferred work and known limits
+## Deferred work
 
 - **Phone and watch chrome in the `Lightbox`.** An expanded phone video should get a phone mockup, and a watch video a bezel, as they have outside the `Lightbox`. Neither is built until something needs it. Both will come from a `"static"` `DeviceFrame`, which already draws the window. The `Lightbox`'s doc comment and `docs/visuals-architecture/implementation-plan.md` describe what building them takes.
-- **An `Eyebrow` with an icon can't be trimmed,** since its root is then `flex`. No caller combines the two yet.
