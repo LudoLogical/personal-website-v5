@@ -98,7 +98,6 @@ export type LightboxProps = {
  *   `VideoBody` and `CarouselBody`, and give the latter's phone and watch
  *   layout the expand button and {@link ScrubbingPlayer} of its window
  *   layout.
- * - Revisit D5, D17, and I5 in `docs/visuals-architecture/`.
  */
 export const Lightbox = ({
   label,

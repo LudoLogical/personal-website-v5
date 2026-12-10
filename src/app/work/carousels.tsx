@@ -465,8 +465,9 @@ export const CarouselBody = ({
           {carouselVideos}
         </DeviceFrame>
 
-        {/* Dummy window (see earlier comment) */}
-        {!noCaption && (
+        {/* Dummy window (see earlier comment), left out when
+            there are no captions whose heights could differ */}
+        {!noCaption && videos.some(({ caption }) => caption) && (
           <div aria-hidden className="invisible [grid-area:1/1]">
             <DeviceFrame
               kind="static"

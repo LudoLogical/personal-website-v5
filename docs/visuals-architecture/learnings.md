@@ -37,4 +37,4 @@ This file keeps what the visuals overhaul learned that its spec (`docs/visuals-a
 
 ## Deferred work
 
-- **Phone and watch chrome in the `Lightbox`.** An expanded phone video should get a phone mockup, and a watch video a bezel, as they have outside the `Lightbox`. Neither is built until something needs it. Both will come from a `"static"` `DeviceFrame`, which already draws the window. The `Lightbox`'s doc comment and `docs/visuals-architecture/implementation-plan.md` describe what building them takes.
+- **Phone and watch chrome in the `Lightbox`.** An expanded phone video should get a phone mockup, and a watch video a bezel, as they have outside the `Lightbox`. Neither is built until something needs it. Both will come from a `"static"` `DeviceFrame`, which already draws the window. The `Lightbox`'s doc comment describes what building them takes.
