@@ -50,7 +50,7 @@ export type Feature = {
   eyebrow?: string;
   headline: string;
   description: ReactNode;
-  visuals?: Visual[]; // beneath the copy (or beside it, opposite asideVisuals)
+  visuals?: Visual[]; // beneath the copy (with asideVisuals beside both)
   asideVisuals?: Visual[]; // the other column of the split layout
 };
 
@@ -71,6 +71,12 @@ type Width = "full" | "large" | "medium" | "small"; // = "full"
 // or sizes itself from its device (so `width` is forbidden)
 type Sized<T> = T & { width?: Width };
 type SelfSized<T> = T & { width?: never };
+
+// A carousel's own `caption` replaces its items' captions, and `noCaption`
+// hides them; a carousel takes one or neither
+type CarouselCaption =
+  | { caption?: ReactNode; noCaption?: never }
+  | { caption?: never; noCaption?: boolean };
 
 // Schematic: each branch also takes the rest of its body's props
 // (`expandable`, `itemDuration`, `tone`, …), elided here
@@ -99,17 +105,17 @@ export type FigureProps = { captionStyle?: "caption" | "label" } & ( // = "capti
       video: Video<"phone" | "watch">;
       expandable?: never;
     }>
-  // A carousel's own `caption` replaces its items' captions, and `noCaption`
-  // (from `CarouselBodyProps`) hides them; a carousel takes one or neither
-  | Sized<{ kind: "carousel"; caption?: ReactNode; pictures: Picture[] }>
-  | Sized<{ kind: "carousel"; caption?: ReactNode; videos: Video<"window">[] }>
-  | SelfSized<{
-      kind: "carousel";
-      caption?: ReactNode;
-      videos: Video<"phone">[] | Video<"watch">[];
-      expandable?: never;
-    }>
-  | Sized<{ kind: "group" } & GroupBodyProps> // no caption
+  | Sized<{ kind: "carousel"; pictures: Picture[] } & CarouselCaption>
+  | Sized<{ kind: "carousel"; videos: Video<"window">[] } & CarouselCaption>
+  | SelfSized<
+      {
+        kind: "carousel";
+        videos: Video<"phone">[] | Video<"watch">[];
+        expandable?: never;
+      } & CarouselCaption
+    >
+  // No caption, since its items have their own
+  | Sized<{ kind: "group" } & Omit<GroupBodyProps, "width" | "captionStyle">>
   | Sized<{ kind: "callout" } & CalloutBodyProps>
   | Sized<{ kind: "testimonials" } & TestimonialsBodyProps>
   | Sized<{ kind: "cards"; caption?: ReactNode } & CardsBodyProps>
@@ -201,16 +207,19 @@ type GroupItem = DistributiveOmit<
   "width" | "captionStyle"
 >;
 
+// cards.tsx (file-private, with `TONE_CLASS_NAMES`; `figures.tsx`
+// gets it only through `CalloutBodyProps`, `TestimonialsBodyProps`,
+// and `CardsBodyProps`)
 /** The card surface that a {@link Card} paints. */
 type Tone = "normal" | "inset"; // = "normal"; `bg-base-200` / `bg-base-100`
 ```
 
-Each body's props type omits what `Figure` supplies (`sizes`, `captionStyle`) from what callers can pass.
+Each body's props type includes what `Figure` supplies to it, and `FigureProps` omits those members from what callers can pass: `sizes` from the picture, split-picture, and carousel branches, `noCaption` from the carousel branches (which take `CarouselCaption`'s instead), and `width` and `captionStyle` from the group branch (`GroupBodyProps` requires both).
 
 ## Shared parts
 
 - **`Lightbox`** (`dialogs.tsx`, client): `({ label, device?, aspectRatio, controls?, onClose, children })`. It owns the modal `<dialog>`, the close button, closing on Escape and backdrop clicks, and sizing as large as the viewport allows at `aspectRatio`. Its chrome follows `device`. For a window video, it's a `"static"` `DeviceFrame` with `children` on its screen and `controls` in its `footer`, to which it forwards its `aspectRatio`. With `device` omitted (pictures), it's a plain card with a title bar. The close button sits in a positioned wrapper over the chrome, since a window's title bar is padding that `DeviceFrame`'s `overlay` can't reach. For now, `device` can only be `"window"`: the phone mockup and watch bezel are deferred until something needs them, and the `Lightbox`'s doc comment carries `@privateRemarks` on how to add them. The close button reads "Close" whatever the `Lightbox` shows, and a video's labels use `video.alt`. It replaces `ExpandedFigure` and `ExpandedVideo`. `PictureBody` and picture carousels render it directly. Videos go through `ScrubbingPlayer` (`dialogs.tsx`, client), which renders the `Lightbox` itself because its `<video>` and control bar share state but go in separate slots. `VideoBody` and window-video carousels render the `ScrubbingPlayer`.
-- **`DeviceFrame`** (`devices.tsx`): it owns every device's chrome (`FRAME_CLASS_NAMES`), so it moves with that chrome from `videos.tsx` into `devices.ts`, which is renamed `devices.tsx`. `VideoBody`, video carousels, and the `Lightbox` all use it, so each device's shell exists once (#7). It takes a required `aspectRatio`, the ratio of its screen, which each caller derives from `video.width / video.height`: `VideoBody` from its video, video carousels from `videos[0]`, and the `Lightbox` by forwarding its own `aspectRatio` (which `ScrubbingPlayer` derives likewise). So no class in `FRAME_CLASS_NAMES` depends on a video's size or ratio. In particular, the phone's corners scale with its width alone, in `cqw` (its frame's root and the frame itself are size containers). A required `kind` discriminates its props. An `"interactive"` frame (inline players) has a play/pause `<button>` for a screen and takes `label`, `paused`, `tracked?`, and `onTogglePlayback`. A `"static"` frame (the `Lightbox`) has a `<div>` for a screen and takes none of them. Both take `overlay?` and `footer?: ReactNode`. The footer renders where a `tracked` frame's track does (inside a window beneath its screen, else beneath the frame), and beneath the track when there is one. The window carousel puts its status bar in the footer. It also keeps today's invisible copy, which stops the page from shifting as captions change: a `"static"`, `aria-hidden`, `invisible` `DeviceFrame` with every caption stacked in its footer.
+- **`DeviceFrame`** (`devices.tsx`): it owns every device's chrome (`FRAME_CLASS_NAMES`), so it moves with that chrome from `videos.tsx` into `devices.ts`, which is renamed `devices.tsx`. `VideoBody`, video carousels, and the `Lightbox` all use it, so each device's shell exists once (#7). It takes a required `aspectRatio`, the ratio of its screen, which each caller derives from `video.width / video.height`: `VideoBody` from its video, video carousels from `videos[0]`, and the `Lightbox` by forwarding its own `aspectRatio` (which `ScrubbingPlayer` derives likewise). So no class in `FRAME_CLASS_NAMES` depends on a video's size or ratio. In particular, the phone's corners scale with its width alone, in `cqw` (its frame's root and the frame itself are size containers). A required `kind` discriminates its props. An `"interactive"` frame (inline players) has a play/pause `<button>` for a screen and takes `label`, `paused`, `tracked?`, and `onTogglePlayback`. A `"static"` frame (the `Lightbox`) has a `<div>` for a screen and takes none of them. Both take `overlay?` and `footer?: ReactNode`. The footer renders where a `tracked` frame's track does (inside a window beneath its screen, else beneath the frame), and beneath the track when there is one. The window carousel puts its status bar in the footer. It also keeps today's invisible copy, which stops the page from shifting as captions change: a plain `"static"` `DeviceFrame` with every caption stacked in its footer, inside an `aria-hidden`, `invisible` `<div>` (`DeviceFrame` takes no `aria-hidden`). Under `noCaption`, which leaves no captions to shift, the copy is left out.
 - **`Card`** (`cards.tsx`): `({ tone = "normal", flush = false, className?, children })`. It owns the card surface (border, background by `tone`, radius, and `p-5 sm:p-6` padding) for `CalloutBody`, `TestimonialsBody`, `CardsBody`, `ReceiptCard`, `RetentionChart`, and `CapabilityTable`. `ReceiptCard` and `RetentionChart` keep their own padding through `className`, since it's part of each drawing, and `CapabilityTable`, whose table pads its own cells, is `flush` (no padding).
 - **Unchanged in role:** `controls.tsx`. In `playback.ts`, `useTimedCarousel` and `useVideoCarousel` merge into `useCarousel`. `devices.tsx` gains `PHONE_SCREEN_WIDTH` (412px) from `sections.tsx`, for phone-scaled pictures. `atoms.tsx` keeps `Caption` (which gains `detached`, which renders a `<p>` instead of a `<figcaption>` for a caption that isn't a `<figure>`'s, and `className`, which a picture carousel uses to stack its item captions), `Eyebrow` (below), `Paragraph`, and `ClientLogo`.
 - **`Eyebrow`** (`atoms.tsx`) renders every small uppercase label: a `<p>` by default, or, with `isCaption` (which `captionStyle: "label"` sets), a centered `<figcaption>` with `text-box-trim`, like `Caption`'s. Its root is `flex` only when it has an icon, since `text-box-trim` has no effect on flex containers. Its text is `text-base-content/50`, or `text-primary` iff `highlighted`. Besides `isCaption` and `highlighted`, it gains `className`, which `SplitPictureBody` uses to center and trim its labels.
@@ -235,7 +244,7 @@ src/app/work/
   pictures.tsx   PictureBody, SplitPictureBody
   videos.tsx     VideoBody
   carousels.tsx  CarouselBody
-  cards.tsx      Card, CalloutBody, TestimonialsBody, CardsBody
+  cards.tsx      Card, CalloutBody, TestimonialsBody, CardsBody, − Tone, − TONE_CLASS_NAMES
   dialogs.tsx    Lightbox, ScrubbingPlayer (which renders the Lightbox for videos)
   atoms.tsx      Caption (+ detached), Eyebrow (+ isCaption, highlighted), Paragraph, ClientLogo
   controls.tsx   ControlButton, Floating…Button, ProgressTrack(s), ProgressSteps
@@ -274,7 +283,7 @@ Imports flow only from a route's `illustrations.tsx` to its `content.tsx`, never
 | 20  | Testimonial grids                 | `{ kind: "testimonials", quotes: […] }`                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 21  | `Callout`                         | `{ kind: "callout", callout: GUIDING_QUESTION }`, an `"eyebrow"` callout                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | 22  | Featured `Testimonial`            | `{ kind: "testimonials", quotes: [{ …, featured: true }] }`                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| 23  | `PhotoCarousel`                   | `{ kind: "carousel", pictures, aspectRatio: 4 / 3, itemName: "photo" }` (no padding, so `object-cover` on `bg-base-300`). Each photo's linked caption moves to `Picture.caption`                                                                                                                                                                                                                                                                                                                         |
+| 23  | `PhotoCarousel`                   | `{ kind: "carousel", pictures, aspectRatio: 4 / 3, itemName: "photo", width: "large" }` (no padding, so `object-cover` on `bg-base-300`). Each photo's linked caption moves to `Picture.caption`                                                                                                                                                                                                                                                                                                         |
 | 24  | `DiagramCarousel`                 | `{ kind: "carousel", pictures: USER_FLOWS, itemDuration: 10000, paddingClassName: "p-3 sm:p-5", itemName: "diagram", expandable: true, caption: USER_FLOWS_CAPTION }` (16:9 is the default)                                                                                                                                                                                                                                                                                                              |
 | 25  | `LoopingVideo`                    | `VideoBody` via `{ kind: "video", video }`                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | 26  | `DeviceFrame`                     | Moves to `devices.tsx` and gains `kind` (`"interactive"` or `"static"`) and `footer`; also used for window carousels and the `Lightbox`                                                                                                                                                                                                                                                                                                                                                                  |

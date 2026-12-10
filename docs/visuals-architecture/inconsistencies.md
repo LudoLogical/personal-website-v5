@@ -16,50 +16,17 @@ The items fall into three groups:
 
 ## Out-of-date spec wording
 
-### 3. `Tone` is shown in `figures.tsx`, but it lives in `cards.tsx`
+### 3. `Tone` is shown in `figures.tsx`, but it lives in `cards.tsx` (FIXED)
 
-**Spec:** The code block headed `// figures.tsx` (after Carousel captions) declares `DistributiveOmit`, `GroupItem`, and `type Tone`. The file map's `cards.tsx` line lists only `Card, CalloutBody, TestimonialsBody, CardsBody`.
+### 4. Who carries `aria-hidden` and `invisible` on the window carousel's invisible copy (FIXED)
 
-**Code:** `Tone` and `TONE_CLASS_NAMES` are file-private in `src/app/work/cards.tsx:15–23`, as plan phase 5 specified. `figures.tsx` never names `Tone`; it gets the type through `CalloutBodyProps`, `TestimonialsBodyProps`, and `CardsBodyProps`.
+### 5. "Each body's props type omits what `Figure` supplies" is backwards and incomplete (FIXED)
 
-### 4. Who carries `aria-hidden` and `invisible` on the window carousel's invisible copy
+### 6. Where a carousel's `noCaption` comes from (FIXED)
 
-**Spec:** Shared parts → `DeviceFrame` describes the copy as "a `"static"`, `aria-hidden`, `invisible` `DeviceFrame` with every caption stacked in its footer."
+### 7. V23's migration row leaves out `width: "large"` (FIXED)
 
-**Code:** A plain `"static"` `DeviceFrame` sits inside `<div aria-hidden className="invisible [grid-area:1/1]">` (`src/app/work/carousels.tsx:463–484`), because `DeviceFrame` takes no `aria-hidden` (plan item 7). The copy is also left out entirely under `noCaption` (plan item 11), which the spec doesn't mention.
-
-### 5. "Each body's props type omits what `Figure` supplies" is backwards and incomplete
-
-**Spec:** "Each body's props type omits what `Figure` supplies (`sizes`, `captionStyle`) from what callers can pass." The schematic shows `Sized<{ kind: "group" } & GroupBodyProps>`.
-
-**Code:** The bodies' props types _include_ what `Figure` supplies, and `FigureProps` omits it:
-
-| Body props type         | Supplied by `Figure`                         | Omitted in `FigureProps` at            |
-| ----------------------- | -------------------------------------------- | -------------------------------------- |
-| `PictureBodyProps`      | `sizes`                                      | `src/app/work/figures.tsx:376`, `:390` |
-| `SplitPictureBodyProps` | `sizes`                                      | `src/app/work/figures.tsx:394–397`     |
-| `CarouselBodyProps`     | `sizes`, `noCaption`                         | `src/app/work/figures.tsx:418–442`     |
-| `GroupBodyProps`        | `width`, `captionStyle` (both required here) | `src/app/work/figures.tsx:446`         |
-
-So the list in the spec should be `sizes`, `noCaption`, `width`, and `captionStyle` (plan item 2), and the group branch of the schematic should be `Omit<GroupBodyProps, "width" | "captionStyle">`.
-
-### 6. Where a carousel's `noCaption` comes from
-
-**Spec:** The `FigureProps` schematic says a carousel's "`noCaption` (from `CarouselBodyProps`) hides them". The carousel branches show only `caption?: ReactNode`.
-
-**Code:** A carousel branch's `noCaption` comes from the file-private `CarouselCaption` union in `figures.tsx` (`src/app/work/figures.tsx:124–144`). That union also makes `caption` and `noCaption` mutually exclusive at the type level. `CarouselBodyProps`' own `noCaption` is omitted from the branches (`"noCaption" | "sizes"`). This agrees with the spec's own Carousel captions section ("`CarouselBody` takes `noCaption` only so that `Figure` can pass it on"), so it's only the schematic's comment that's out of date.
-
-### 7. V23's migration row leaves out `width: "large"`
-
-**Spec:** V23 becomes `{ kind: "carousel", pictures, aspectRatio: 4 / 3, itemName: "photo" }`.
-
-**Code:** `src/app/work/vibrant-grants/page.tsx:161–167` also passes `width="large"`, which keeps the old `max-w-xl` and matches the plan's VG instance table. Without it, the photo carousel would fill the content column.
-
-### 8. `Feature.visuals` is described as sometimes sitting beside the copy
-
-**Spec:** In Types, `visuals?: Visual[]; // beneath the copy (or beside it, opposite asideVisuals)`.
-
-**Code:** `visuals` always sit beneath the copy, in the same column. In the split layout, only `asideVisuals` sit beside it (`src/app/work/sections.tsx:593–609`). The spec's own Feature layout section says the same ("Copy and `visuals` go in one column"), as does the doc comment at `src/app/work/types.ts:398–410`. The parenthetical should probably read "(with `asideVisuals` beside both)".
+### 8. `Feature.visuals` is described as sometimes sitting beside the copy (FIXED)
 
 ## Noticed in passing
 
