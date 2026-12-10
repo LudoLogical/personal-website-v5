@@ -34,10 +34,6 @@ The items fall into three groups:
 
 Each carousel type's handling of an uncaptioned item is intended, and Carousel captions rule 4 in the spec now covers it.
 
-### 10. `FeatureShowcase` builds `figures` even when it doesn't use them
-
-`src/app/work/sections.tsx:563` maps `visuals` to keyed `<Figure>`s before the `paired` branch, which renders its own wrapped copies and ignores them. It's harmless, but the declaration could move below the `if (paired)` block.
-
 ## Verified as matching
 
 Everything else in the spec matches the code:

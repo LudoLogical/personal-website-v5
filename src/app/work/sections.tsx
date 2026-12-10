@@ -558,9 +558,6 @@ export const FeatureShowcase = ({
       <Paragraph>{description}</Paragraph>
     </div>
   );
-  // Keyed by index, since visuals have no stable
-  // identity and every list of them is static
-  const figures = visuals.map((visual, i) => <Figure key={i} {...visual} />);
 
   if (paired) {
     return (
@@ -580,6 +577,10 @@ export const FeatureShowcase = ({
       </article>
     );
   }
+
+  // Keyed by index, since visuals have no stable
+  // identity and every list of them is static
+  const figures = visuals.map((visual, i) => <Figure key={i} {...visual} />);
 
   if (!asideVisuals.length) {
     return (
