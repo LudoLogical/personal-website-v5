@@ -208,7 +208,7 @@ export const DeviceFrame = ({
   );
 
   return (
-    <div ref={ref} className={twMerge("flex flex-col gap-3", root, className)}>
+    <div ref={ref} className={twMerge("flex flex-col gap-6", root, className)}>
       <div className={frame}>
         {/* `w-full` b/c a `mockup-phone` is a grid that centers its items */}
         <div className="group/player relative w-full">

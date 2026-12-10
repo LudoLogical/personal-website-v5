@@ -307,7 +307,7 @@ export const CarouselBody = ({
     const capitalizedItemName = itemName[0].toUpperCase() + itemName.slice(1);
 
     return (
-      <div ref={rootRef} className="flex flex-col gap-6">
+      <div ref={rootRef} className="flex flex-col gap-3">
         <div className="flex flex-col gap-4">
           <div
             className={twMerge(
@@ -509,7 +509,7 @@ export const CarouselBody = ({
     // Lays itself out according to its own width (rather than the viewport's)
     // b/c it may fill the page or share a row with other content
     <div ref={rootRef} className="@container">
-      <div className="flex flex-col items-center gap-x-10 gap-y-4 @xl:flex-row @xl:justify-center">
+      <div className="flex flex-col items-center gap-x-10 gap-y-3 @xl:flex-row @xl:justify-center">
         <DeviceFrame
           kind="interactive"
           device={device}

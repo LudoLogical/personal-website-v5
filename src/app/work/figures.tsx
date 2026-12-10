@@ -154,8 +154,9 @@ type GroupItem = DistributiveOmit<
 
 /**
  * Renders the specified `visual` (or `group` item): its body, dispatched on
- * its `kind`, and its caption (if any) 24px beneath it. The root is a
- * `<figure>` iff there's a caption, and a `<div>` otherwise.
+ * its `kind`, and its caption (if any) 24px beneath it, or 12px beneath a
+ * carousel (like its items' captions) unless it shares a row in a `group`.
+ * The root is a `<figure>` iff there's a caption, and a `<div>` otherwise.
  */
 const FigureFrame = ({
   visual,
@@ -275,12 +276,18 @@ const FigureFrame = ({
   return (
     <RootElement
       className={twMerge(
-        "flex flex-col gap-6",
+        "flex flex-col",
+        // Carousel-wide captions (located here) and per-item ones
+        // (located in `CarouselBody`) use the same reduced gap
+        visual.kind === "carousel" ? "gap-3" : "gap-6",
         group
           ? [
               // Spans both rows of the group's subgrid so that the bodies
               // share one row and the captions share the next
               "sm:row-span-2 sm:grid sm:grid-rows-subgrid",
+              // `sm:gap-6` (even for a carousel) so that its gutter matches
+              // the group's and every caption in the row stays in line
+              "sm:gap-6",
               group.align === "start" ? "sm:items-start" : "sm:items-center",
               "sm:[&>figcaption]:self-start",
             ]
@@ -486,12 +493,13 @@ export type Visual = FigureProps;
 
 /**
  * Renders the specified visual: its body, dispatched on its `kind` (or the
- * specified `children`), and its caption (if any) 24px beneath it. The
- * caption comes from the visual's asset (unless `noCaption` is set), or from
- * the `caption` prop for a carousel, a card grid, or custom content. Groups,
- * split pictures, testimonials, callouts, carousels without a `caption`
- * (whose items' captions sit in their controls), and other visuals whose
- * bodies render their own captions (or need none) get none here.
+ * specified `children`), and its caption (if any) 24px beneath it, or 12px
+ * beneath a carousel (like its items' captions). The caption comes from the
+ * visual's asset (unless `noCaption` is set), or from the `caption` prop for
+ * a carousel, a card grid, or custom content. Groups, split pictures,
+ * testimonials, callouts, carousels without a `caption` (whose items'
+ * captions sit in their controls), and other visuals whose bodies render
+ * their own captions (or need none) get none here.
  *
  * The root is a `<figure>` iff there's a caption, and a `<div>` otherwise.
  * It's centered and as wide as its container allows, up to its `width`.
