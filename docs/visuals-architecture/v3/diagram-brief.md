@@ -238,7 +238,7 @@ Draw `typed by` edges from `Picture`, `Video`, `Callout`, `CardItem`, `Quote`, a
   - **pictures:** `pictures: Picture[]`, `itemDuration?: number = 5000` (ms), `aspectRatio?: number = 16 / 9`, `paddingClassName?: string`, `itemName?: string = "image"`, `expandable?: boolean = false`
   - **window videos:** `videos: Video<"window">[]`, `expandable?: boolean = false`
   - **phone or watch videos:** `videos: Video<"phone">[] | Video<"watch">[]`, `expandable?: never`. Note: "one device per carousel."
-  - One note across both video sub-compartments: "The picture-only members are `?: never`."
+  - One note across both video sub-compartments: "The picture-only members are `?: never`. The `videos` share one aspect ratio, which `videos[0]` sets for the `DeviceFrame`."
 - `«component» CarouselBody` (client)
   - Member: `…props: CarouselBodyProps`.
   - Footer: "Advance: videos when they end, pictures after `itemDuration`. Pictures sit in an `aspectRatio` frame: with no `paddingClassName`, `object-cover` on `bg-base-300`; with it, `object-contain` on `bg-base-100`. Item captions are never `<figcaption>`s: the picture carousel's are `<Caption detached>`s, stacked so that only the current one shows, and the video carousels' are plain text in their controls (a step falls back to its video's `alt`). A carousel-wide `caption` replaces them. Controls name items by `itemName` (pictures) or `video.alt` (videos). Expansion opens the current item, padded iff the carousel is."
@@ -325,13 +325,13 @@ Ghost frame `src/hooks/`: `useEveryAnimationFrame`, `useInView`, `usePrefersRedu
 
 - `«component» DeviceFrame`
   - Members: a shared compartment, then a union of two sub-compartments:
-    - Shared: `device: Device`, `overlay?: ReactNode`, `footer?: ReactNode`, `ref?`, `className?`, `children`
+    - Shared: `device: Device`, `aspectRatio: number` (note: "of the screen, from `video.width / video.height`"), `overlay?: ReactNode`, `footer?: ReactNode`, `ref?`, `className?`, `children`
     - `kind: "interactive"` → `label: string`, `paused: boolean`, `tracked?: boolean = false`, `onTogglePlayback`. Note: "inline players."
     - `kind: "static"` → nothing more. Note: "players with their own controls (the `Lightbox`)."
   - Footer: "→ the device's frame (window mockup, phone mockup, or watch bezel) around a screen: a play/pause `<button>` (`group/player`) iff `interactive`, else a `<div>`. `footer` sits inside a window beneath its screen, or beneath any other frame, and beneath the track if `tracked`. The one shell for each device, used by videos, video carousels, and the `Lightbox`."
   - renders `FloatingPlaybackButton` `[interactive]` and `ProgressTrack` `[if tracked]`.
   - `styles with` `− FRAME_CLASS_NAMES`.
-- `− «constant» FRAME_CLASS_NAMES: Record<Device, { frame; bezel?; screen }>`. Draw a `styles with` edge from `WINDOW_CLASS_NAMES`.
+- `− «constant» FRAME_CLASS_NAMES: Record<Device, { root?; frame; bezel?; screen? }>`. Note: "no aspect ratios; the phone's corners scale with width alone (`cqw`)." Draw a `styles with` edge from `WINDOW_CLASS_NAMES`.
 - `− «constant» WINDOW_CLASS_NAMES`
 - `«constant» PORTRAIT_FRAME_WIDTH_CLASS_NAMES: Record<"phone" | "watch", string>` — phone `max-w-80` (a 320px frame), watch `max-w-96` (384px with its bezel).
 - `«constant» PHONE_SCREEN_WIDTH = 412` — note: "the width, in pixels, of the phone screen in every recording, and thus of the source of every phone-scaled picture."

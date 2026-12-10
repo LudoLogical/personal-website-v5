@@ -5,7 +5,7 @@ import {
   ProgressTrack,
   type FloatingExpandButton,
 } from "./controls";
-import type { Device } from "./types";
+import type { Device, Video } from "./types";
 
 /**
  * The classes shared by every `mockup-window` in which videos are framed.
@@ -37,29 +37,28 @@ export const PORTRAIT_FRAME_WIDTH_CLASS_NAMES: Record<
 export const PHONE_SCREEN_WIDTH = 412;
 
 /**
- * The classes for the frame of each {@link Device} (`frame`), for the bezel
- * (if any) that surrounds its screen within that frame (`bezel`), and for
- * the element within that frame which its content fills (`screen`).
+ * The classes for the container of the frame of each {@link Device} (`root`),
+ * for that frame (`frame`), for the bezel that surrounds its screen within
+ * that frame (`bezel`), and for the element within that frame which its
+ * content fills (`screen`), where any are needed. None depend on the aspect
+ * ratio of the screen, which comes from {@link DeviceFrame}'s `aspectRatio`.
  */
 const FRAME_CLASS_NAMES: Record<
   Device,
-  { frame: string; bezel?: string; screen: string }
+  { root?: string; frame: string; bezel?: string; screen?: string }
 > = {
-  window: { frame: WINDOW_CLASS_NAMES, screen: "aspect-16/10" },
+  window: { frame: WINDOW_CLASS_NAMES },
   // daisyUI sizes the phone's corners in px for its 462px maximum width, so
-  // they're overridden with % radii (horizontal/vertical) that scale with it.
-  // Its screen dictates its aspect ratio so recordings fill it exactly.
+  // they're overridden with `cqw` radii that scale with its width alone:
+  // the frame's with the root's width, and the screen's with the frame's
   phone: {
-    frame: "mockup-phone aspect-auto rounded-[14%/6.5%] [corner-shape:round]",
-    screen:
-      "mockup-phone-display aspect-[616/1336] h-auto rounded-[11%/5.1%] [corner-shape:round]",
+    root: "@container",
+    frame:
+      "mockup-phone @container aspect-auto rounded-[14cqw] [corner-shape:round]",
+    screen: "mockup-phone-display h-auto rounded-[11cqw] [corner-shape:round]",
   },
   // Recordings made on a watch depict the watch itself on a black background
-  watch: {
-    frame: "overflow-hidden rounded-box bg-black",
-    bezel: "p-8",
-    screen: "aspect-[1098/1598]",
-  },
+  watch: { frame: "overflow-hidden rounded-box bg-black", bezel: "p-8" },
 };
 
 export type DeviceFrameProps = {
@@ -67,6 +66,13 @@ export type DeviceFrameProps = {
    * The {@link Device} whose frame is to be rendered.
    */
   device: Device;
+
+  /**
+   * The aspect ratio (width divided by height) of the screen of this
+   * {@link DeviceFrame}, which its content should fill (e.g., a
+   * {@link Video}'s `width` divided by its `height`).
+   */
+  aspectRatio: number;
 
   /**
    * Content to be overlaid on the screen of this {@link DeviceFrame} beside
@@ -160,7 +166,7 @@ export type DeviceFrameProps = {
  * the specified {@link Device}: a `mockup-window` for a window, a
  * `mockup-phone` (without a camera, which recordings already depict)
  * for a phone, and a black box with rounded corners and a 32px
- * bezel for a watch.
+ * bezel for a watch. The screen is drawn at the specified `aspectRatio`.
  *
  * If this frame is `"interactive"`, its screen and bezel (if any) form a
  * button that, when clicked (or tapped), invokes the specified
@@ -176,6 +182,7 @@ export type DeviceFrameProps = {
 export const DeviceFrame = ({
   kind,
   device,
+  aspectRatio,
   label,
   paused,
   tracked = false,
@@ -187,7 +194,7 @@ export const DeviceFrame = ({
   children,
 }: DeviceFrameProps) => {
   const isWindow = device === "window";
-  const { frame, bezel, screen } = FRAME_CLASS_NAMES[device];
+  const { root, frame, bezel, screen } = FRAME_CLASS_NAMES[device];
   const belowScreen = (
     <>
       {tracked && (
@@ -201,7 +208,7 @@ export const DeviceFrame = ({
   );
 
   return (
-    <div ref={ref} className={twMerge("flex flex-col gap-3", className)}>
+    <div ref={ref} className={twMerge("flex flex-col gap-3", root, className)}>
       <div className={frame}>
         {/* `w-full` b/c a `mockup-phone` is a grid that centers its items */}
         <div className="group/player relative w-full">
@@ -212,14 +219,22 @@ export const DeviceFrame = ({
               className={twMerge("block w-full cursor-pointer", bezel)}
               onClick={onTogglePlayback}
             >
-              <span className={twMerge("relative block", screen)}>
+              <span
+                className={twMerge("relative block", screen)}
+                style={{ aspectRatio }}
+              >
                 {children}
               </span>
               <FloatingPlaybackButton paused={paused} />
             </button>
           ) : (
             <div className={bezel}>
-              <div className={twMerge("relative", screen)}>{children}</div>
+              <div
+                className={twMerge("relative", screen)}
+                style={{ aspectRatio }}
+              >
+                {children}
+              </div>
             </div>
           )}
           {overlay}

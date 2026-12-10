@@ -75,6 +75,7 @@ export const VideoBody = ({ video, expandable = false }: VideoBodyProps) => {
         ref={rootRef}
         kind="interactive"
         device={video.device}
+        aspectRatio={video.width / video.height}
         label={video.alt}
         paused={paused}
         tracked

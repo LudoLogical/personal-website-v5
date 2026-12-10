@@ -33,8 +33,8 @@ export type LightboxProps = {
   device?: Extract<Device, "window">;
 
   /**
-   * The aspect ratio (width divided by height) of
-   * the area in which the `children` are shown.
+   * The aspect ratio (width divided by height) of the area in which the
+   * `children` are shown: the screen of the {@link DeviceFrame}, if any.
    */
   aspectRatio: number;
 
@@ -148,8 +148,12 @@ export const Lightbox = ({
         </button>
 
         {device ? (
-          // A window's screen is 16:10, like every recording made in one
-          <DeviceFrame kind="static" device={device} footer={controls}>
+          <DeviceFrame
+            kind="static"
+            device={device}
+            aspectRatio={aspectRatio}
+            footer={controls}
+          >
             {children}
           </DeviceFrame>
         ) : (

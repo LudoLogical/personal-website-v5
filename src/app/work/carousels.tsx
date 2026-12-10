@@ -211,7 +211,9 @@ export type CarouselBodyProps = {
       /**
        * The {@link Video}s through which this {@link CarouselBody} cycles, in
        * the order in which they are to be played, all recorded on the same
-       * {@link Device}. Omitted iff `pictures` are specified instead.
+       * {@link Device} and at the same aspect ratio. The first one's `width`
+       * and `height` set the aspect ratio of the screen of their
+       * {@link DeviceFrame}. Omitted iff `pictures` are specified instead.
        */
       videos?: never;
     }
@@ -393,7 +395,9 @@ export const CarouselBody = ({
     );
   }
 
-  const { device } = videos[0];
+  // Every video shares the first one's device and aspect ratio
+  const { device, width, height } = videos[0];
+  const videoAspectRatio = width / height;
   const currentVideo = videos[currentItemIndex];
   const trackLabels = videos.map(
     ({ alt }, i) => `Video ${i + 1} of ${videos.length}: ${alt}`,
@@ -426,6 +430,7 @@ export const CarouselBody = ({
           ref={rootRef}
           kind="interactive"
           device="window"
+          aspectRatio={videoAspectRatio}
           label={currentVideo.alt}
           paused={paused}
           overlay={
@@ -465,6 +470,7 @@ export const CarouselBody = ({
             <DeviceFrame
               kind="static"
               device="window"
+              aspectRatio={videoAspectRatio}
               footer={
                 <StatusBar
                   caption={videos.map(({ caption }, i) => (
@@ -505,6 +511,7 @@ export const CarouselBody = ({
         <DeviceFrame
           kind="interactive"
           device={device}
+          aspectRatio={videoAspectRatio}
           label={currentVideo.alt}
           paused={paused}
           className={twMerge(

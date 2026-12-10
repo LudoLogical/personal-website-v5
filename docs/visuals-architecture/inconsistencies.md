@@ -10,15 +10,7 @@ The items fall into three groups:
 
 ## Claims the code doesn't meet
 
-### 1. Inconsistency #7 is marked "Resolved", but the screen aspect ratios are still hard-coded
-
-**Spec:** In the table of v1 inconsistencies, #7 says: "`DeviceFrame` owns every device's shell, the `Lightbox`'s included, and videos carry intrinsic sizes". Shared parts says the `Lightbox` sizes itself "as large as the viewport allows at `aspectRatio`".
-
-**Code:** `Video.width` and `Video.height` are used in only one place: `ScrubbingPlayer` turns them into the `Lightbox`'s `aspectRatio` (`src/app/work/dialogs.tsx:252`). Every screen's ratio is fixed in `FRAME_CLASS_NAMES` (`src/app/work/devices.tsx:48`, `:55`, `:61`): `aspect-16/10` for windows, `aspect-[616/1336]` for phones, and `aspect-[1098/1598]` for watches. The `Lightbox` uses `aspectRatio` only to compute its width. The window frame inside it still draws its screen at 16:10, as the comment at `src/app/work/dialogs.tsx:151` admits ("A window's screen is 16:10, like every recording made in one").
-
-**Why it matters:** v1 called out `ExpandedVideo` for assuming 16:10, 1920×1200 recordings. That assumption has moved into `DeviceFrame`; it hasn't gone away. Take a window recording that isn't 16:10, such as a 16:9 one. Inline, it would be cropped by `object-cover`. In the `Lightbox`, the width would be computed for 16:9 while the frame is drawn at 16:10, so the window would be taller than the space set aside for it and would overflow the viewport. Every current recording matches its hard-coded ratio, so nothing is broken today.
-
-**Ways to resolve:** either set each screen's aspect ratio from `video.width / video.height` (inline and in the `Lightbox`), or change #7 to "Partly" and state the 16:10 / 616×1336 / 1098×1598 assumption.
+### 1. Inconsistency #7 is marked "Resolved", but the screen aspect ratios are still hard-coded (FIXED)
 
 ### 2. The `Lightbox`'s `@privateRemarks` point to IDs that no longer exist
 
@@ -51,14 +43,14 @@ The items fall into three groups:
 
 **Spec:** "Each body's props type omits what `Figure` supplies (`sizes`, `captionStyle`) from what callers can pass." The schematic shows `Sized<{ kind: "group" } & GroupBodyProps>`.
 
-**Code:** The bodies' props types *include* what `Figure` supplies, and `FigureProps` omits it:
+**Code:** The bodies' props types _include_ what `Figure` supplies, and `FigureProps` omits it:
 
-| Body props type         | Supplied by `Figure`                         | Omitted in `FigureProps` at          |
-| ----------------------- | -------------------------------------------- | ------------------------------------ |
+| Body props type         | Supplied by `Figure`                         | Omitted in `FigureProps` at            |
+| ----------------------- | -------------------------------------------- | -------------------------------------- |
 | `PictureBodyProps`      | `sizes`                                      | `src/app/work/figures.tsx:376`, `:390` |
-| `SplitPictureBodyProps` | `sizes`                                      | `src/app/work/figures.tsx:394–397`   |
-| `CarouselBodyProps`     | `sizes`, `noCaption`                         | `src/app/work/figures.tsx:418–442`   |
-| `GroupBodyProps`        | `width`, `captionStyle` (both required here) | `src/app/work/figures.tsx:446`       |
+| `SplitPictureBodyProps` | `sizes`                                      | `src/app/work/figures.tsx:394–397`     |
+| `CarouselBodyProps`     | `sizes`, `noCaption`                         | `src/app/work/figures.tsx:418–442`     |
+| `GroupBodyProps`        | `width`, `captionStyle` (both required here) | `src/app/work/figures.tsx:446`         |
 
 So the list in the spec should be `sizes`, `noCaption`, `width`, and `captionStyle` (plan item 2), and the group branch of the schematic should be `Omit<GroupBodyProps, "width" | "captionStyle">`.
 
@@ -84,7 +76,7 @@ So the list in the spec should be `sizes`, `noCaption`, `width`, and `captionSty
 
 ### 9. A window-video carousel with an uncaptioned video would show an empty caption
 
-`src/app/work/carousels.tsx:446–449` passes `<p className="text-box-trim">{currentVideo.caption}</p>` to `StatusBar` whenever `noCaption` is unset. If that video has no caption, the `<p>` is still a truthy `caption`, so `StatusBar` reserves the caption column and leaves it blank. Other carousels handle a missing caption differently: phone and watch carousels fall back to `alt` in their steps, and a picture carousel drops its captions only if *none* of its pictures has one. No instance hits this today, since all six of `HEADER_VIDEOS` (VG) have captions. Carousel captions rule 1 doesn't say what should happen.
+`src/app/work/carousels.tsx:446–449` passes `<p className="text-box-trim">{currentVideo.caption}</p>` to `StatusBar` whenever `noCaption` is unset. If that video has no caption, the `<p>` is still a truthy `caption`, so `StatusBar` reserves the caption column and leaves it blank. Other carousels handle a missing caption differently: phone and watch carousels fall back to `alt` in their steps, and a picture carousel drops its captions only if _none_ of its pictures has one. No instance hits this today, since all six of `HEADER_VIDEOS` (VG) have captions. Carousel captions rule 1 doesn't say what should happen.
 
 ### 10. `FeatureShowcase` builds `figures` even when it doesn't use them
 
