@@ -296,7 +296,7 @@ Draw `typed by` edges from `Tone` to the `tone` members, bundled.
   - Footer: "→ centered, small, muted caption text: a `<figcaption>`, or a `<p>` iff `detached` (for a caption that isn't a `<figure>`'s)."
 - `«component» Eyebrow`
   - Members: `icon?: LucideIcon`, `isCaption?: boolean = false`, `highlighted?: boolean = false`, `className?`, `children`.
-  - Footer: "→ small, bold, uppercase label: a `<p>`, or a centered `<figcaption>` (`text-box-trim`) iff `isCaption`; `flex` only with an icon (I29). Text `text-base-content/50`, or `text-primary` iff `highlighted`; icon `text-primary`. Its element and size come from internal lookups."
+  - Footer: "→ small, bold, uppercase label: a `<p>`, or a centered `<figcaption>` (`text-box-trim`) iff `isCaption`; `flex` only with an icon. Text `text-base-content/50`, or `text-primary` iff `highlighted`; icon `text-primary`. Its element and size come from internal lookups."
 
 Ghost nodes: `Paragraph` and `ClientLogo`.
 
