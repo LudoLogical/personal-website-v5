@@ -297,7 +297,7 @@ const FigureFrame = ({
       {body}
       {caption &&
         (captionStyle === "label" ? (
-          <Eyebrow isCaption>{caption}</Eyebrow>
+          <Eyebrow as="figcaption">{caption}</Eyebrow>
         ) : (
           <Caption>{caption}</Caption>
         ))}

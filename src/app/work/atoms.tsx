@@ -2,13 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { twMerge } from "@/lib/twMerge";
-import type { AdditionalActivities, FeatureShowcase } from "./sections";
 import type { Client, TeamMember } from "./types";
-
-/**
- * The classes that set the font size of an {@link Eyebrow}, by size.
- */
-const EYEBROW_SIZE_CLASS_NAMES: Record<"xs", string> = { xs: "text-xs" };
 
 export type ParagraphProps = {
   /**
@@ -35,20 +29,28 @@ export type EyebrowProps = {
   icon?: LucideIcon;
 
   /**
+   * The element of this {@link Eyebrow}. A `"span"` is displayed as a block,
+   * like the others. A `"figcaption"` captions the `<figure>` that contains
+   * it and is thus centered and trimmed like a {@link Caption}.
+   * Defaults to `"p"`.
+   */
+  as?: "dt" | "figcaption" | "h3" | "p" | "span";
+
+  /**
    * `true` if the text of this {@link Eyebrow} should be rendered in
    * the primary color (like its `icon`), `false` otherwise (and by default).
    */
   highlighted?: boolean;
 
   /**
-   * `true` if this {@link Eyebrow} captions the `<figure>` that contains it
-   * and should thus be rendered as a `<figcaption>`, centered and trimmed
-   * like a {@link Caption}, `false` otherwise (and by default).
+   * `true` if the text of this {@link Eyebrow} should be rendered in
+   * `text-sm` (e.g., for a page's kicker) rather than `text-xs`,
+   * `false` otherwise (and by default).
    */
-  isCaption?: boolean;
+  large?: boolean;
 
   /**
-   * Classes for the `<p>` (or `<figcaption>`) of this {@link Eyebrow}.
+   * Classes for the root element (the `as` element) of this {@link Eyebrow}.
    * Note: `text-box-trim` has no effect if there's an `icon`, since
    * said element is then a flex container.
    */
@@ -63,49 +65,32 @@ export type EyebrowProps = {
 /**
  * Renders the specified `children` as a small, uppercase label
  * preceded by the specified `icon` (if any) in the primary color.
- *
- * @privateRemarks
- *
- * To add the general element and size props that the look-alikes in
- * `TODO.md`'s Docket need, without changing any existing caller:
- * - Element: add `as?: "p" | "span" | "h3"` (default `"p"`) as the other
- *   branch of a union with `isCaption`, so that a caption is always a
- *   `<figcaption>`, and resolve it where `RootElement` is resolved now.
- *   Note that a `<span>` without an `icon` would be inline.
- * - Size: add `size?: "xs" | "sm"` (default `"xs"`), keyed into
- *   {@link EYEBROW_SIZE_CLASS_NAMES}.
- * - The callers waiting for them:
- *   - the feature eyebrow in {@link FeatureShowcase}: `as="span"` and
- *     `highlighted`, inside its `<h4>`;
- *   - the case-study header's kicker: `size="sm"` and `highlighted`;
- *   - {@link AdditionalActivities}' heading: `as="h3"`.
  */
 export const Eyebrow = ({
   icon: Icon,
+  as: RootElement = "p",
   highlighted = false,
-  isCaption = false,
+  large = false,
   className,
   children,
-}: EyebrowProps) => {
-  const RootElement = isCaption ? "figcaption" : "p";
-  return (
-    <RootElement
-      className={twMerge(
-        EYEBROW_SIZE_CLASS_NAMES.xs,
-        "font-bold tracking-widest text-base-content/50 uppercase",
-        // `flex` only with an icon, since `text-box-trim`
-        // has no effect on flex containers
-        Icon && "flex items-center gap-2",
-        highlighted && "text-primary",
-        isCaption && "text-center text-box-trim",
-        className,
-      )}
-    >
-      {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
-      {children}
-    </RootElement>
-  );
-};
+}: EyebrowProps) => (
+  <RootElement
+    className={twMerge(
+      "text-xs font-bold tracking-widest text-base-content/50 uppercase",
+      large && "text-sm",
+      RootElement === "span" && "block",
+      // `flex` only with an icon, since `text-box-trim`
+      // has no effect on flex containers
+      Icon && "flex items-center gap-2",
+      highlighted && "text-primary",
+      RootElement === "figcaption" && "text-center text-box-trim",
+      className,
+    )}
+  >
+    {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
+    {children}
+  </RootElement>
+);
 
 export type CaptionProps = {
   /**

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Paragraph } from "@/app/work/atoms";
+import { Eyebrow, Paragraph } from "@/app/work/atoms";
 import { Figure } from "@/app/work/figures";
 import { TableOfContents } from "@/app/work/menus";
 import {
@@ -48,9 +48,9 @@ const VibrantGrants = () => (
   <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-36 pb-12">
     <header className="flex flex-col gap-12 pt-4 pb-12">
       <div>
-        <p className="mb-3 text-sm font-bold tracking-widest text-primary uppercase">
+        <Eyebrow highlighted large className="mb-3">
           Case Study
-        </p>
+        </Eyebrow>
         <h1 className="text-3xl leading-tight font-bold xs:text-4xl sm:text-5xl">
           {TITLE}
         </h1>

@@ -219,7 +219,7 @@ Draw `typed by` edges from `Picture`, `Video`, `Callout`, `CardItem`, `Quote`, a
 - `− «component» FigureFrame` — members: `visual: Visual`, `group?: { width: Width; captionStyle: "caption" | "label"; align: "center" | "start"; numColumns: number }` (note: "given iff a `GroupBody` renders it").
   - Footer: "→ `<figure>` iff it renders a caption, else `<div>`. Owns caption resolution and markup, the 24px (`gap-6`) gap between the body and the caption, the width preset (a centered max-width and the `sizes` it hands its body), and dispatch on `kind`. Passes a carousel `noCaption` when the carousel has its own `caption`. Given `group`, it takes its width and `captionStyle` from the group, aligns its body by the group's `align`, spans the group's two subgrid rows, and divides `sizes` by `numColumns`."
   - **dispatches** to `PictureBody`, `SplitPictureBody`, `VideoBody`, `CarouselBody`, `GroupBody`, `CalloutBody`, `TestimonialsBody`, `CardsBody`, and (for the custom branch) a ghost `children` box.
-  - renders `Caption` `[captionStyle = "caption"]` and `Eyebrow` `[captionStyle = "label", isCaption]`.
+  - renders `Caption` `[captionStyle = "caption"]` and `Eyebrow` `[captionStyle = "label", as = "figcaption"]`.
   - calls `getSizes`.
   - `styles with` `− WIDTH_PRESETS` (for the max-width) and `− PHONE_SCALED_SIZES` (for a phone-scaled picture's `sizes`).
 - `− «constant» WIDTH_PRESETS: Record<Width, { className?: string; columnWidth: number; minViewportWidth: number }>`. Note: "`columnWidth`: the width, in pixels, of the column it spans on wide viewports. `minViewportWidth`: the narrowest viewport, in pixels, at which it spans that column."
@@ -336,8 +336,8 @@ Draw `typed by` edges from `Tone` to the `tone` members, bundled.
   - Members: `detached?: boolean = false`, `className?`, `children`.
   - Footer: "→ centered, small, muted caption text with `text-box-trim`: a `<figcaption>`, or a `<p>` iff `detached` (for a caption that isn't a `<figure>`'s)."
 - `«component» Eyebrow`
-  - Members: `icon?: LucideIcon`, `highlighted?: boolean = false`, `isCaption?: boolean = false`, `className?`, `children`.
-  - Footer: "→ every small, bold, uppercase label: a `<p>`, or a centered `<figcaption>` with `text-box-trim` (like `Caption`'s) iff `isCaption`; `flex` only with an icon. Text `text-base-content/50`, or `text-primary` iff `highlighted`; icon `text-primary`. Its element and size come from internal lookups."
+  - Members: `icon?: LucideIcon`, `as?: "dt" | "figcaption" | "h3" | "p" | "span" = "p"`, `highlighted?: boolean = false`, `large?: boolean = false`, `className?`, `children`.
+  - Footer: "→ every small, bold, uppercase label, as the `as` element: a `<span>` displays as a block, and a `<figcaption>` is centered with `text-box-trim` (like `Caption`'s); `flex` only with an icon. Text `text-base-content/50`, or `text-primary` iff `highlighted`; icon `text-primary`. Font `text-xs`, or `text-sm` iff `large`."
 
 Ghost nodes: `Paragraph` and `ClientLogo`.
 
@@ -532,7 +532,7 @@ Draw these four small blocks beside the dispatch.
 Add three notes:
 
 - "An asset's caption can be suppressed (`noCaption`) but never replaced by its placement."
-- "`captionStyle: "caption"` → `Caption`; `captionStyle: "label"` → `<Eyebrow isCaption>`."
+- "`captionStyle: "caption"` → `Caption`; `captionStyle: "label"` → `<Eyebrow as="figcaption">`."
 - "The gap between a body and its caption is 24px (`gap-6`) everywhere."
 
 **Carousel captions** (a box with these four rules, numbered, then the closing line):

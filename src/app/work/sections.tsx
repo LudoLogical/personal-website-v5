@@ -72,14 +72,12 @@ const CaseStudySummaryItem = ({
 
   return (
     <div className={twMerge(logo && "relative", className)}>
-      <dt
-        className={twMerge(
-          "mb-1 text-xs font-bold tracking-widest text-base-content/50 uppercase",
-          spacious && (logo ? "md:mb-3" : "mb-3"),
-        )}
+      <Eyebrow
+        as="dt"
+        className={twMerge("mb-1", spacious && (logo ? "md:mb-3" : "mb-3"))}
       >
         {label}
-      </dt>
+      </Eyebrow>
       <dd
         className={twMerge(
           "max-w-sm text-balance",
@@ -458,9 +456,7 @@ export const AdditionalActivities = ({
   heading,
 }: AdditionalActivitiesProps) => (
   <div className="flex flex-col gap-3">
-    <h3 className="text-xs font-bold tracking-widest text-base-content/50 uppercase">
-      {heading}
-    </h3>
+    <Eyebrow as="h3">{heading}</Eyebrow>
     <ul className="flex flex-wrap gap-2">
       {activities.map(({ name, href }) => (
         <li key={name}>
@@ -546,9 +542,9 @@ export const FeatureShowcase = ({
       <h4 className="text-lg leading-snug font-semibold">
         {eyebrow && (
           <>
-            <span className="mb-1 block text-xs font-bold tracking-widest text-primary uppercase">
+            <Eyebrow as="span" highlighted className="mb-1">
               {eyebrow}
-            </span>
+            </Eyebrow>
             {/* Separates the eyebrow from the headline for screen readers */}
             <span className="sr-only">: </span>
           </>
