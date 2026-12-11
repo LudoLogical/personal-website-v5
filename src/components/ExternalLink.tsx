@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { twMerge } from "@/lib/twMerge";
 
@@ -7,8 +7,9 @@ const KIND_CLASS_NAMES: Record<ExternalLinkProps["kind"], string> = {
   inline:
     "inline link whitespace-nowrap decoration-current/40 underline-offset-2 transition-colors hover:decoration-current motion-reduce:transition-none",
   highlight:
-    "inline-flex items-center gap-2 transition-colors text-base-content/55 hover:text-base-content/85",
+    "inline-flex items-center gap-1.5 transition-colors text-base-content/55 hover:text-base-content/85",
   button: "btn inline-flex items-center gap-1 btn-soft text-sm btn-sm",
+  "icon-button": "btn gap-2 btn-soft btn-sm",
 };
 
 export type ExternalLinkProps = Omit<
@@ -27,8 +28,16 @@ export type ExternalLinkProps = Omit<
          *                  within a single `inline-flex` box
          * - `"button"`: the content is placed within a
          *               `btn-soft btn-sm` daisyUI button
+         * - `"icon-button"`: like `"button"`, but with smaller text,
+         *                    preceded by the specified `icon`
          */
         kind: "underline" | "inline";
+
+        /**
+         * The icon to be displayed before the content in the primary
+         * color. Must be supplied iff using the `"icon-button"` `kind`.
+         */
+        icon?: never;
 
         /**
          * `true` if `content` is a string and should be prevented from
@@ -47,6 +56,14 @@ export type ExternalLinkProps = Omit<
     | {
         // All props inherit doc comments from other `kind`s
         kind: "highlight" | "button";
+        icon?: never;
+        nowrap?: false;
+        children: ReactNode;
+      }
+    | {
+        // All props inherit doc comments from other `kind`s
+        kind: "icon-button";
+        icon: LucideIcon;
         nowrap?: false;
         children: ReactNode;
       }
@@ -59,6 +76,7 @@ export type ExternalLinkProps = Omit<
  */
 const ExternalLink = ({
   kind,
+  icon: Icon,
   nowrap = false,
   className,
   children,
@@ -73,6 +91,7 @@ const ExternalLink = ({
       {...props}
       className={twMerge(KIND_CLASS_NAMES[kind], className)}
     >
+      {Icon && <Icon aria-hidden className="size-4 shrink-0 text-primary" />}
       {isText ? (
         nowrap ? (
           <span className="whitespace-nowrap">{children}</span>
@@ -90,8 +109,9 @@ const ExternalLink = ({
       <ArrowUpRight
         aria-hidden
         className={twMerge(
-          "size-[0.85em] shrink-0",
+          "shrink-0",
           isText && "ms-[0.2em] inline align-baseline",
+          kind === "icon-button" ? "size-3.5" : "size-[0.85em]",
         )}
       />
       <span className="sr-only">(opens in a new tab)</span>

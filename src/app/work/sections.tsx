@@ -1,6 +1,5 @@
 import {
   AppWindow,
-  ArrowUpRight,
   CirclePlay,
   CodeXml,
   FileText,
@@ -536,27 +535,17 @@ export const ArtifactStrip = ({
       {label}
     </Eyebrow>
     <ul className="flex flex-wrap gap-2">
-      {artifacts.map(({ label: artifactLabel, href, kind }) => {
-        const Icon = ARTIFACT_KIND_ICONS[kind];
-        return (
-          <li key={href}>
-            <a
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn gap-2 btn-soft btn-sm"
-            >
-              <Icon aria-hidden className="size-4 shrink-0 text-primary" />
-              {artifactLabel}
-              <ArrowUpRight
-                aria-hidden
-                className="size-3.5 shrink-0 text-base-content/50"
-              />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
-          </li>
-        );
-      })}
+      {artifacts.map(({ label: artifactLabel, href, kind }) => (
+        <li key={href}>
+          <ExternalLink
+            kind="icon-button"
+            icon={ARTIFACT_KIND_ICONS[kind]}
+            href={href}
+          >
+            {artifactLabel}
+          </ExternalLink>
+        </li>
+      ))}
     </ul>
   </section>
 );

@@ -34,8 +34,10 @@ const SiteFooter = () => (
         {links.map(({ label, href, icon: Icon }) => {
           return (
             <ExternalLink key={label} kind="highlight" href={href}>
-              <Icon aria-hidden className="size-4" />
-              {label}
+              <div className="inline-flex items-center gap-2">
+                <Icon aria-hidden className="size-4" />
+                {label}
+              </div>
             </ExternalLink>
           );
         })}
