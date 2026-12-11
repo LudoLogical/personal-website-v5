@@ -11,9 +11,6 @@ import { twMerge } from "@/lib/twMerge";
 import { ARROWS, DOT_POSITIONS, LEVELS, TIPS } from "./content";
 
 const Home = () => {
-  // Shared by every `HoverOrTapAffordance` in the hero section
-  const affordanceLineClassName = "sm:border-t-3";
-
   // Applied to everything in the hero section except `DiagramAnimation`
   const fadeWhileDiagramActive =
     "transition-opacity duration-300 group-has-data-active/hero:opacity-15";
@@ -38,7 +35,7 @@ const Home = () => {
                 shape="circle"
                 fadeInOnTapOutside
                 className={twMerge("block", fadeWhileDiagramActive)}
-                affordanceClassName="sm:border-3 -inset-1.5 md:-inset-2 xl:-inset-3"
+                affordanceClassName="-inset-1.5 md:-inset-2"
               >
                 <Image
                   src="/avatar.png"
@@ -67,11 +64,7 @@ const Home = () => {
               </p>
               <div className="my-1 flex flex-col gap-2">
                 {/* `w-fit` so the underline doesn't fill the row */}
-                <HoverOrTapAffordance
-                  fadeInOnTapOutside
-                  className="w-fit"
-                  affordanceClassName={affordanceLineClassName}
-                >
+                <HoverOrTapAffordance fadeInOnTapOutside className="w-fit">
                   <DiagramAnimation
                     text='Daniel "Ludo" DeAnda.'
                     arrows={ARROWS}
@@ -90,7 +83,6 @@ const Home = () => {
                       fadeInOnTapInside={false}
                       fadeInOnTapOutside
                       inline
-                      affordanceClassName={affordanceLineClassName}
                     >
                       <CharCodeText text="Software Engineer" />
                     </HoverOrTapAffordance>
@@ -104,7 +96,6 @@ const Home = () => {
                       fadeInOnTapOutside
                       inline
                       className="z-20"
-                      affordanceClassName={affordanceLineClassName}
                     >
                       <IcebergExplainerText
                         text="Systems Thinker"
@@ -131,7 +122,6 @@ const Home = () => {
                       fadeInDelay={0.15 + 0.25 + 0.18 + 0.07}
                       fadeInOnTapOutside
                       inline
-                      affordanceClassName={affordanceLineClassName}
                     >
                       <ConnectingDotsText
                         text="Sense-Maker"

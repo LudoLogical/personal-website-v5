@@ -173,8 +173,8 @@ const HoverOrTapAffordance = ({
         className={twMerge(
           "pointer-events-none absolute border-dashed border-secondary transition-opacity",
           shape === "circle"
-            ? "-inset-1 rounded-full border-2"
-            : "inset-x-0 top-full border-t-2",
+            ? "-inset-1 rounded-full border-3"
+            : "inset-x-0 top-full border-t-3",
           affordanceClassName,
           active ? "opacity-0" : visited ? "opacity-50" : "opacity-100",
         )}
