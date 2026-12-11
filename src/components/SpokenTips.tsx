@@ -123,7 +123,7 @@ const SpokenTips = ({ tips, children }: SpokenTipsProps) => {
       </div>
       <div
         aria-hidden={!active}
-        className="pointer-events-none absolute chat-start top-1/2 left-full z-30 ml-4 chat w-50 origin-left -translate-y-1/2 scale-50 opacity-0 drop-shadow-lg transition-[opacity,scale] duration-200 ease-out group-data-speaking/speaker:scale-100 group-data-speaking/speaker:opacity-100 motion-reduce:scale-100 xxs:w-60 xs:w-72 sm:w-80"
+        className="pointer-events-none absolute chat-start top-1/2 left-full z-30 ml-4 chat w-50 origin-left -translate-y-1/2 scale-50 opacity-0 drop-shadow-xl transition-[opacity,scale] duration-200 ease-out group-data-speaking/speaker:scale-100 group-data-speaking/speaker:opacity-100 motion-reduce:scale-100 xxs:w-60 xs:w-72 sm:w-80"
         style={TAIL_MASK}
       >
         {/* daisyUI shifts the mask for its own tail (which is 13px square)
