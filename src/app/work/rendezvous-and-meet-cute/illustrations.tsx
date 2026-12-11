@@ -117,7 +117,10 @@ const HESITATIONS = [
 export const HesitationBubbles = () => (
   <ul className="flex flex-col items-center gap-3">
     {HESITATIONS.map(({ reason, quote }) => (
-      <li key={reason} className="chat-start mr-3 chat w-9/10">
+      <li
+        key={reason}
+        className="chat-start mr-3 chat w-9/10 first:pt-0 last:pb-0"
+      >
         <div className="chat-header mb-1">
           <span className="badge badge-soft badge-sm badge-primary">
             {reason}
