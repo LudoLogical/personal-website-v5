@@ -225,16 +225,8 @@ export const EXPERIENCES: Experience[] = [
     ],
     links: [
       {
-        label: "Final prototype",
-        href: "https://capstone-project-eight-pied.vercel.app",
-      },
-      {
-        label: "Source code",
-        href: "https://github.com/LudoLogical/capstone-project",
-      },
-      {
-        label: "Relevance formula",
-        href: "https://github.com/LudoLogical/capstone-project/blob/main/docs/RELEVANCE.md",
+        label: "Case Study: Vibrant Grants",
+        href: "/work/vibrant-grants",
       },
     ],
     skillIDs: [

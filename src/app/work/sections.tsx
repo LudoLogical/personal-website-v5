@@ -1,6 +1,8 @@
 import {
+  AppWindow,
   ArrowUpRight,
   CirclePlay,
+  CodeXml,
   FileText,
   Library,
   PenTool,
@@ -50,6 +52,8 @@ const ARTIFACT_KIND_ICONS: Record<ArtifactKind, LucideIcon> = {
   [ArtifactKind.Slides]: Presentation,
   [ArtifactKind.Video]: CirclePlay,
   [ArtifactKind.DesignFile]: PenTool,
+  [ArtifactKind.Prototype]: AppWindow,
+  [ArtifactKind.SourceCode]: CodeXml,
 };
 
 /**

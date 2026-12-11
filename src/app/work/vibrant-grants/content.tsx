@@ -645,4 +645,19 @@ export const ARTIFACTS: Artifact[] = [
     href: "https://drive.google.com/file/d/1vZlGnbEX9vZ7NJV_YbQAhxvJE7f0dshX/view?usp=sharing",
     kind: ArtifactKind.Video,
   },
+  {
+    label: "Final Prototype",
+    href: "https://capstone-project-eight-pied.vercel.app",
+    kind: ArtifactKind.Prototype,
+  },
+  {
+    label: "Source Code",
+    href: "https://github.com/LudoLogical/capstone-project",
+    kind: ArtifactKind.SourceCode,
+  },
+  {
+    label: "Relevance Formula Docs",
+    href: "https://github.com/LudoLogical/capstone-project/blob/main/docs/RELEVANCE.md",
+    kind: ArtifactKind.Document,
+  },
 ];

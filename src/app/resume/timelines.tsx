@@ -102,10 +102,7 @@ export const ExperienceEntry = ({
         {links.map(({ label, href }) => (
           <li key={href}>
             {href.startsWith("/") ? (
-              <Link
-                href={href}
-                className="btn gap-1.5 btn-soft text-sm btn-primary btn-sm"
-              >
+              <Link href={href} className="btn gap-1.5 btn-soft text-sm btn-sm">
                 <BookOpen aria-hidden className="size-4" />
                 {label}
               </Link>

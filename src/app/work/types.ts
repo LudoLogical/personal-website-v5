@@ -449,11 +449,13 @@ export enum ArtifactKind {
   Slides = "slides",
   Video = "video",
   DesignFile = "design-file",
+  Prototype = "prototype",
+  SourceCode = "source-code",
 }
 
 /**
- * A file produced during a project presented in a case study
- * (e.g., a report or a design file), to which the case study links.
+ * A file or resource produced during a project presented in a case study (e.g.,
+ * a report, a design file, or a prototype), to which the case study links.
  */
 export type Artifact = {
   /**
