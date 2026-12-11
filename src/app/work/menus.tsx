@@ -16,6 +16,13 @@ import type { Heading, SectionHeading } from "./types";
 const READING_THRESHOLD_OFFSET = 256;
 
 /**
+ * The distance, in pixels, from the bottom of the page within which
+ * a {@link TableOfContents} considers the page to be scrolled to the
+ * bottom (which absorbs fractional scroll offsets when zoomed).
+ */
+const SCROLL_BOTTOM_TOLERANCE = 2;
+
+/**
  * Lists the `id`s of the specified `heading`s
  * and all of their `subheadings`, in document order.
  * @param headings the {@link SectionHeading}s whose `id`s are to be listed
@@ -30,12 +37,15 @@ const getIDs = (headings: SectionHeading[]): string[] =>
 /**
  * Tracks which of the elements with the specified `id`s is currently
  * being read (defined as the last such element that appears above the
- * line defined by {@link READING_THRESHOLD_OFFSET}). Updates whenever
- * the page scrolls or the viewport is resized.
+ * line defined by {@link READING_THRESHOLD_OFFSET}, or the last element
+ * outright once the page is scrolled to the bottom, since elements near
+ * the bottom may never reach that line). Updates whenever the page
+ * scrolls or the viewport is resized.
  * @param ids the `id`s of the elements to be tracked, in document order
- * @returns the `id` of the element currently being read,
- *          or `null` if none of the elements' top edges
- *          have reached the {@link READING_THRESHOLD_OFFSET}.
+ * @returns the `id` of the element currently being read, or `null` if
+ *          the page isn't scrolled to the bottom and none of the
+ *          elements' top edges have reached the
+ *          {@link READING_THRESHOLD_OFFSET}.
  */
 const useCurrentSectionID = (ids: string[]): string | null => {
   const [currentSectionID, setCurrentSectionID] = useState<string | null>(null);
@@ -51,10 +61,15 @@ const useCurrentSectionID = (ids: string[]): string | null => {
 
     const handleScroll = () => {
       pendingFrameRequestID = 0;
-      const currentSection = sections.findLast(
-        (section) =>
-          section.getBoundingClientRect().top <= READING_THRESHOLD_OFFSET,
-      );
+      const isScrolledToBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - SCROLL_BOTTOM_TOLERANCE;
+      const currentSection = isScrolledToBottom
+        ? sections.at(-1)
+        : sections.findLast(
+            (section) =>
+              section.getBoundingClientRect().top <= READING_THRESHOLD_OFFSET,
+          );
       setCurrentSectionID(currentSection?.id ?? null);
     };
 
@@ -113,6 +128,13 @@ export type TableOfContentsProps = {
   headings: SectionHeading[];
 
   /**
+   * The {@link Heading} of a closing part of the case study that isn't one
+   * of the `headings` (e.g., links at the end of its last section), to be
+   * listed after them and set apart by a divider. Omitted if there is none.
+   */
+  closingHeading?: Heading;
+
+  /**
    * Classes for the container `<nav>` of this {@link TableOfContents}.
    */
   className?: string;
@@ -120,7 +142,8 @@ export type TableOfContentsProps = {
 
 /**
  * Renders links to the specified `headings`, each followed by
- * an indented list of links to its `subheadings` (if any).
+ * an indented list of links to its `subheadings` (if any), and
+ * then a divider and a link to the `closingHeading` (if any).
  *
  * The link to the section that the user is currently reading (i.e., the
  * last one whose top edge has scrolled close to the top of the viewport)
@@ -128,9 +151,13 @@ export type TableOfContentsProps = {
  */
 export const TableOfContents = ({
   headings,
+  closingHeading,
   className,
 }: TableOfContentsProps) => {
-  const currentSectionID = useCurrentSectionID(getIDs(headings));
+  const currentSectionID = useCurrentSectionID([
+    ...getIDs(headings),
+    ...(closingHeading ? [closingHeading.id] : []),
+  ]);
   return (
     <nav aria-label="Table of contents" className={className}>
       {/* `whitespace-normal` must be forced on sub-menus b/c
@@ -148,6 +175,14 @@ export const TableOfContents = ({
               </ul>
             ),
           ),
+        )}
+        {closingHeading && (
+          <>
+            {/* daisyUI draws an empty `menu` item as a divider; hidden b/c
+                a list may only contain list items, not separators */}
+            <li aria-hidden />
+            {renderItem(closingHeading, currentSectionID)}
+          </>
         )}
       </ul>
     </nav>

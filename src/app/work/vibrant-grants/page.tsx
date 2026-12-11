@@ -5,6 +5,7 @@ import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
   AdditionalActivities,
+  ArtifactStrip,
   CaseStudySummary,
   FeatureGroupShowcase,
   InsightHero,
@@ -14,6 +15,8 @@ import ExternalLink from "@/components/ExternalLink";
 import {
   ACCEPTANCE_TESTING_TESTIMONIALS,
   ADDITIONAL_RESEARCH_METHODS,
+  ARTIFACTS,
+  ARTIFACTS_HEADING,
   CLIENT,
   CLIENT_NON_PROFIT_PHOTOS,
   EXECUTIVE_DIRECTOR_TESTIMONIAL,
@@ -74,6 +77,7 @@ const VibrantGrants = () => (
       <div className="hidden pt-12 lg:block">
         <TableOfContents
           headings={Object.values(SECTION_HEADINGS)}
+          closingHeading={ARTIFACTS_HEADING}
           className="sticky top-[calc(var(--primary-nav-inset,0px)+(--spacing(12)))] transition-[top] duration-300 ease-out motion-reduce:transition-none"
         />
       </div>
@@ -281,6 +285,8 @@ const VibrantGrants = () => (
                 actually supporting and improving their communities.
               </strong>
             </Paragraph>
+
+            <ArtifactStrip artifacts={ARTIFACTS} heading={ARTIFACTS_HEADING} />
           </div>
         </Section>
       </div>

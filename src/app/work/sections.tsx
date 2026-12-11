@@ -1,3 +1,12 @@
+import {
+  ArrowUpRight,
+  CirclePlay,
+  FileText,
+  Library,
+  PenTool,
+  Presentation,
+  type LucideIcon,
+} from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import ExternalLink from "@/components/ExternalLink";
@@ -6,16 +15,18 @@ import Logo from "@/components/Logo";
 import { twMerge } from "@/lib/twMerge";
 import { ClientLogo, Eyebrow, Paragraph } from "./atoms";
 import { Figure, type Visual } from "./figures";
-import type {
-  AdditionalActivity,
-  Client,
-  Feature,
-  FeaturedActivity,
-  FeatureGroup,
-  Heading,
-  Insight,
-  SectionHeading,
-  TeamMember,
+import {
+  ArtifactKind,
+  type AdditionalActivity,
+  type Artifact,
+  type Client,
+  type Feature,
+  type FeaturedActivity,
+  type FeatureGroup,
+  type Heading,
+  type Insight,
+  type SectionHeading,
+  type TeamMember,
 } from "./types";
 
 /**
@@ -29,6 +40,17 @@ import type {
  * (e.g., a comma) in (at least) Chrome
  */
 const HYPHENATED_TOKEN = /([\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)+)/u;
+
+/**
+ * The icon that marks each link to an
+ * {@link Artifact}, by its {@link ArtifactKind}.
+ */
+const ARTIFACT_KIND_ICONS: Record<ArtifactKind, LucideIcon> = {
+  [ArtifactKind.Document]: FileText,
+  [ArtifactKind.Slides]: Presentation,
+  [ArtifactKind.Video]: CirclePlay,
+  [ArtifactKind.DesignFile]: PenTool,
+};
 
 /**
  * Renders the specified `text` such that every hyphenated
@@ -471,6 +493,68 @@ export const AdditionalActivities = ({
       ))}
     </ul>
   </div>
+);
+
+export type ArtifactStripProps = {
+  /**
+   * The {@link Artifact}s to be linked in this
+   * {@link ArtifactStrip}, in the order in which they are to appear.
+   */
+  artifacts: Artifact[];
+
+  /**
+   * The {@link Heading} that labels this {@link ArtifactStrip}, whose `id`
+   * lets the table of contents link to it (e.g., "Behind the Scenes").
+   */
+  heading: Heading;
+};
+
+/**
+ * Renders the specified `heading` as an eyebrow above a row of links to the
+ * specified {@link Artifact}s, in a strip tinted with the primary color. Each
+ * link is a small button marked with the icon of its {@link Artifact}'s
+ * {@link ArtifactKind} and opens in a new tab.
+ *
+ * Note: This component is meant to close out the copy of the last
+ * {@link Section} of a case study rather than to stand on its own.
+ */
+export const ArtifactStrip = ({
+  artifacts,
+  heading: { id, label },
+}: ArtifactStripProps) => (
+  // `aria-label` b/c `Eyebrow` takes no `id` for `aria-labelledby`
+  <section
+    id={id}
+    aria-label={label}
+    className="flex scroll-mt-28 flex-col gap-3 rounded-box border border-primary/20 bg-linear-to-r from-primary/10 to-base-200 p-4"
+  >
+    <Eyebrow as="h3" icon={Library} highlighted>
+      {label}
+    </Eyebrow>
+    <ul className="flex flex-wrap gap-2">
+      {artifacts.map(({ label: artifactLabel, href, kind }) => {
+        const Icon = ARTIFACT_KIND_ICONS[kind];
+        return (
+          <li key={href}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn gap-2 btn-soft btn-sm"
+            >
+              <Icon aria-hidden className="size-4 shrink-0 text-primary" />
+              {artifactLabel}
+              <ArrowUpRight
+                aria-hidden
+                className="size-3.5 shrink-0 text-base-content/50"
+              />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
 );
 
 export type InsightHeroProps = {

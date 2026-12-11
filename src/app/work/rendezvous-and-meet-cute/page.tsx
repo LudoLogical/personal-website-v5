@@ -5,6 +5,7 @@ import { TableOfContents } from "@/app/work/menus";
 import {
   ActivityAccordionItem,
   AdditionalActivities,
+  ArtifactStrip,
   CaseStudySummary,
   FeatureGroupShowcase,
   InsightHero,
@@ -12,6 +13,8 @@ import {
 } from "@/app/work/sections";
 import {
   ADDITIONAL_ACTIVITIES,
+  ARTIFACTS,
+  ARTIFACTS_HEADING,
   CLIENT,
   CONNECTION_STAIRCASE_CAPTION,
   DESIGN_PRINCIPLES,
@@ -79,6 +82,7 @@ const RendezvousAndMeetCute = () => (
       <div className="hidden pt-12 lg:block">
         <TableOfContents
           headings={Object.values(SECTION_HEADINGS)}
+          closingHeading={ARTIFACTS_HEADING}
           className="sticky top-[calc(var(--primary-nav-inset,0px)+(--spacing(12)))] transition-[top] duration-300 ease-out motion-reduce:transition-none"
         />
       </div>
@@ -239,6 +243,8 @@ const RendezvousAndMeetCute = () => (
                 &ldquo;I&apos;m on my way.&rdquo;
               </strong>
             </Paragraph>
+
+            <ArtifactStrip artifacts={ARTIFACTS} heading={ARTIFACTS_HEADING} />
           </div>
         </Section>
       </div>

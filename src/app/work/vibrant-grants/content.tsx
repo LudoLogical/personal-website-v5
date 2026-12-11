@@ -1,18 +1,21 @@
 import { Award, ChartColumn, HandCoins, Sprout } from "lucide-react";
 import { ClientLogo } from "@/app/work/atoms";
-import type {
-  AdditionalActivity,
-  Callout,
-  CardItem,
-  Client,
-  FeaturedActivity,
-  FeatureGroup,
-  Insight,
-  Picture,
-  Quote,
-  SectionHeading,
-  TeamMember,
-  Video,
+import {
+  ArtifactKind,
+  type AdditionalActivity,
+  type Artifact,
+  type Callout,
+  type CardItem,
+  type Client,
+  type FeaturedActivity,
+  type FeatureGroup,
+  type Heading,
+  type Insight,
+  type Picture,
+  type Quote,
+  type SectionHeading,
+  type TeamMember,
+  type Video,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
 import { NUM_GRANT_OPPORTUNITY_PAGES } from "./illustrations";
@@ -620,3 +623,26 @@ export const PARTIAL_FUNDING_CALLOUT: Callout = {
     </>
   ),
 };
+
+export const ARTIFACTS_HEADING: Heading = {
+  id: "artifacts",
+  label: "Behind the Scenes",
+};
+
+export const ARTIFACTS: Artifact[] = [
+  {
+    label: "Final Report",
+    href: "https://drive.google.com/file/d/1UVxNzxAdl2T6pmu-kuVHQAmY5hBDONXi/view?usp=sharing",
+    kind: ArtifactKind.Document,
+  },
+  {
+    label: "Final Presentation (Slides)",
+    href: "https://drive.google.com/file/d/17HemijgzuVmfemjm05bS7ZpfgORYylsc/view?usp=sharing",
+    kind: ArtifactKind.Slides,
+  },
+  {
+    label: "Final Presentation (Livestream)",
+    href: "https://drive.google.com/file/d/1vZlGnbEX9vZ7NJV_YbQAhxvJE7f0dshX/view?usp=sharing",
+    kind: ArtifactKind.Video,
+  },
+];

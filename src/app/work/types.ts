@@ -440,3 +440,34 @@ export type FeatureGroup = {
       features: Feature[];
     }
 );
+
+/**
+ * A kind of {@link Artifact}, which determines the icon beside its link.
+ */
+export enum ArtifactKind {
+  Document = "document",
+  Slides = "slides",
+  Video = "video",
+  DesignFile = "design-file",
+}
+
+/**
+ * A file produced during a project presented in a case study
+ * (e.g., a report or a design file), to which the case study links.
+ */
+export type Artifact = {
+  /**
+   * The name of this {@link Artifact}.
+   */
+  label: string;
+
+  /**
+   * The URL (or path in `public/`) at which this {@link Artifact} is hosted.
+   */
+  href: string;
+
+  /**
+   * The {@link ArtifactKind} of this {@link Artifact}.
+   */
+  kind: ArtifactKind;
+};

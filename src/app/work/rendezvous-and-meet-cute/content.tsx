@@ -1,16 +1,19 @@
 import { Compass, Info } from "lucide-react";
-import type {
-  AdditionalActivity,
-  Callout,
-  CardItem,
-  Client,
-  FeaturedActivity,
-  FeatureGroup,
-  Insight,
-  Picture,
-  Quote,
-  SectionHeading,
-  Video,
+import {
+  ArtifactKind,
+  type AdditionalActivity,
+  type Artifact,
+  type Callout,
+  type CardItem,
+  type Client,
+  type FeaturedActivity,
+  type FeatureGroup,
+  type Heading,
+  type Insight,
+  type Picture,
+  type Quote,
+  type SectionHeading,
+  type Video,
 } from "@/app/work/types";
 import ExternalLink from "@/components/ExternalLink";
 import { CapabilityTable } from "./illustrations";
@@ -628,4 +631,27 @@ export const INSTRUCTOR_TESTIMONIALS: Quote[] = [
     text: "[The project] overall was extremely well thought-through and beautifully executed.",
   },
   { text: "You should feel very proud of what you've produced here." },
+];
+
+export const ARTIFACTS_HEADING: Heading = {
+  id: "artifacts",
+  label: "Behind the Scenes",
+};
+
+export const ARTIFACTS: Artifact[] = [
+  {
+    label: "Design Brief (Original)",
+    href: "/case-studies/rendezvous-and-meet-cute/artifacts/original-design-brief.pdf",
+    kind: ArtifactKind.Document,
+  },
+  {
+    label: "Design Brief (My Reframing)",
+    href: "/case-studies/rendezvous-and-meet-cute/artifacts/reframed-design-brief.pdf",
+    kind: ArtifactKind.Document,
+  },
+  {
+    label: "Figma File",
+    href: "https://www.figma.com/design/aLgwZhLon6tuO9HCRjss5Q/project-002",
+    kind: ArtifactKind.DesignFile,
+  },
 ];
