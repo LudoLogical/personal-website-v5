@@ -417,7 +417,7 @@ export const CERTIFICATIONS: Recognition[] = [
       href: "https://www.ca.gov",
       logo: "/logos/california.png",
     },
-    date: "2023-06-06",
+    date: "2019-06-06",
   },
 ];
 
@@ -430,7 +430,7 @@ export const HONORS: Recognition[] = [
       logo: "/logos/homestead.png",
     },
     location: "Cupertino, California",
-    date: "2023-06-06",
+    date: "2019-06-06",
   },
   {
     title: "National Merit Scholar",
