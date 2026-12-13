@@ -29,7 +29,8 @@ export type CardItem = {
  * The classes that lay out a {@link CardsBody}
  * from `sm` up, by its number of columns.
  */
-const COLUMNS_CLASS_NAMES: Record<2 | 3, string> = {
+const COLUMNS_CLASS_NAMES: Record<1 | 2 | 3, string> = {
+  1: "",
   2: "sm:grid-cols-2",
   3: "sm:grid-cols-3",
 };
@@ -42,10 +43,10 @@ export type CardsBodyProps = {
   cards: CardItem[];
 
   /**
-   * The number of columns in which the `cards` are laid out from `sm` up.
-   * Omitted if they should be stacked in one column at every width.
+   * The number of columns in which the `cards` are laid out from `sm`
+   * up, below which they're stacked in one column. Defaults to 1.
    */
-  columns?: 2 | 3;
+  columns?: 1 | 2 | 3;
 
   /**
    * The level of the heading (`<h3>` or `<h4>`) that holds each card's
@@ -68,15 +69,13 @@ export type CardsBodyProps = {
  */
 const CardsBody = ({
   cards,
-  columns,
+  columns = 1,
   headingLevel = 3,
   tone = "normal",
 }: CardsBodyProps) => {
   const TitleElement = `h${headingLevel}` as const;
   return (
-    <ul
-      className={twMerge("grid gap-4", columns && COLUMNS_CLASS_NAMES[columns])}
-    >
+    <ul className={twMerge("grid gap-4", COLUMNS_CLASS_NAMES[columns])}>
       {cards.map(({ icon: Icon, title, body }) => (
         <li key={title}>
           {/* `h-full` so that every card in a row is as tall as the row */}

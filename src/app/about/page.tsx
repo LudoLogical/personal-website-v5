@@ -9,6 +9,7 @@ import Section from "@/components/Section";
 import WaveText from "@/components/WaveText";
 import {
   CONTACT_METHODS,
+  FEATURED_PRINCIPLE,
   PICTURES,
   PRINCIPLES,
   SECTION_HEADINGS,
@@ -63,15 +64,20 @@ const About = () => (
           </Paragraph>
         </div>
       </div>
-      <Image
-        src={PICTURES.portrait.src}
-        alt={PICTURES.portrait.alt}
-        width={PICTURES.portrait.width}
-        height={PICTURES.portrait.height}
-        sizes="(min-width: 640px) 224px, 160px"
-        preload
-        className="w-40 shrink-0 rounded-box sm:w-56"
-      />
+      {/* Clips the zoomed-in portrait below to a circle until `sm` */}
+      <div className="w-16 shrink-0 overflow-hidden rounded-full xs:w-24 sm:w-56 sm:rounded-box">
+        <Image
+          src={PICTURES.portrait.src}
+          alt={PICTURES.portrait.alt}
+          width={PICTURES.portrait.width}
+          height={PICTURES.portrait.height}
+          // Doubled until `sm` to account for `scale-200`
+          sizes="(min-width: 640px) 224px, (min-width: 512px) 192px, 128px"
+          preload
+          // `scale-200` then zooms into so only its middle 50% is visible
+          className="aspect-square w-full scale-130 object-cover object-[50%_-10%] sm:aspect-auto sm:scale-100"
+        />
+      </div>
     </header>
 
     <Section heading={SECTION_HEADINGS.origin}>
@@ -119,7 +125,10 @@ const About = () => (
             people and ideas. Here&apos;s how:
           </Paragraph>
         </div>
-        <Figure kind="cards" cards={PRINCIPLES} columns={2} />
+        <div className="flex flex-col gap-4">
+          <Figure kind="cards" cards={[FEATURED_PRINCIPLE]} columns={1} />
+          <Figure kind="cards" cards={PRINCIPLES} columns={3} />
+        </div>
       </div>
     </Section>
 
@@ -136,7 +145,7 @@ const About = () => (
         </Paragraph>
         <Figure
           kind="group"
-          captionStyle="label"
+          captionStyle="caption"
           visuals={[
             { kind: "picture", picture: PICTURES.dungeonsAndDragons },
             { kind: "picture", picture: PICTURES.novis },

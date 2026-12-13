@@ -20,7 +20,7 @@ export const PICTURES = {
     width: 3456,
     height: 3456,
     // TODO: Replace placeholder caption
-    caption: "Caption goes here",
+    caption: "Preparing to run a new D&D campaign in my old apartment",
   },
   novis: {
     src: "/about/novis-square.png",
@@ -28,24 +28,26 @@ export const PICTURES = {
     width: 1737,
     height: 1737,
     // TODO: Replace placeholder caption
-    caption: "Caption goes here",
+    caption:
+      "Novis, the a cappella group I was in at UTD, gathering to perform at convocation.",
   },
 } satisfies Record<string, Picture>;
 
 export const SECTION_HEADINGS = {
   origin: { id: "origin-story", label: "My origin story" },
-  approach: { id: "approach", label: "My approach" },
-  life: { id: "life", label: "My life" },
+  approach: { id: "approach", label: "How I approach design" },
+  life: { id: "life", label: "Outside of work" },
   testimonials: { id: "testimonials", label: "Testimonials" },
   chat: { id: "lets-chat", label: "Let's chat!" },
 } satisfies Record<string, SectionHeading>;
 
+export const FEATURED_PRINCIPLE: CardItem = {
+  icon: NotebookPen,
+  title: "Always show your work",
+  body: "Good design decisions are most effective when everyone understands the reasoning behind them. That way, engineers get the granular detail they need for implementation, decision makers get a clear picture of the business value, product owners get confirmation that the right user needs are being addressed, and users get products that are as approachable as possible.",
+};
+
 export const PRINCIPLES: CardItem[] = [
-  {
-    icon: NotebookPen,
-    title: "Always show your work",
-    body: "Good design decisions are most effective when everyone understands the reasoning behind them. That way, engineers get the granular detail they need for implementation, decision makers get a clear picture of the business value, product owners get confirmation that the right user needs are being addressed, and users get products that are as approachable as possible.",
-  },
   {
     icon: Boxes,
     title: "Build systems, not screens",
