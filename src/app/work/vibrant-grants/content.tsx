@@ -603,7 +603,7 @@ export const EXECUTIVE_DIRECTOR_TESTIMONIAL: Quote = {
     name: CLIENT_EXECUTIVE_DIRECTOR.name,
     href: CLIENT_EXECUTIVE_DIRECTOR.href,
     title: `Executive Director, ${CLIENT.name}`,
-    mark: <OrgLogo organization={CLIENT} />,
+    mark: <OrgLogo organization={CLIENT} small />,
   },
   featured: true,
 };

@@ -52,7 +52,7 @@ const TimelineItem = ({
 }: TimelineItemProps) => (
   <li data-extra={extra || undefined} className="[--timeline-row-start:0]">
     <div className="timeline-middle">
-      <OrgLogo organization={organization} className="size-10 sm:size-12" />
+      <OrgLogo organization={organization} small className="sm:size-12" />
     </div>
     <div className="timeline-end m-0 ms-4 self-start justify-self-stretch sm:ms-6">
       {children}

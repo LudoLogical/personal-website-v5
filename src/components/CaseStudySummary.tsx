@@ -254,7 +254,7 @@ const CaseStudySummary = ({
     {client && (
       <CaseStudySummaryItem
         label="Client"
-        logo={<OrgLogo organization={client} className="size-12" />}
+        logo={<OrgLogo organization={client} />}
         // Spacious like the TEAM label so that the logo, laid out on wide
         // viewports, aligns with the first portrait beside it
         spacious={!!team}

@@ -1,8 +1,11 @@
 import {
+  BadgeCheck,
   BookOpenText,
+  Briefcase,
   ChartNetwork,
   Database,
   FlaskConical,
+  GraduationCap,
   HandHelping,
   Network,
   PenTool,
@@ -11,8 +14,10 @@ import {
   ScanSearch,
   Server,
   Sparkles,
+  Trophy,
   Users,
   Workflow,
+  Wrench,
 } from "lucide-react";
 import { FaAws, FaJava } from "react-icons/fa6";
 import {
@@ -32,7 +37,8 @@ import {
 } from "react-icons/si";
 import ExternalLink from "@/components/ExternalLink";
 import type { Recognition } from "@/components/RecognitionList";
-import type { Skill } from "@/components/SkillChipGroup";
+import type { Skill } from "@/components/SkillChip";
+import type { SectionHeading } from "@/components/TableOfContents";
 import type { Education, Experience } from "@/components/Timeline";
 
 // Not annotated as `Record<string, Skill>`, which would let a mistyped key
@@ -398,3 +404,15 @@ export const HONORS: Recognition[] = [
     date: "2019-02",
   },
 ];
+
+export const SECTION_HEADINGS = {
+  experience: { id: "experience", label: "Experience", icon: Briefcase },
+  education: { id: "education", label: "Education", icon: GraduationCap },
+  skills: { id: "skills", label: "Skills", icon: Wrench },
+  certifications: {
+    id: "certifications",
+    label: "Certifications",
+    icon: BadgeCheck,
+  },
+  honors: { id: "honors", label: "Honors", icon: Trophy },
+} satisfies Record<string, SectionHeading>;

@@ -10,8 +10,13 @@ export type OrgLogoProps = {
   organization: Organization;
 
   /**
+   * `true` if this {@link OrgLogo} should be rendered at 40px (`size-10`)
+   * rather than 48px (`size-12`), `false` otherwise (and by default).
+   */
+  small?: boolean;
+
+  /**
    * Classes for the container `<span>` of this {@link OrgLogo}.
-   * Used to set its size, which defaults to 40px (`size-10`).
    */
   className?: string;
 };
@@ -21,11 +26,16 @@ export type OrgLogoProps = {
  * {@link Organization} in a squircle. Hidden from ATs because the name
  * of the {@link Organization} should always be displayed alongside it.
  */
-const OrgLogo = ({ organization: { name, logo }, className }: OrgLogoProps) => (
+const OrgLogo = ({
+  organization: { name, logo },
+  small = false,
+  className,
+}: OrgLogoProps) => (
   <span
     aria-hidden
     className={twMerge(
-      "mask grid size-10 shrink-0 place-items-center bg-base-content/10 mask-squircle",
+      "mask grid size-12 shrink-0 place-items-center bg-base-content/10 mask-squircle",
+      small && "size-10",
       className,
     )}
   >

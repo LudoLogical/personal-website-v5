@@ -55,7 +55,7 @@ const RendezvousAndMeetCute = () => (
   <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-36 pb-12">
     <header className="flex flex-col gap-12 pt-4 pb-12">
       <div>
-        <Eyebrow highlighted large className="mb-3">
+        <Eyebrow highlighted large>
           Case Study
         </Eyebrow>
         <h1 className="text-3xl leading-tight font-bold text-balance xs:text-4xl sm:text-5xl">

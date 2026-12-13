@@ -1,5 +1,6 @@
 "use client";
 
+import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { default as Section } from "@/components/Section";
 import type { default as Subsection } from "@/components/Subsection";
@@ -30,6 +31,16 @@ export type SectionHeading = Heading & {
    * {@link SectionHeading}, if any.
    */
   subheadings?: Heading[];
+
+  /**
+   * The icon to be displayed before the `label` of this {@link SectionHeading}
+   * in the secondary color, in which case the `label` is displayed in the base
+   * color instead of the primary color. Omitted if no icon should be displayed.
+   * Note: A {@link SectionHeading} with an `icon` can't be passed to a
+   * {@link TableOfContents} from a server component, since the `icon`
+   * (a component) can't be serialized.
+   */
+  icon?: LucideIcon;
 };
 
 /**

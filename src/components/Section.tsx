@@ -1,4 +1,3 @@
-import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { default as PrimaryNav } from "@/components/PrimaryNav";
 import type { default as Subsection } from "@/components/Subsection";
@@ -10,13 +9,6 @@ export type SectionProps = {
    * The {@link SectionHeading} that labels this {@link Section}.
    */
   heading: SectionHeading;
-
-  /**
-   * The icon to be displayed before the label of the `heading` in the
-   * secondary color, in which case the label is displayed in the base
-   * color instead of the primary color. Omitted if no icon should be displayed.
-   */
-  icon?: LucideIcon;
 
   /**
    * `true` if, on wide viewports, the (smaller) `heading` of this
@@ -35,12 +27,11 @@ export type SectionProps = {
 
 /**
  * Renders a top-level section of a page, labeled by the specified
- * {@link SectionHeading} in the primary color or, if an `icon` is
- * specified, by the `icon` (in the secondary color) and the label.
+ * {@link SectionHeading} in the primary color or, if it has an `icon`,
+ * by said `icon` (in the secondary color) and its label.
  */
 const Section = ({
-  heading: { id, label },
-  icon: Icon,
+  heading: { id, label, icon: Icon },
   sidebar = false,
   children,
 }: SectionProps) => (

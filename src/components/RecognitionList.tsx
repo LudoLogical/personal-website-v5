@@ -50,7 +50,7 @@ const RecognitionList = ({ recognitions }: RecognitionListProps) => (
   <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
     {recognitions.map(({ title, href, organization, location, date }) => (
       <li key={title} className="flex gap-4">
-        <OrgLogo organization={organization} />
+        <OrgLogo organization={organization} small />
         <div className="flex min-w-0 flex-col gap-0.5 text-sm text-base-content/70">
           <h3 className="text-base leading-snug font-bold text-base-content">
             {href ? (

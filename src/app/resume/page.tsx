@@ -1,11 +1,4 @@
-import {
-  BadgeCheck,
-  Briefcase,
-  Download,
-  GraduationCap,
-  Trophy,
-  Wrench,
-} from "lucide-react";
+import { Download } from "lucide-react";
 import type { Metadata } from "next";
 import Eyebrow from "@/components/Eyebrow";
 import LabeledExpandable from "@/components/LabeledExpandable";
@@ -22,6 +15,7 @@ import {
   EDUCATIONS,
   EXPERIENCES,
   HONORS,
+  SECTION_HEADINGS,
   SKILL_GROUPS,
 } from "./content";
 
@@ -48,7 +42,7 @@ const Resume = () => {
     <main className="mx-auto w-full max-w-5xl flex-1 px-6 pt-36 pb-12">
       <header className="flex flex-col items-start gap-8 pt-4 pb-12 md:flex-row md:items-end md:justify-between">
         <div>
-          <Eyebrow highlighted large className="mb-3">
+          <Eyebrow highlighted large>
             Resume
           </Eyebrow>
           <h1 className="text-3xl leading-tight font-bold xs:text-4xl sm:text-5xl">
@@ -71,11 +65,7 @@ const Resume = () => {
         </a>
       </header>
 
-      <Section
-        heading={{ id: "experience", label: "Experience" }}
-        icon={Briefcase}
-        sidebar
-      >
+      <Section heading={SECTION_HEADINGS.experience} sidebar>
         <LabeledExpandable
           numExtras={numExtraExperiences}
           singleItemName="role"
@@ -98,11 +88,7 @@ const Resume = () => {
         </LabeledExpandable>
       </Section>
 
-      <Section
-        heading={{ id: "education", label: "Education" }}
-        icon={GraduationCap}
-        sidebar
-      >
+      <Section heading={SECTION_HEADINGS.education} sidebar>
         <Timeline>
           {EDUCATIONS.map((entry, i) => (
             <TimelineItem
@@ -116,11 +102,7 @@ const Resume = () => {
         </Timeline>
       </Section>
 
-      <Section
-        heading={{ id: "skills", label: "Skills" }}
-        icon={Wrench}
-        sidebar
-      >
+      <Section heading={SECTION_HEADINGS.skills} sidebar>
         <LabeledExpandable
           numExtras={numExtraSkills}
           singleItemName="skill"
@@ -135,19 +117,11 @@ const Resume = () => {
         </LabeledExpandable>
       </Section>
 
-      <Section
-        heading={{ id: "certifications", label: "Certifications" }}
-        icon={BadgeCheck}
-        sidebar
-      >
+      <Section heading={SECTION_HEADINGS.certifications} sidebar>
         <RecognitionList recognitions={CERTIFICATIONS} />
       </Section>
 
-      <Section
-        heading={{ id: "honors", label: "Honors" }}
-        icon={Trophy}
-        sidebar
-      >
+      <Section heading={SECTION_HEADINGS.honors} sidebar>
         <RecognitionList recognitions={HONORS} />
       </Section>
     </main>

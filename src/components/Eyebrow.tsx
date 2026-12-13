@@ -26,8 +26,8 @@ export type EyebrowProps = {
 
   /**
    * `true` if the text of this {@link Eyebrow} should be rendered in
-   * `text-sm` (e.g., for a page's kicker) rather than `text-xs`,
-   * `false` otherwise (and by default).
+   * `text-sm` (e.g., for a page's kicker) rather than `text-xs` and
+   * followed by a bottom margin, `false` otherwise (and by default).
    */
   large?: boolean;
 
@@ -59,7 +59,7 @@ const Eyebrow = ({
   <RootElement
     className={twMerge(
       "text-xs font-bold tracking-widest text-base-content/50 uppercase",
-      large && "text-sm",
+      large && "mb-3 text-sm",
       RootElement === "span" && "block",
       // `flex` only with an icon, since `text-box-trim`
       // has no effect on flex containers
