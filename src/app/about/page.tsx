@@ -9,6 +9,7 @@ import Section from "@/components/Section";
 import WaveText from "@/components/WaveText";
 import {
   CONTACT_METHODS,
+  EDUTAINMENT_SCREENSHOTS,
   FEATURED_PRINCIPLE,
   PICTURES,
   PRINCIPLES,
@@ -81,7 +82,7 @@ const About = () => (
     </header>
 
     <Section heading={SECTION_HEADINGS.origin}>
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-8">
         <Paragraph>
           If you&apos;re like most people, you&apos;re probably curious about my
           nickname. &ldquo;Ludo&rdquo; is Latin for &ldquo;I play,&rdquo; and
@@ -92,6 +93,12 @@ const About = () => (
           to my touch. Inspired by play, I not only learned how to use
           computers, but also how powerful they are.
         </Paragraph>
+        <Figure
+          kind="carousel"
+          pictures={EDUTAINMENT_SCREENSHOTS}
+          aspectRatio={4 / 3}
+          itemName="screenshot"
+        />
         <Paragraph>
           For many others in my life, though, computers were more like a
           minefield than a playground. By the time I was 14, I&apos;d taught

@@ -15,7 +15,7 @@ export const PICTURES = {
     height: 4608,
   },
   dungeonsAndDragons: {
-    src: "/about/dungeons-and-dragons-square.jpg",
+    src: "/about/life/dungeons-and-dragons.jpg",
     alt: "Ludo smiling beside a table set up for a tabletop roleplaying game, with open rulebooks, a game master's screen, and a bag of dice.",
     width: 3456,
     height: 3456,
@@ -23,7 +23,7 @@ export const PICTURES = {
     caption: "Preparing to run a new D&D campaign in my old apartment",
   },
   novis: {
-    src: "/about/novis-square.png",
+    src: "/about/life/novis.png",
     alt: 'Nine people, most wearing matching blue "Novis" T-shirts and face masks, posing for a group selfie in an arena.',
     width: 1737,
     height: 1737,
@@ -32,6 +32,67 @@ export const PICTURES = {
       "Novis, the a cappella group I was in at UTD, gathering to perform at convocation.",
   },
 } satisfies Record<string, Picture>;
+
+// TODO: Review the alt text that Claude drafted for each screenshot
+// TODO: Replace placeholder captions
+// General order: most -> least interesting
+export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
+  {
+    src: "/about/video-games/treasure-galaxy.jpg",
+    alt: 'A cartoon astronaut seated at a control console on a floating rock in outer space, with a satellite, a comet, and a ringed planet nearby, above a control panel with gauges labeled "Sunbeams," "Digits," and "Crystals."',
+    width: 640,
+    height: 480,
+    caption: (
+      <>
+        <em>Treasure Galaxy!</em> (1994)
+      </>
+    ),
+  },
+  {
+    src: "/about/video-games/bookworm-adventures-deluxe.png",
+    alt: 'A green bookworm wearing glasses facing a ghostly Shade in an underworld lair after spelling "GAME" from a grid of letter tiles.',
+    width: 1450,
+    height: 1079,
+    caption: (
+      <>
+        <em>Bookworm Adventures Deluxe</em> (2006)
+      </>
+    ),
+  },
+  {
+    src: "/about/video-games/putt-putt-saves-the-zoo.jpg",
+    alt: "A purple cartoon car driving along a dirt path past a watering hole with zebras and antelope, seen over a dashboard that holds a dog and other collected items.",
+    width: 640,
+    height: 480,
+    caption: (
+      <>
+        <em>Putt-Putt Saves the Zoo</em> (1995)
+      </>
+    ),
+  },
+  {
+    src: "/about/video-games/freddi-fish-and-the-case-of-the-missing-kelp-seeds.png",
+    alt: "A yellow cartoon fish holding a seashell, swimming through a dark underwater cave beside a small green fish, above a row of bubbles that hold collected items.",
+    width: 640,
+    height: 480,
+    caption: (
+      <>
+        <em>Freddi Fish and the Case of the Missing Kelp Seeds</em> (1994)
+      </>
+    ),
+  },
+  {
+    src: "/about/video-games/reader-rabbit-first-grade-capers-on-cloud-nine.jpg",
+    alt: 'A rabbit and a lion standing beside a pinball-like word game, in which a ball drops through pegs toward the answers "four," "six," and "five" to complete the sentence "An ant has ___ legs."',
+    width: 559,
+    height: 419,
+    caption: (
+      <>
+        <em>Reader Rabbit 1st Grade: Capers on Cloud Nine!</em> (2001)
+      </>
+    ),
+  },
+];
 
 export const SECTION_HEADINGS = {
   origin: { id: "origin-story", label: "My origin story" },
