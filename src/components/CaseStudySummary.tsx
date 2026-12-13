@@ -226,7 +226,7 @@ const CaseStudySummary = ({
             >
               <div className="avatar">
                 <div className="mask size-12 mask-squircle">
-                  <Image src={portrait} alt="" width={48} height={48} />
+                  <Image src={portrait} alt="" width={128} height={128} />
                 </div>
               </div>
               <div className="flex min-w-0 flex-col gap-0.5">

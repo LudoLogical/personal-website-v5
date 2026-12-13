@@ -33,8 +33,8 @@ const OrgLogo = ({ organization: { name, logo }, className }: OrgLogoProps) => (
       <Image
         src={logo}
         alt=""
-        width={48}
-        height={48}
+        width={256}
+        height={256}
         className="size-full object-cover"
       />
     ) : (
