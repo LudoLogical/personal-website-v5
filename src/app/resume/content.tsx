@@ -31,130 +31,70 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import ExternalLink from "@/components/ExternalLink";
-import type { Education, Experience, Recognition, Skill } from "./types";
+import type { Recognition } from "@/components/RecognitionList";
+import type { Skill } from "@/components/SkillChipGroup";
+import type { Education, Experience } from "@/components/Timeline";
 
-const SKILLS_BY_ID = {
-  // Engineering
-  react: {
-    name: "React",
-    icon: SiReact,
-    group: "Engineering",
-    featured: true,
-    highlighted: true,
-  },
-  nextjs: {
-    name: "Next.js",
-    icon: SiNextdotjs,
-    group: "Engineering",
-    featured: true,
-  },
-  typescript: {
-    name: "TypeScript",
-    icon: SiTypescript,
-    group: "Engineering",
-    featured: true,
-  },
-  javascript: {
-    name: "JavaScript",
-    icon: SiJavascript,
-    group: "Engineering",
-    featured: true,
-  },
-  java: { name: "Java", icon: FaJava, group: "Engineering", featured: true },
-  python: {
-    name: "Python",
-    icon: SiPython,
-    group: "Engineering",
-    featured: true,
-  },
-  angularjs: { name: "Angular.js", icon: SiAngular, group: "Engineering" },
-  restAPIs: { name: "REST APIs", icon: Server, group: "Engineering" },
-  automatedTesting: {
-    name: "Automated Testing",
-    icon: FlaskConical,
-    group: "Engineering",
-  },
-  dataModeling: { name: "Data Modeling", icon: Database, group: "Engineering" },
-  networkAnalysis: {
-    name: "Network Analysis",
-    icon: ChartNetwork,
-    group: "Engineering",
-  },
-  html: { name: "HTML", icon: SiHtml5, group: "Engineering" },
-  css: { name: "CSS", icon: SiCss, group: "Engineering" },
+// Not annotated as `Record<string, Skill>`, which would let a mistyped key
+// in `EXPERIENCES` (e.g., `ENGINEERING.recat`) compile
+const ENGINEERING = {
+  react: { name: "React", icon: SiReact, featured: true, highlighted: true },
+  nextjs: { name: "Next.js", icon: SiNextdotjs, featured: true },
+  typescript: { name: "TypeScript", icon: SiTypescript, featured: true },
+  javascript: { name: "JavaScript", icon: SiJavascript, featured: true },
+  java: { name: "Java", icon: FaJava, featured: true },
+  python: { name: "Python", icon: SiPython, featured: true },
+  angularjs: { name: "Angular.js", icon: SiAngular },
+  restAPIs: { name: "REST APIs", icon: Server },
+  automatedTesting: { name: "Automated Testing", icon: FlaskConical },
+  dataModeling: { name: "Data Modeling", icon: Database },
+  networkAnalysis: { name: "Network Analysis", icon: ChartNetwork },
+  html: { name: "HTML", icon: SiHtml5 },
+  css: { name: "CSS", icon: SiCss },
+} satisfies Record<string, Skill>;
 
-  // Tools
-  figma: {
-    name: "Figma",
-    icon: SiFigma,
-    group: "Tools",
-    featured: true,
-    highlighted: true,
-  },
-  notion: { name: "Notion", icon: SiNotion, group: "Tools", featured: true },
-  github: { name: "GitHub", icon: SiGithub, group: "Tools", featured: true },
-  jira: { name: "Jira", icon: SiJira, group: "Tools", featured: true },
-  claudeCode: { name: "Claude Code", icon: SiClaude, group: "Tools" },
-  aws: { name: "AWS", icon: FaAws, group: "Tools" },
+const TOOLS = {
+  figma: { name: "Figma", icon: SiFigma, featured: true, highlighted: true },
+  notion: { name: "Notion", icon: SiNotion, featured: true },
+  github: { name: "GitHub", icon: SiGithub, featured: true },
+  jira: { name: "Jira", icon: SiJira, featured: true },
+  claudeCode: { name: "Claude Code", icon: SiClaude },
+  aws: { name: "AWS", icon: FaAws },
+} satisfies Record<string, Skill>;
 
-  // Practices
+const PRACTICES = {
   informationArchitecture: {
     name: "Information Architecture",
     icon: Network,
-    group: "Practices",
     featured: true,
     highlighted: true,
   },
-  diagramming: {
-    name: "Diagramming",
-    icon: Workflow,
-    group: "Practices",
-    featured: true,
-  },
-  documentation: {
-    name: "Documentation",
-    icon: BookOpenText,
-    group: "Practices",
-    featured: true,
-  },
-  problemSolving: {
-    name: "Problem Solving",
-    icon: Puzzle,
-    group: "Practices",
-    featured: true,
-  },
-  mentorship: {
-    name: "Mentorship",
-    icon: HandHelping,
-    group: "Practices",
-    featured: true,
-  },
-  teamLeadership: { name: "Team Leadership", icon: Users, group: "Practices" },
-  publicSpeaking: {
-    name: "Public Speaking",
-    icon: Presentation,
-    group: "Practices",
-  },
+  diagramming: { name: "Diagramming", icon: Workflow, featured: true },
+  documentation: { name: "Documentation", icon: BookOpenText, featured: true },
+  problemSolving: { name: "Problem Solving", icon: Puzzle, featured: true },
+  mentorship: { name: "Mentorship", icon: HandHelping, featured: true },
+  teamLeadership: { name: "Team Leadership", icon: Users },
+  publicSpeaking: { name: "Public Speaking", icon: Presentation },
+} satisfies Record<string, Skill>;
 
-  // Design
+const DESIGN = {
   aiInteractionDesign: {
     name: "AI Interaction Design",
     icon: Sparkles,
-    group: "Design",
     featured: true,
     highlighted: true,
   },
-  uiUxDesign: { name: "UI/UX Design", icon: PenTool, group: "Design" },
-  userResearch: { name: "User Research", icon: ScanSearch, group: "Design" },
+  uiUxDesign: { name: "UI/UX Design", icon: PenTool },
+  userResearch: { name: "User Research", icon: ScanSearch },
 } satisfies Record<string, Skill>;
-// Not `const skillsByID: Record<string, Skill>` because, unlike this approach,
-// that would cause `keyof typeof skillsByID` below to just be `string` instead
-// of the desired union of all the IDs
 
-export type SkillID = keyof typeof SKILLS_BY_ID;
-
-// Export the full `Record` *after* the new type annotation
-export const SKILLS: Record<SkillID, Skill> = SKILLS_BY_ID;
+// Listed in order of appearance
+export const SKILL_GROUPS: Record<string, Skill[]> = {
+  Engineering: Object.values(ENGINEERING),
+  Tools: Object.values(TOOLS),
+  Practices: Object.values(PRACTICES),
+  Design: Object.values(DESIGN),
+};
 
 export const EXPERIENCES: Experience[] = [
   {
@@ -188,13 +128,13 @@ export const EXPERIENCES: Experience[] = [
       "Assisted interns with 100s of novel software engineering challenges by teaching them relevant skills",
     ],
     links: [{ label: "CodeDay Labs", href: "https://labs.codeday.org" }],
-    skillIDs: [
-      "teamLeadership",
-      "mentorship",
-      "publicSpeaking",
-      "informationArchitecture",
-      "problemSolving",
-      "github",
+    skills: [
+      PRACTICES.teamLeadership,
+      PRACTICES.mentorship,
+      PRACTICES.publicSpeaking,
+      PRACTICES.informationArchitecture,
+      PRACTICES.problemSolving,
+      TOOLS.github,
     ],
     featured: true,
   },
@@ -229,15 +169,15 @@ export const EXPERIENCES: Experience[] = [
         href: "/work/vibrant-grants",
       },
     ],
-    skillIDs: [
-      "aiInteractionDesign",
-      "react",
-      "nextjs",
-      "typescript",
-      "dataModeling",
-      "claudeCode",
-      "userResearch",
-      "uiUxDesign",
+    skills: [
+      DESIGN.aiInteractionDesign,
+      ENGINEERING.react,
+      ENGINEERING.nextjs,
+      ENGINEERING.typescript,
+      ENGINEERING.dataModeling,
+      TOOLS.claudeCode,
+      DESIGN.userResearch,
+      DESIGN.uiUxDesign,
     ],
     featured: true,
   },
@@ -265,7 +205,13 @@ export const EXPERIENCES: Experience[] = [
         href: "https://github.com/UTDNebula/platform",
       },
     ],
-    skillIDs: ["react", "nextjs", "typescript", "uiUxDesign", "github"],
+    skills: [
+      ENGINEERING.react,
+      ENGINEERING.nextjs,
+      ENGINEERING.typescript,
+      DESIGN.uiUxDesign,
+      TOOLS.github,
+    ],
     featured: true,
   },
   {
@@ -285,7 +231,12 @@ export const EXPERIENCES: Experience[] = [
       "Reduced technical debt by investigating issues with several existing integration tests and presenting findings",
       "Improved internal documentation by correcting outdated information and creating new diagrams and resources",
     ],
-    skillIDs: ["restAPIs", "automatedTesting", "documentation", "diagramming"],
+    skills: [
+      ENGINEERING.restAPIs,
+      ENGINEERING.automatedTesting,
+      PRACTICES.documentation,
+      PRACTICES.diagramming,
+    ],
     featured: true,
   },
   {
@@ -303,7 +254,12 @@ export const EXPERIENCES: Experience[] = [
       "Fixed a bug in a software-as-a-service (SaaS) web application that caused phone numbers to be displayed incorrectly",
       "Migrated a complex Single-Page Application (SPA) from Angular.js to React and added dozens of unit tests",
     ],
-    skillIDs: ["react", "angularjs", "javascript", "automatedTesting"],
+    skills: [
+      ENGINEERING.react,
+      ENGINEERING.angularjs,
+      ENGINEERING.javascript,
+      ENGINEERING.automatedTesting,
+    ],
     featured: true,
   },
   {
@@ -327,7 +283,7 @@ export const EXPERIENCES: Experience[] = [
         href: "https://www.alphaxiv.org/abs/2104.01261",
       },
     ],
-    skillIDs: ["networkAnalysis"],
+    skills: [ENGINEERING.networkAnalysis],
   },
   {
     role: "Early Website Designer",
@@ -349,7 +305,7 @@ export const EXPERIENCES: Experience[] = [
       },
       { label: "Source code", href: "https://github.com/anke-hao/PeopleSV" },
     ],
-    skillIDs: ["html", "css", "uiUxDesign"],
+    skills: [ENGINEERING.html, ENGINEERING.css, DESIGN.uiUxDesign],
   },
 ];
 

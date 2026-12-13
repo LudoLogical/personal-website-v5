@@ -17,6 +17,6 @@ Imports between `content.tsx` and `illustrations.tsx` run one way. `content.tsx`
 
 - Annotate content constants with their item type when one exists (`EXPERIENCES: Experience[]`), and list each object's keys in the type's declared order.
 - Author data in units that are easy to tune, and convert it in code (`DOT_POSITIONS` divides grid values by 48).
-- Group entries in a list under short `//` headings (`// Engineering`, `// Absurd (real world)`), and state the order above the list (`// General order: highest -> lowest, leftmost -> rightmost`).
+- Group entries in a list under short `//` headings (`// Genuine (video games)`, `// Absurd (real world)`), and state the order above the list (`// General order: highest -> lowest, leftmost -> rightmost`).
 - Dates are `YYYY-MM` or `YYYY-MM-DD` strings, rendered in `<time dateTime>`.
 - JSX text escapes typographic apostrophes and quotes (’ “ ”) as entities (`&apos;`, `&ldquo;`, `&rdquo;`).

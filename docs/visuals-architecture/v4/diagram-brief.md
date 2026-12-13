@@ -1,6 +1,6 @@
 # Brief: Architecture diagram of case study visuals (v4)
 
-> **Note:** On 2026-12-12, a refactoring overhaul moved everything that this document places in `src/app/work/` to `src/components/`, `src/hooks/`, and `src/utils/`, and merged `FloatingPlaybackButton` and `FloatingExpandButton` into `FloatingButton`. This document still names the old files.
+> **Note:** On 2026-12-12, a refactoring overhaul moved everything that this document places in `src/app/work/` to `src/components/`, `src/hooks/`, and `src/utils/`, and merged `FloatingPlaybackButton` and `FloatingExpandButton` into `FloatingButton`. This document still names the old files. On 2026-12-13, the resume refactoring overhaul merged `ClientLogo` into `OrgLogo`.
 
 ## What to make
 

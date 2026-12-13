@@ -3,7 +3,6 @@ import type { FeaturedActivity } from "@/components/ActivityAccordionItem";
 import type { AdditionalActivity } from "@/components/AdditionalActivities";
 import { ArtifactKind, type Artifact } from "@/components/ArtifactStrip";
 import type { Client, TeamMember } from "@/components/CaseStudySummary";
-import ClientLogo from "@/components/ClientLogo";
 import ExternalLink from "@/components/ExternalLink";
 import type { FeatureGroup } from "@/components/FeatureGroupShowcase";
 import type {
@@ -14,6 +13,7 @@ import type {
   Video,
 } from "@/components/Figure";
 import type { Insight } from "@/components/InsightHero";
+import OrgLogo from "@/components/OrgLogo";
 import type { Heading, SectionHeading } from "@/components/TableOfContents";
 import { NUM_GRANT_OPPORTUNITY_PAGES } from "./illustrations";
 
@@ -95,8 +95,8 @@ export const TIMELINE = { start: "2026-01", end: "2026-07" };
 
 export const CLIENT: Client = {
   name: "New Sun Rising",
-  logo: "/logos/nsr.png",
   href: "https://www.newsunrising.org",
+  logo: "/logos/nsr.png",
 };
 
 export const CLIENT_EXECUTIVE_DIRECTOR = {
@@ -603,7 +603,7 @@ export const EXECUTIVE_DIRECTOR_TESTIMONIAL: Quote = {
     name: CLIENT_EXECUTIVE_DIRECTOR.name,
     href: CLIENT_EXECUTIVE_DIRECTOR.href,
     title: `Executive Director, ${CLIENT.name}`,
-    mark: <ClientLogo client={CLIENT} />,
+    mark: <OrgLogo organization={CLIENT} />,
   },
   featured: true,
 };

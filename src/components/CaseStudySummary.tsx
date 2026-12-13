@@ -1,11 +1,11 @@
-import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import ClientLogo from "@/components/ClientLogo";
+import DateRange from "@/components/DateRange";
 import ExternalLink from "@/components/ExternalLink";
 import Eyebrow from "@/components/Eyebrow";
-import InfoDialog from "@/components/InfoDialog";
-import Paragraph from "@/components/Paragraph";
+import type { default as InfoDialog } from "@/components/InfoDialog";
+import OrgLogo from "@/components/OrgLogo";
+import OrgName, { type Organization } from "@/components/OrgName";
 import { twMerge } from "@/lib/twMerge";
 
 /**
@@ -34,56 +34,18 @@ export type TeamMember = {
 };
 
 /**
- * An organization for which a product presented in a case study was created.
+ * An {@link Organization} for which a product presented in a case study
+ * was created. Unlike other {@link Organization}s, it must have a `logo`
+ * and either an `href` or a `note`.
  */
-export type Client = {
+export type Client = Organization & {
   /**
-   * The name of this {@link Client}.
-   */
-  name: string;
-
-  /**
-   * The path (in `public/`) to the logo for this {@link Client}. Expected
-   * to be a square image with a filled (i.e., not transparent) background.
+   * The path (in `public/logos/`) to the logo for this {@link Client}.
+   * Expected to be a square image with a filled (i.e., not transparent)
+   * background.
    */
   logo: string;
-} & (
-  | {
-      /**
-       * The website for this {@link Client}, to which its name links.
-       * Omitted iff the `note` is specified instead.
-       */
-      href: string;
-
-      note?: never; // inherits doc comment from other branch
-    }
-  | {
-      href?: never; // inherits doc comment from other branch
-
-      /**
-       * A note about this {@link Client} (e.g., a disclaimer) to be shown in
-       * an {@link InfoDialog} that opens when its name is clicked (or tapped).
-       * Omitted iff the `href` is specified instead.
-       */
-      note: {
-        /**
-         * The label that introduces this note (e.g., "Disclaimer").
-         */
-        heading: string;
-
-        /**
-         * The icon to be displayed before the `heading`.
-         * Omitted if no icon should be displayed.
-         */
-        icon?: LucideIcon;
-
-        /**
-         * The body of this note, which must be phrasing content.
-         */
-        body: ReactNode;
-      };
-    }
-);
+} & ({ href: string } | { note: NonNullable<Organization["note"]> });
 
 /**
  * Renders a single, labeled item in a {@link CaseStudySummary}. Any `logo`
@@ -222,12 +184,13 @@ export type CaseStudySummaryProps = (
  * and its logo appears beside both its label and its name. On wide viewports,
  * a `team` appears in its own column to the left of the other information
  * (where the {@link Client} logo instead appears below its label, in line
- * with the first portrait in the `team`), and in its absence, all of the information appears in a single row, with any
- * leftover space distributed evenly between items. On medium-width viewports,
- * the information other than a `team` instead fills two content-sized columns
- * row by row, with any leftover space distributed evenly around them. On narrow
- * viewports, all of the information appears in a single column and in the
- * order established above.
+ * with the first portrait in the `team`), and in its absence, all of the
+ * information appears in a single row, with any leftover space distributed
+ * evenly between items. On medium-width viewports, the information other
+ * than a `team` instead fills two content-sized columns row by row, with any
+ * leftover space distributed evenly around them. On narrow viewports, all of
+ * the information appears in a single column and in the order established
+ * above.
  */
 const CaseStudySummary = ({
   team,
@@ -291,7 +254,7 @@ const CaseStudySummary = ({
     {client && (
       <CaseStudySummaryItem
         label="Client"
-        logo={<ClientLogo client={client} large />}
+        logo={<OrgLogo organization={client} className="size-12" />}
         // Spacious like the TEAM label so that the logo, laid out on wide
         // viewports, aligns with the first portrait beside it
         spacious={!!team}
@@ -301,26 +264,14 @@ const CaseStudySummary = ({
         // layout's `justify-between` account for it.
         className={team ? "max-md:ml-15" : "max-sm:ml-15 lg:ml-15"}
       >
-        {client.note ? (
-          <InfoDialog label={client.name}>
-            <Eyebrow icon={client.note.icon}>{client.note.heading}</Eyebrow>
-            <Paragraph>{client.note.body}</Paragraph>
-          </InfoDialog>
-        ) : (
-          <ExternalLink kind="underline" href={client.href}>
-            {client.name}
-          </ExternalLink>
-        )}
+        <OrgName organization={client} />
       </CaseStudySummaryItem>
     )}
     {platforms && (
       <CaseStudySummaryItem label="Platforms">{platforms}</CaseStudySummaryItem>
     )}
     <CaseStudySummaryItem label="Timeline">
-      <span className="block whitespace-nowrap tabular-nums">
-        <time dateTime={start}>{start}</time> to{" "}
-        <time dateTime={end}>{end}</time>
-      </span>
+      <DateRange start={start} end={end} className="block" />
       {duration && (
         <span className="block text-base-content/60">{duration}</span>
       )}

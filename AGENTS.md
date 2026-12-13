@@ -19,7 +19,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 
 ## Project layout
 
-- `src/app/` holds routes. A route folder holds `page.tsx`, its authored data in `content.tsx`, the data's types in `types.ts`, and route-only components grouped by role into plural-noun files (`resume/atoms.tsx`, `resume/timelines.tsx`), not in `src/components/`.
+- `src/app/` holds routes. A route folder holds `page.tsx`, its authored data in `content.tsx`, and bespoke visuals in `illustrations.tsx`.
 - `src/components/` holds shared components. A single-file component is `src/components/Name.tsx`. A component with a CSS module, its own content, helper modules, or subcomponents is a folder `Name/` containing `Name.tsx` and an `index.ts` barrel.
 - In a component folder, other modules are lowercase nouns named for their concern (`dots.ts`, `timing.ts`, `paths.ts`, `timeline.ts`, `types.ts`, `levels.ts`, `content.ts`), and extracted subcomponents are PascalCase siblings (`LevelPanels.tsx`, `Iceberg.tsx`).
 - `src/hooks/` holds shared hooks, one per file named after the hook (`useTapOutside.ts`). `src/lib/` holds `.d.ts` shims named after packages whose own types can't be imported (`orthogonal-path-finding.d.ts`), each opening with a doc comment that says why it exists, and configured instances of third-party helpers, named after what they export (`twMerge.ts`). `src/utils/` holds shared helper modules, named with lowercase nouns for their concern (`playback.ts`).
@@ -58,8 +58,8 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Naming
 
 - PascalCase: components and their files, types, enums, and enum members, whose values are kebab-case strings (`FilledCircle = "filled-circle"`). camelCase: variables, functions, props, object keys, and non-component files.
-- SCREAMING_SNAKE_CASE: module-level constants that hold content, configuration, or precomputed data, even when computed (`EXPERIENCES`, `NAV_ITEMS`, `VISIT_DWELL_TIME`, `TAIL_MASK`, `MIN_X`, `ALL_FACET_SHADING`). Module-level instances (`mulish`) and values that a page derives from its content for rendering (`skillsByGroup`, `numExtraExperiences`) stay camelCase.
-- Write acronyms in lowercase if they are the first word (`svgRef`), but in capitals after the first word (`SkillID`, `skillIDs`, `pendingFrameRequestID`, `restAPIs`).
+- SCREAMING_SNAKE_CASE: module-level constants that hold content, configuration, or precomputed data, even when computed (`EXPERIENCES`, `NAV_ITEMS`, `VISIT_DWELL_TIME`, `TAIL_MASK`, `MIN_X`, `ALL_FACET_SHADING`). Module-level instances (`mulish`) and values that a page derives from its content for rendering (`numExtraExperiences`, `lastFeaturedExperienceIndex`) stay camelCase.
+- Write acronyms in lowercase if they are the first word (`svgRef`), but in capitals after the first word (`useCurrentSectionID`, `getIDs`, `pendingFrameRequestID`, `restAPIs`).
 - Fixed affixes: `NameProps`; `*_CLASS_NAMES` (CSS classes and/or class lookup tables); `xClassName` (one internal element); `xClassNames` or `childClassNames` (several). Counts take a `num` prefix (`numExtras`, `NUM_LEVELS`).
 - Refs to DOM elements end in `Ref` (`rootRef`, `buttonRef`, `letterRefs`); refs holding anything else are named for it (`dwellTimeout`, `savedProgress`). Copy `.current` into a local named for the element before using it (`const header = headerRef.current;`). State is `[value, setValue]`, and functional updates name their argument `previousValue` (`previousTipIndex`).
 - Booleans are bare adjectives or participles in props, state, and data (`active`, `expanded`, `visited`, `hidden`, `inline`, `large`, `last`, `featured`). Use `is`/`should` for predicates and derived values (`isTouchEvent`, `isActive`, `shouldBeActive`) and where the bare word could read as a noun (`isRemote`).
@@ -84,7 +84,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Components and props
 
 - Write `const Name = ({ …props }: NameProps) => (…)`, typing layouts with Next's global `LayoutProps<"/">`. Use an expression body when the function only returns, and a block body only when statements come before the `return`. Destructure props in the parameter list, nesting where useful (`organization: { name, logo }`), and rename component values to PascalCase (`icon: Icon`).
-- Exported components take a named props type that documents every member. File-private helper components (`EntryHeader`, `Section`) take an inline prop type without member docs.
+- Exported components take a named props type that documents every member. File-private helper components (`CaseStudySummaryItem`, `FigureFrame`) take an inline prop type without member docs.
 - Declare props in this order: the primary data (`text`, `tips`, `organization`, `entry`), behavior and variant props, `options`, `className`, classes for internal elements (`affordanceClassName`, `childClassNames`), and `children` last. Within a group, order related members logically (`forwardDuration` before `backwardSpeedup`, which is defined relative to it) and alphabetize the rest, as in `DiagramAnimation`'s `appearance` options.
 - Repeat the declared order wherever the members reappear: in destructuring, in JSX props at call sites, in `DEFAULT_OPTIONS`, and in object literals of the type (each entry in `EXPERIENCES` follows `Experience`).
 - Order JSX attributes as `id`, `key`, `ref`, the element's own attributes (`type`, `href`, `src`, `alt`, `width`, `popover`, …), `aria-*`, `data-*`, `className`, `style`, then event handlers. Write boolean attributes and props bare (`aria-hidden`, `inline`). Put a `{...props}` spread after defaults the caller may override and before attributes it mustn't clobber: `target="_blank" rel="noopener noreferrer" {...props} className={twMerge(…, className)}`.
@@ -97,7 +97,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 
 ## TypeScript and logic
 
-- Derive types from data instead of restating them: `SkillGroup = (typeof SKILL_GROUPS)[number]` with `as const`, `SkillID = keyof typeof SKILLS_BY_ID` with `satisfies`, `ExternalLinkProps["kind"]`, `Required<NonNullable<NameProps["options"]>>`. Extend existing props with `Omit<ComponentProps<"a">, "target" | "rel" | "children"> & {…}` or `Omit<ExpandableProps, "labels"> & {…}`.
+- Derive types from data instead of restating them: `ExternalLinkProps["kind"]`, `Required<NonNullable<NameProps["options"]>>`. Extend existing props with `Omit<ComponentProps<"a">, "target" | "rel" | "children"> & {…}` or `Omit<ExpandableProps, "labels"> & {…}`.
 - Use string literal unions for props (`shape?: "underline" | "circle"`), inlined unless they're reused elsewhere; string `enum`s for closed sets used as data and as `Record` keys (`Side`, `MarkerShape`); and tuples for fixed lengths (`Levels = [Level, Level, Level, Level]`).
 - To drop keys from an object, destructure them beside a rest element (`const { kind, width, ...props } = visual;`), which keeps a union in the rest intact; `no-unused-vars` ignores the dropped names.
 - Don't add `| undefined` to optional members. Annotate the return types of hooks and of helpers that return values, never those of components. Cast style objects that set CSS variables `as CSSProperties`, and use `!` only where a value is guaranteed (`char.codePointAt(0)!`).
@@ -148,4 +148,4 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Content and assets
 
 - Don't write or embellish personal content (bio text, resume entries, skills, tips, metadata descriptions) unless the user specifically asks you to. Leave a `TODO` for them instead.
-- Before adding or replacing any organization logo in `public/logos/` (shown on `/resume`), read and follow `agents/logos.md`, which covers the spec, sourcing, processing, and provenance of every logo.
+- Before adding or replacing any organization logo in `public/logos/` (shown on `/resume` and in case studies), read and follow `agents/logos.md`, which covers the spec, sourcing, processing, and provenance of every logo.

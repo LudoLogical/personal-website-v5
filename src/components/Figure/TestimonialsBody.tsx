@@ -1,8 +1,8 @@
 import { QuoteIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import Card, { type Tone } from "@/components/Card";
-import type { default as ClientLogo } from "@/components/ClientLogo";
 import ExternalLink from "@/components/ExternalLink";
+import type { default as OrgLogo } from "@/components/OrgLogo";
 import { twMerge } from "@/lib/twMerge";
 
 /**
@@ -36,7 +36,7 @@ export type Quote = {
     title: string;
 
     /**
-     * An image (e.g., a {@link ClientLogo}) to be displayed to the left of
+     * An image (e.g., an {@link OrgLogo}) to be displayed to the left of
      * the `name` and `title`. Omitted if no such image should be displayed.
      */
     mark?: ReactNode;
