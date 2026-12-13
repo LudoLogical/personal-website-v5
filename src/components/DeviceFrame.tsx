@@ -1,11 +1,15 @@
 import type { ReactNode, Ref } from "react";
+import type { Video } from "@/components/Figure";
+import FloatingButton from "@/components/FloatingButton";
+import ProgressTrack from "@/components/ProgressTrack";
 import { twMerge } from "@/lib/twMerge";
-import {
-  FloatingPlaybackButton,
-  ProgressTrack,
-  type FloatingExpandButton,
-} from "./controls";
-import type { Device, Video } from "./types";
+
+/**
+ * A kind of device from whose screen an asset (a screen recording, or a
+ * picture of part of a screen) was captured, and thus the kind of
+ * {@link DeviceFrame} in which (or at whose scale) it is presented.
+ */
+export type Device = "window" | "phone" | "watch";
 
 /**
  * The classes shared by every `mockup-window` in which videos are framed.
@@ -76,9 +80,9 @@ export type DeviceFrameProps = {
 
   /**
    * Content to be overlaid on the screen of this {@link DeviceFrame} beside
-   * (rather than within) its playback button (if any), e.g., a
-   * {@link FloatingExpandButton}. Its containing block spans the screen
-   * and its bezel (if any).
+   * (rather than within) its playback button (if any), e.g., an `"expand"`
+   * {@link FloatingButton}. Its containing block spans the screen and its
+   * bezel (if any).
    */
   overlay?: ReactNode;
 
@@ -170,8 +174,8 @@ export type DeviceFrameProps = {
  *
  * If this frame is `"interactive"`, its screen and bezel (if any) form a
  * button that, when clicked (or tapped), invokes the specified
- * `onTogglePlayback` callback, and a {@link FloatingPlaybackButton} sits
- * in the bottom-right corner of said button. If this frame is `"static"`,
+ * `onTogglePlayback` callback, and a `"playback"` {@link FloatingButton}
+ * sits in the bottom-right corner of said button. If this frame is `"static"`,
  * its screen is inert. Either way, the specified `overlay` (if any) sits
  * above the screen.
  *
@@ -179,7 +183,7 @@ export type DeviceFrameProps = {
  * `footer` (if any), spans the bottom of a window or sits beneath the frame
  * of any other {@link Device}.
  */
-export const DeviceFrame = ({
+const DeviceFrame = ({
   kind,
   device,
   aspectRatio,
@@ -225,7 +229,7 @@ export const DeviceFrame = ({
               >
                 {children}
               </span>
-              <FloatingPlaybackButton paused={paused} />
+              <FloatingButton kind="playback" paused={paused} />
             </button>
           ) : (
             <div className={bezel}>
@@ -245,3 +249,5 @@ export const DeviceFrame = ({
     </div>
   );
 };
+
+export default DeviceFrame;

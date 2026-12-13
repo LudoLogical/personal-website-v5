@@ -18,8 +18,8 @@ import {
   MdOutlineEmergencyShare,
   MdOutlineVideocam,
 } from "react-icons/md";
-import { Eyebrow } from "@/app/work/atoms";
-import { Card } from "@/app/work/cards";
+import Card from "@/components/Card";
+import Eyebrow from "@/components/Eyebrow";
 import { twMerge } from "@/lib/twMerge";
 
 /**

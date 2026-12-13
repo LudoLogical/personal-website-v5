@@ -4,7 +4,7 @@ Authored content (copy, URLs, lists, tuning data) stays out of markup. This file
 
 ## Where content lives
 
-- A route's content goes in its `content.tsx`, and the types of that data go in its `types.ts`.
+- A route's content goes in its `content.tsx`.
 - Content that is part of one of the route's illustrations (labels, quotes, AT text, plotted data) belongs beside the drawing code in the route's `illustrations.tsx` instead (`RETENTION_SERIES` lives in `rendezvous-and-meet-cute/illustrations.tsx`).
 - Captions that a page puts around an illustration aren't part of the illustration, so they stay in `content.tsx`.
 - A self-contained component's content goes in a `content.ts` beside it (`PrimaryNav/content.ts`). Content that belongs to a page reaches components as props (`TIPS` lives in `app/content.tsx`, not in `SpokenTips/`).

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { Card } from "@/app/work/cards";
+import Card from "@/components/Card";
 import { twMerge } from "@/lib/twMerge";
 
 /**

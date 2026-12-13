@@ -1,5 +1,7 @@
 # Visuals in case studies: target architecture (v4)
 
+> **Note:** On 2026-12-12, a refactoring overhaul moved everything that this document places in `src/app/work/` to `src/components/`, `src/hooks/`, and `src/utils/`, and merged `FloatingPlaybackButton` and `FloatingExpandButton` into `FloatingButton`. This document still names the old files.
+
 This spec describes the target architecture for every **visual** in the case studies under `src/app/work/`: the decisions made on 2026-12-08 and 2026-12-09, the API they imply, the file each piece lives in, and how each of today's visuals migrates to it. It builds on `docs/visuals-architecture/v1/enumeration.md`, whose scope definition, `V1`–`V33` IDs, and inconsistencies `#1`–`#14` it reuses. It was successfully implemented in seven phases, the last of which was completed on 2026-12-09. This document is an ultimate authority; its contents take precedence over the v4 brief (`diagram-brief.md`).
 
 ## Types (`types.ts`)

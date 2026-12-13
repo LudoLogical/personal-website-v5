@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Eyebrow, Paragraph } from "@/app/work/atoms";
-import { Figure } from "@/app/work/figures";
-import { TableOfContents } from "@/app/work/menus";
-import {
-  ActivityAccordionItem,
-  AdditionalActivities,
-  ArtifactStrip,
-  CaseStudySummary,
-  FeatureGroupShowcase,
-  InsightHero,
-  Section,
-} from "@/app/work/sections";
+import ActivityAccordionItem from "@/components/ActivityAccordionItem";
+import AdditionalActivities from "@/components/AdditionalActivities";
+import ArtifactStrip from "@/components/ArtifactStrip";
+import CaseStudySummary from "@/components/CaseStudySummary";
+import Eyebrow from "@/components/Eyebrow";
+import FeatureGroupShowcase from "@/components/FeatureGroupShowcase";
+import Figure from "@/components/Figure";
+import InsightHero from "@/components/InsightHero";
+import Paragraph from "@/components/Paragraph";
+import Section from "@/components/Section";
+import TableOfContents from "@/components/TableOfContents";
 import {
   ADDITIONAL_ACTIVITIES,
   ARTIFACTS,

@@ -1,21 +1,19 @@
 import { Compass, Info } from "lucide-react";
-import {
-  ArtifactKind,
-  type AdditionalActivity,
-  type Artifact,
-  type Callout,
-  type CardItem,
-  type Client,
-  type FeaturedActivity,
-  type FeatureGroup,
-  type Heading,
-  type Insight,
-  type Picture,
-  type Quote,
-  type SectionHeading,
-  type Video,
-} from "@/app/work/types";
+import type { FeaturedActivity } from "@/components/ActivityAccordionItem";
+import type { AdditionalActivity } from "@/components/AdditionalActivities";
+import { ArtifactKind, type Artifact } from "@/components/ArtifactStrip";
+import type { Client } from "@/components/CaseStudySummary";
 import ExternalLink from "@/components/ExternalLink";
+import type { FeatureGroup } from "@/components/FeatureGroupShowcase";
+import type {
+  Callout,
+  CardItem,
+  Picture,
+  Quote,
+  Video,
+} from "@/components/Figure";
+import type { Insight } from "@/components/InsightHero";
+import type { Heading, SectionHeading } from "@/components/TableOfContents";
 import { CapabilityTable } from "./illustrations";
 
 export const TITLE = "Bumble Rendezvous and Meet-Cute";

@@ -20,15 +20,14 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Project layout
 
 - `src/app/` holds routes. A route folder holds `page.tsx`, its authored data in `content.tsx`, the data's types in `types.ts`, and route-only components grouped by role into plural-noun files (`resume/atoms.tsx`, `resume/timelines.tsx`), not in `src/components/`.
-- Components, types, and helper modules shared by sibling routes live in their parent route folder (`src/app/work/` for the case studies beneath it), in the same plural-noun component files plus lowercase-noun helper modules (`work/sections.tsx`, `work/types.ts`, `work/playback.ts`). Routes import them through `@/app/…` (`@/app/work/atoms`), and each route folder keeps only what is specific to it (`vibrant-grants/illustrations.tsx`).
 - `src/components/` holds shared components. A single-file component is `src/components/Name.tsx`. A component with a CSS module, its own content, helper modules, or subcomponents is a folder `Name/` containing `Name.tsx` and an `index.ts` barrel.
 - In a component folder, other modules are lowercase nouns named for their concern (`dots.ts`, `timing.ts`, `paths.ts`, `timeline.ts`, `types.ts`, `levels.ts`, `content.ts`), and extracted subcomponents are PascalCase siblings (`LevelPanels.tsx`, `Iceberg.tsx`).
-- `src/hooks/` holds shared hooks, one per file named after the hook (`useTapOutside.ts`). `src/lib/` holds `.d.ts` shims named after packages whose own types can't be imported (`orthogonal-path-finding.d.ts`), each opening with a doc comment that says why it exists, and configured instances of third-party helpers, named after what they export (`twMerge.ts`).
+- `src/hooks/` holds shared hooks, one per file named after the hook (`useTapOutside.ts`). `src/lib/` holds `.d.ts` shims named after packages whose own types can't be imported (`orthogonal-path-finding.d.ts`), each opening with a doc comment that says why it exists, and configured instances of third-party helpers, named after what they export (`twMerge.ts`). `src/utils/` holds shared helper modules, named with lowercase nouns for their concern (`playback.ts`).
 - Files in `public/` are kebab-case (`resume-daniel-ludo-deanda.pdf`, `logos/nebula-labs.png`).
 
 ## Colocation
 
-- Keep each constant, type, helper, and style in the file of its only consumer (`LEVEL_CLASS_NAMES` lives in `LevelPanels.tsx`, not `levels.ts`). Move it to `src/components/`, `src/hooks/`, or `globals.css` only once something else needs it.
+- Keep each constant, type, helper, and style in the file of its only consumer (`LEVEL_CLASS_NAMES` lives in `LevelPanels.tsx`, not `levels.ts`). Move it to `src/components/`, `src/hooks/`, `src/utils/`, or `globals.css` only once something else needs it.
 - Keep authored content (copy, URLs, lists, tuning data) out of markup. Before writing or moving content in a route's `content.tsx` or `illustrations.tsx`, or in a component's `content.ts`, read and follow `agents/route-content.md`, which covers where content lives, the one-way import rule between `content.tsx` and `illustrations.tsx`, and how content constants are written.
 - When a component grows unwieldy, extract coherent pieces into subcomponents in its folder and pass them slices of its props (`LevelPanels` receives `childClassNames.panel` as `panelClassName`).
 
@@ -72,7 +71,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Order within a file
 
 - A component file runs in this order:
-  1. `"use client";` and a blank line, but only on shared components that need hooks or handlers. Subcomponents and hook modules that only client components import omit it, and CSS-only components stay server components.
+  1. `"use client";` and a blank line, but only when strictly necessary (check the Next.js docs if you're unsure).
   2. Imports, then module setup (`gsap.registerPlugin(…)`, font loaders, `export const metadata`).
   3. Module constants, each with a doc comment, then module helper functions.
   4. `export type NameProps`.

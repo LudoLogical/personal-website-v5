@@ -1,24 +1,20 @@
 import type { CSSProperties, ReactNode } from "react";
+import Caption from "@/components/Caption";
+import type { default as DeviceFrame, Device } from "@/components/DeviceFrame";
+import Eyebrow from "@/components/Eyebrow";
 import { twMerge } from "@/lib/twMerge";
-import { Caption, Eyebrow } from "./atoms";
-import {
-  CalloutBody,
-  CardsBody,
-  TestimonialsBody,
-  type CalloutBodyProps,
-  type CardsBodyProps,
-  type TestimonialsBodyProps,
-} from "./cards";
-import { CarouselBody, type CarouselBodyProps } from "./carousels";
-import type { DeviceFrame } from "./devices";
-import {
-  PictureBody,
-  SplitPictureBody,
-  type PictureBodyProps,
+import CalloutBody, { type CalloutBodyProps } from "./CalloutBody";
+import CardsBody, { type CardsBodyProps } from "./CardsBody";
+import CarouselBody, { type CarouselBodyProps } from "./CarouselBody";
+import PictureBody, { type PictureBodyProps } from "./PictureBody";
+import SplitPictureBody, {
   type SplitPictureBodyProps,
-} from "./pictures";
-import type { Device, Picture, Video } from "./types";
-import { VideoBody, type VideoBodyProps } from "./videos";
+} from "./SplitPictureBody";
+import TestimonialsBody, {
+  type TestimonialsBodyProps,
+} from "./TestimonialsBody";
+import type { Picture, Video } from "./types";
+import VideoBody, { type VideoBodyProps } from "./VideoBody";
 
 /**
  * A preset width for a {@link Figure}, which sets both its maximum width
@@ -166,7 +162,7 @@ const FigureFrame = ({
   group?: {
     width: Width;
     captionStyle: CaptionStyle;
-    align: NonNullable<GroupBodyProps["align"]>;
+    align: NonNullable<Extract<FigureProps, { kind: "group" }>["align"]>;
     numColumns: number;
   };
 }) => {
@@ -305,42 +301,20 @@ const FigureFrame = ({
   );
 };
 
-export type GroupBodyProps = {
-  /**
-   * The {@link Visual}s to be laid out side by side in this
-   * {@link GroupBody}, in order from left to right.
-   */
-  visuals: GroupItem[];
-
-  /**
-   * The vertical alignment of the bodies of the `visuals` within the
-   * row that they share: `"center"` (by default) or `"start"`.
-   */
-  align?: "center" | "start";
-
-  /**
-   * The {@link Width} of the {@link Figure} that renders this
-   * {@link GroupBody}, which its columns divide equally.
-   */
-  width: Width;
-
-  /**
-   * The {@link CaptionStyle} of every caption in this {@link GroupBody}.
-   */
-  captionStyle: CaptionStyle;
-};
-
 /**
  * Renders the specified `visuals` side by side in equally wide columns,
  * their bodies sharing one row and their captions the next. On narrow
  * viewports, they're stacked instead.
  */
-export const GroupBody = ({
+const GroupBody = ({
   visuals,
   align = "center",
   width,
   captionStyle,
-}: GroupBodyProps) => (
+}: Pick<Extract<FigureProps, { kind: "group" }>, "visuals" | "align"> & {
+  width: Width;
+  captionStyle: CaptionStyle;
+}) => (
   <div
     className="grid gap-6 sm:grid-cols-[repeat(var(--group-columns),minmax(0,1fr))] sm:grid-rows-[auto_auto]"
     style={{ "--group-columns": visuals.length } as CSSProperties}
@@ -448,10 +422,22 @@ export type FigureProps = {
           "noCaption" | "sizes"
         >
     >
-  | Sized<
+  | Sized<{
       // Takes no caption, since its items have their own
-      { kind: "group" } & Omit<GroupBodyProps, "width" | "captionStyle">
-    >
+      kind: "group";
+
+      /**
+       * The {@link Visual}s to be laid out side by side in this
+       * {@link Figure}, in order from left to right.
+       */
+      visuals: GroupItem[];
+
+      /**
+       * The vertical alignment of the bodies of the `visuals` within the
+       * row that they share: `"center"` (by default) or `"start"`.
+       */
+      align?: "center" | "start";
+    }>
   | Sized<{ kind: "callout" } & CalloutBodyProps>
   | Sized<
       // Renders its quotes' attributions itself
@@ -486,8 +472,7 @@ export type FigureProps = {
 );
 
 /**
- * A visual in a case study, described as data: the props of the
- * {@link Figure} that renders it.
+ * A visual, described as data: the props of the {@link Figure} that renders it.
  */
 export type Visual = FigureProps;
 
@@ -504,4 +489,6 @@ export type Visual = FigureProps;
  * The root is a `<figure>` iff there's a caption, and a `<div>` otherwise.
  * It's centered and as wide as its container allows, up to its `width`.
  */
-export const Figure = (visual: FigureProps) => <FigureFrame visual={visual} />;
+const Figure = (visual: FigureProps) => <FigureFrame visual={visual} />;
+
+export default Figure;

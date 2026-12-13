@@ -3,20 +3,22 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import Image from "next/image";
 import { useRef, useState, type ReactNode, type RefObject } from "react";
+import Caption from "@/components/Caption";
+import ControlButton from "@/components/ControlButton";
+import DeviceFrame, {
+  PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
+  type Device,
+} from "@/components/DeviceFrame";
+import FloatingButton from "@/components/FloatingButton";
+import Lightbox from "@/components/Lightbox";
+import ProgressSteps from "@/components/ProgressSteps";
+import type { default as ProgressTrack } from "@/components/ProgressTrack";
+import ProgressTracks from "@/components/ProgressTracks";
+import ScrubbingPlayer from "@/components/ScrubbingPlayer";
+import useCarousel from "@/hooks/useCarousel";
 import { twMerge } from "@/lib/twMerge";
-import { Caption } from "./atoms";
-import {
-  ControlButton,
-  FloatingExpandButton,
-  ProgressSteps,
-  ProgressTracks,
-  type ProgressTrack,
-} from "./controls";
-import { DeviceFrame, PORTRAIT_FRAME_WIDTH_CLASS_NAMES } from "./devices";
-import { Lightbox, ScrubbingPlayer } from "./dialogs";
-import type { Figure } from "./figures";
-import { useCarousel } from "./playback";
-import type { Device, Picture, Video } from "./types";
+import type { default as Figure } from "./Figure";
+import type { Picture, Video } from "./types";
 
 /**
  * Renders the specified `videos` on top of one another such that only
@@ -267,14 +269,14 @@ export type CarouselBodyProps = {
  * current item fills to show how much of it has played. The carousel is
  * paused by default if the user `prefers-reduced-motion`.
  *
- * If this component is `expandable`, a {@link FloatingExpandButton} in the
- * top-right corner of the current item opens a {@link Lightbox} version of
- * a picture (or of its `expanded` counterpart, if any), padded iff this
+ * If this component is `expandable`, an `"expand"` {@link FloatingButton} in
+ * the top-right corner of the current item opens a {@link Lightbox} version
+ * of a picture (or of its `expanded` counterpart, if any), padded iff this
  * carousel is, or a {@link ScrubbingPlayer} version of a video that begins
  * playback where the carousel left off. Either suspends the carousel until
  * it is closed.
  */
-export const CarouselBody = ({
+const CarouselBody = ({
   pictures,
   videos,
   itemDuration = 5000,
@@ -335,7 +337,8 @@ export const CarouselBody = ({
             ))}
 
             {expandable && (
-              <FloatingExpandButton
+              <FloatingButton
+                kind="expand"
                 label={`Expand ${itemName} ${position}`}
                 visible
                 onClick={() => setTimeWhenExpanded(0)}
@@ -435,7 +438,8 @@ export const CarouselBody = ({
           paused={paused}
           overlay={
             expandable && (
-              <FloatingExpandButton
+              <FloatingButton
+                kind="expand"
                 label={`Expand video: ${currentVideo.alt}`}
                 visible={paused}
                 onClick={() =>
@@ -574,3 +578,5 @@ export const CarouselBody = ({
     </div>
   );
 };
+
+export default CarouselBody;

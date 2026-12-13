@@ -1,5 +1,7 @@
 # Brief: Architecture diagram of case study visuals (v4)
 
+> **Note:** On 2026-12-12, a refactoring overhaul moved everything that this document places in `src/app/work/` to `src/components/`, `src/hooks/`, and `src/utils/`, and merged `FloatingPlaybackButton` and `FloatingExpandButton` into `FloatingButton`. This document still names the old files.
+
 ## What to make
 
 Make **one large, landscape canvas** that diagrams the architecture of the visuals in the two case study pages of a personal portfolio website (Next.js, React, Tailwind CSS, daisyUI). Draw it in a UML-esque style.

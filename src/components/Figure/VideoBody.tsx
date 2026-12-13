@@ -1,18 +1,18 @@
 "use client";
 
 import { useRef, useState } from "react";
+import DeviceFrame, {
+  PORTRAIT_FRAME_WIDTH_CLASS_NAMES,
+  type Device,
+} from "@/components/DeviceFrame";
+import FloatingButton from "@/components/FloatingButton";
+import ScrubbingPlayer from "@/components/ScrubbingPlayer";
+import useConditionalPlayback from "@/hooks/useConditionalPlayback";
 import useEveryAnimationFrame from "@/hooks/useEveryAnimationFrame";
+import usePlaybackState from "@/hooks/usePlaybackState";
 import { twMerge } from "@/lib/twMerge";
-import { FloatingExpandButton } from "./controls";
-import { DeviceFrame, PORTRAIT_FRAME_WIDTH_CLASS_NAMES } from "./devices";
-import { ScrubbingPlayer } from "./dialogs";
-import {
-  getProgressFraction,
-  showProgress,
-  useConditionalPlayback,
-  usePlaybackState,
-} from "./playback";
-import type { Device, Video } from "./types";
+import { getProgressFraction, showProgress } from "@/utils/playback";
+import type { Video } from "./types";
 
 export type VideoBodyProps =
   | {
@@ -50,7 +50,7 @@ export type VideoBodyProps =
  * version of the video that pauses its progenitor until it is closed and
  * immediately begins playback where the original video left off.
  */
-export const VideoBody = ({ video, expandable = false }: VideoBodyProps) => {
+const VideoBody = ({ video, expandable = false }: VideoBodyProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -81,7 +81,8 @@ export const VideoBody = ({ video, expandable = false }: VideoBodyProps) => {
         tracked
         overlay={
           expandable && (
-            <FloatingExpandButton
+            <FloatingButton
+              kind="expand"
               label={`Expand video: ${video.alt}`}
               visible={paused}
               onClick={() =>
@@ -126,3 +127,5 @@ export const VideoBody = ({ video, expandable = false }: VideoBodyProps) => {
     </>
   );
 };
+
+export default VideoBody;
