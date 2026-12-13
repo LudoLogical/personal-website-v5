@@ -1,5 +1,6 @@
 import { ArrowDown } from "lucide-react";
 import Image from "next/image";
+import CaseStudyCard from "@/components/CaseStudyCard";
 import CharCodeText from "@/components/CharCodeText";
 import ConnectingDotsText from "@/components/ConnectingDotsText";
 import DiagramAnimation from "@/components/DiagramAnimation";
@@ -8,7 +9,7 @@ import IcebergExplainerText from "@/components/IcebergExplainerText";
 import SpokenTips from "@/components/SpokenTips";
 import WaveText from "@/components/WaveText";
 import { twMerge } from "@/lib/twMerge";
-import { ARROWS, DOT_POSITIONS, LEVELS, TIPS } from "./content";
+import { ARROWS, CASE_STUDIES, DOT_POSITIONS, LEVELS, TIPS } from "./content";
 
 const Home = () => {
   // Applied to everything in the hero section except `DiagramAnimation`
@@ -17,10 +18,8 @@ const Home = () => {
 
   return (
     <main className="flex flex-1 flex-col overflow-hidden">
-      {/* Fills the viewport and adds the page's rounded bottom corners
-          just out of view; the extra bottom padding accounts for the
-          radius of those corners to keep the lockup centered */}
-      <section className="flex min-h-[calc(100svh+var(--radius-page))] items-center justify-center px-6 pt-24 pb-[calc(--spacing(24)+var(--radius-page))]">
+      {/* Fills the viewport so that the case studies start below the fold */}
+      <section className="flex min-h-svh items-center justify-center px-6 py-24">
         <div className="group/hero flex flex-col items-start gap-8 md:flex-row md:items-center md:gap-14 lg:gap-16 xl:gap-20">
           <div className="shrink-0">
             <SpokenTips tips={TIPS}>
@@ -149,8 +148,17 @@ const Home = () => {
           </div>
         </div>
       </section>
-      {/* Future sections go here; the call to action scrolls to this point */}
-      <div id="wonderful" />
+      <ul
+        id="wonderful"
+        aria-label="Case studies"
+        className="mx-auto flex w-full max-w-5xl scroll-mt-8 flex-col gap-8 px-6 pb-24"
+      >
+        {CASE_STUDIES.map((teaser, i) => (
+          <li key={teaser.href}>
+            <CaseStudyCard teaser={teaser} reversed={i % 2 === 1} />
+          </li>
+        ))}
+      </ul>
     </main>
   );
 };

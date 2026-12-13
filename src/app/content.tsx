@@ -1,3 +1,6 @@
+import { TEASER as RENDEZVOUS_AND_MEET_CUTE_TEASER } from "@/app/work/rendezvous-and-meet-cute/content";
+import { TEASER as VIBRANT_GRANTS_TEASER } from "@/app/work/vibrant-grants/content";
+import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
 import {
   along,
   anchor,
@@ -166,3 +169,9 @@ export const LEVELS: Levels = [
 export const DOT_POSITIONS = [30, 12, 36, 18, 28, 40, 8, 24, 14, 34, 20].map(
   (y) => y / 48,
 );
+
+// Listed in the order in which they appear below the hero
+export const CASE_STUDIES: CaseStudyTeaser[] = [
+  VIBRANT_GRANTS_TEASER,
+  RENDEZVOUS_AND_MEET_CUTE_TEASER,
+];

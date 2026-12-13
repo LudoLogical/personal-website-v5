@@ -2,6 +2,7 @@ import { Compass, Info } from "lucide-react";
 import type { FeaturedActivity } from "@/components/ActivityAccordionItem";
 import type { AdditionalActivity } from "@/components/AdditionalActivities";
 import { ArtifactKind, type Artifact } from "@/components/ArtifactStrip";
+import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
 import type { Client } from "@/components/CaseStudySummary";
 import ExternalLink from "@/components/ExternalLink";
 import type { FeatureGroup } from "@/components/FeatureGroupShowcase";
@@ -131,6 +132,22 @@ export const TIMELINE = {
   start: "2026-01",
   end: "2026-03",
   duration: "5 weeks",
+};
+
+export const TEASER: CaseStudyTeaser = {
+  href: "/work/rendezvous-and-meet-cute",
+  title: TITLE,
+  subtitle: SUBTITLE,
+  client: CLIENT,
+  role: ROLE,
+  timeline: TIMELINE,
+  picture: {
+    src: "/case-studies/rendezvous-and-meet-cute/cover.png",
+    width: 402,
+    height: 874,
+    device: "phone",
+  },
+  stageColor: "var(--color-bumble-yellow)",
 };
 
 export const GUIDING_QUESTION: Callout = {

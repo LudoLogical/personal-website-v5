@@ -2,6 +2,7 @@ import { Award, ChartColumn, HandCoins, Sprout } from "lucide-react";
 import type { FeaturedActivity } from "@/components/ActivityAccordionItem";
 import type { AdditionalActivity } from "@/components/AdditionalActivities";
 import { ArtifactKind, type Artifact } from "@/components/ArtifactStrip";
+import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
 import type { Client, TeamMember } from "@/components/CaseStudySummary";
 import ExternalLink from "@/components/ExternalLink";
 import type { FeatureGroup } from "@/components/FeatureGroupShowcase";
@@ -145,6 +146,23 @@ export const TEAM: TeamMember[] = [
     portrait: "/case-studies/vibrant-grants/team/cameron.png",
   },
 ];
+
+export const TEASER: CaseStudyTeaser = {
+  href: "/work/vibrant-grants",
+  title: TITLE,
+  subtitle: SUBTITLE,
+  client: CLIENT,
+  role: TEAM[0].role,
+  timeline: TIMELINE,
+  picture: {
+    src: "/case-studies/vibrant-grants/cover.png",
+    width: 2559,
+    height: 1599,
+    device: "window",
+  },
+  // Matches the background of Vibrant Grants' UI
+  stageColor: "#f2e2cf",
+};
 
 export const SERVICES: CardItem[] = [
   {
