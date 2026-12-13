@@ -133,21 +133,23 @@ const CODEDAY: Organization = {
   logo: "/logos/codeday.png",
 };
 
-export const TESTIMONIALS: Quote[] = [
-  {
-    text: "Ludo is a deeply reliable and highly competent teammate who brings strong technical expertise, clarity, and thoughtful explanations that help the entire team understand complex systems. He is consistently engaged, punctual, and eager to support others, often taking on substantial work quietly and efficiently. His ability to mentor and simplify nuanced topics is invaluable to team progress.",
-    attribution: {
-      name: "Hirokazu Shirado",
-      title: "MHCI capstone faculty advisor",
-      mark: (
-        <Mark
-          name="Hirokazu Shirado"
-          graphic="/about/testimonials/hirokazu-shirado.webp"
-          small
-        />
-      ),
-    },
+export const FEATURED_TESTIMONIAL: Quote = {
+  text: "Ludo is a deeply reliable and highly competent teammate who brings strong technical expertise, clarity, and thoughtful explanations that help [others] understand complex systems. He is consistently engaged, punctual, and eager to support others, often taking on substantial work quietly and efficiently. His ability to mentor and simplify nuanced topics is invaluable to team progress.",
+  attribution: {
+    name: "Hirokazu Shirado",
+    title: "MHCI capstone faculty advisor",
+    mark: (
+      <Mark
+        name="Hirokazu Shirado"
+        graphic="/about/testimonials/hirokazu-shirado.webp"
+        small
+      />
+    ),
   },
+  featured: true,
+};
+
+export const TESTIMONIALS: Quote[] = [
   {
     text: "As I look back on [the MHCI program and] capstone, I have learned so much from you[;] highest ROI on time spent. Thank you. You're a great teacher.",
     attribution: {

@@ -11,6 +11,7 @@ import {
   CONTACT_METHODS,
   EDUTAINMENT_SCREENSHOTS,
   FEATURED_PRINCIPLE,
+  FEATURED_TESTIMONIAL,
   PICTURES,
   PRINCIPLES,
   SECTION_HEADINGS,
@@ -167,6 +168,7 @@ const About = () => (
           I&apos;ve been honored to have some very nice things said about me and
           my work recently. Here are a few of them.
         </Paragraph>
+        <Figure kind="testimonials" quotes={[FEATURED_TESTIMONIAL]} />
         <Figure kind="testimonials" quotes={TESTIMONIALS} />
       </div>
     </Section>
