@@ -1,0 +1,167 @@
+import { Boxes, Mail, NotebookPen, Sparkles, Target } from "lucide-react";
+import type { ComponentType } from "react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import type { CardItem, Picture, Quote } from "@/components/Figure";
+import OrgLogo from "@/components/OrgLogo";
+import type { Organization } from "@/components/OrgName";
+import type { SectionHeading } from "@/components/TableOfContents";
+
+// TODO: Review the alt text that Claude drafted for each picture
+export const PICTURES = {
+  portrait: {
+    src: "/about/portrait.jpg",
+    alt: 'Daniel "Ludo" DeAnda smiling in a dark suit, a white shirt, and a plaid tie in front of a beige wall.',
+    width: 3456,
+    height: 4608,
+  },
+  dungeonsAndDragons: {
+    src: "/about/dungeons-and-dragons-square.jpg",
+    alt: "Ludo smiling beside a table set up for a tabletop roleplaying game, with open rulebooks, a game master's screen, and a bag of dice.",
+    width: 3456,
+    height: 3456,
+    // TODO: Replace placeholder caption
+    caption: "Caption goes here",
+  },
+  novis: {
+    src: "/about/novis-square.png",
+    alt: 'Nine people, most wearing matching blue "Novis" T-shirts and face masks, posing for a group selfie in an arena.',
+    width: 1737,
+    height: 1737,
+    // TODO: Replace placeholder caption
+    caption: "Caption goes here",
+  },
+} satisfies Record<string, Picture>;
+
+export const SECTION_HEADINGS = {
+  origin: { id: "origin-story", label: "My origin story" },
+  approach: { id: "approach", label: "My approach" },
+  life: { id: "life", label: "My life" },
+  testimonials: { id: "testimonials", label: "Testimonials" },
+  chat: { id: "lets-chat", label: "Let's chat!" },
+} satisfies Record<string, SectionHeading>;
+
+export const PRINCIPLES: CardItem[] = [
+  {
+    icon: NotebookPen,
+    title: "Always show your work",
+    body: "Good design decisions are most effective when everyone understands the reasoning behind them. That way, engineers get the granular detail they need for implementation, decision makers get a clear picture of the business value, product owners get confirmation that the right user needs are being addressed, and users get products that are as approachable as possible.",
+  },
+  {
+    icon: Boxes,
+    title: "Build systems, not screens",
+    body: "Screens comprise features, features comprise products, and products change over time. Appearance is important, but so are permissions, accessibility, edge cases, downstream effects, and more.",
+  },
+  {
+    icon: Target,
+    title: 'Create "pits of success"',
+    body: "The best interfaces make mistakes so hard to make that even first-time users can't help but get it right.",
+  },
+  {
+    icon: Sparkles,
+    title: "Use AI strategically",
+    body: "AI features are worth adding when they create real value, but not when it comes at the cost of users' autonomy, judgement, or expertise.",
+  },
+];
+
+const CMU: Organization = {
+  name: "Carnegie Mellon University",
+  href: "https://www.cmu.edu",
+  logo: "/logos/cmu.png",
+};
+
+const CODEDAY: Organization = {
+  name: "CodeDay",
+  href: "https://www.codeday.org",
+  logo: "/logos/codeday.png",
+};
+
+export const TESTIMONIALS: Quote[] = [
+  {
+    text: "Ludo is a deeply reliable and highly competent teammate who brings strong technical expertise, clarity, and thoughtful explanations that help the entire team understand complex systems. He is consistently engaged, punctual, and eager to support others, often taking on substantial work quietly and efficiently. His ability to mentor and simplify nuanced topics is invaluable to team progress.",
+    attribution: {
+      name: "Hirokazu Shirado",
+      title: "MHCI capstone faculty advisor",
+      mark: <OrgLogo organization={CMU} small />,
+    },
+  },
+  {
+    text: "As I look back on [the MHCI program and] capstone, I have learned so much from you[;] highest ROI on time spent. Thank you. You're a great teacher.",
+    attribution: {
+      name: "Priyal Shrivastava",
+      title: "MHCI capstone teammate",
+      mark: <OrgLogo organization={CMU} small />,
+    },
+  },
+  {
+    text: "Ludo brought an authentic, conversational [communication] style that was especially engaging.",
+    attribution: {
+      name: "Raelin Musuraca",
+      title: "Director, MHCI Program",
+      mark: <OrgLogo organization={CMU} small />,
+    },
+  },
+  {
+    text: "Ludo is an amazing instructor and has a way of explaining concepts that make sense to any beginner.",
+    attribution: {
+      name: "Michael Kowata",
+      title: "CodeDay Labs alum",
+      mark: <OrgLogo organization={CODEDAY} small />,
+    },
+  },
+  {
+    text: "When someone takes the time to explain or teach something to me without assuming that I wouldn't understand anyway, [like Ludo did,] that means a lot to me.",
+    attribution: {
+      name: "CodeDay Labs alum",
+      mark: <OrgLogo organization={CODEDAY} small />,
+    },
+  },
+];
+
+/**
+ * A way to get in touch, presented on a
+ * card in the "Let's chat!" section.
+ */
+type ContactMethod = {
+  /**
+   * The name of this {@link ContactMethod} (e.g., "Email").
+   */
+  label: string;
+
+  /**
+   * The address or username at which to reach out
+   * via this {@link ContactMethod}, displayed as its link.
+   */
+  handle: string;
+
+  /**
+   * The target URL of this {@link ContactMethod}'s link,
+   * which opens in a new tab unless it's a `mailto:` URL.
+   */
+  href: string;
+
+  /**
+   * The icon that represents this {@link ContactMethod}.
+   */
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+};
+
+export const CONTACT_METHODS: ContactMethod[] = [
+  {
+    label: "Email",
+    handle: "hello@danieldeanda.com",
+    href: "mailto:hello@danieldeanda.com",
+    icon: Mail,
+  },
+  {
+    label: "LinkedIn",
+    handle: "danielchristiandeanda",
+    href: "https://www.linkedin.com/in/danielchristiandeanda/",
+    icon: FaLinkedin,
+  },
+  {
+    label: "GitHub",
+    handle: "LudoLogical",
+    href: "https://github.com/LudoLogical",
+    icon: FaGithub,
+  },
+];

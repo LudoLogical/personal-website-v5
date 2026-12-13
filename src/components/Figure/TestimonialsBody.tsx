@@ -25,15 +25,16 @@ export type Quote = {
     name: string;
 
     /**
-     * A webpage about said person (e.g., their
-     * LinkedIn profile), to which their `name` links.
+     * A webpage about said person (e.g., their LinkedIn profile), to which
+     * their `name` links. Omitted if their `name` shouldn't link anywhere.
      */
-    href: string;
+    href?: string;
 
     /**
      * The title of said person (e.g., their role and organization).
+     * Omitted if their `name` (e.g., "CodeDay Labs alum") says enough.
      */
-    title: string;
+    title?: string;
 
     /**
      * An image (e.g., an {@link OrgLogo}) to be displayed to the left of
@@ -85,11 +86,15 @@ const QuoteCard = ({
             {attribution.mark}
             <div className="flex flex-col text-sm text-base-content/70">
               <span className="text-base font-bold text-base-content">
-                <ExternalLink kind="underline" href={attribution.href}>
-                  {attribution.name}
-                </ExternalLink>
+                {attribution.href ? (
+                  <ExternalLink kind="underline" href={attribution.href}>
+                    {attribution.name}
+                  </ExternalLink>
+                ) : (
+                  attribution.name
+                )}
               </span>
-              <span>{attribution.title}</span>
+              {attribution.title && <span>{attribution.title}</span>}
             </div>
           </figcaption>
         </figure>
