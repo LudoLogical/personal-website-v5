@@ -91,8 +91,12 @@ const About = () => (
           of my earliest memories are of playing edutainment games like{" "}
           <em>Putt-Putt</em> and <em>Freddi Fish</em> on my parents&apos;
           ancient Windows 98 computer and being delighted by how they responded
-          to my touch. Inspired by play, I not only learned how to use
-          computers, but also how powerful they are.
+          to my touch.{" "}
+          <strong>
+            Inspired by play, I not only learned how to use computers, but also
+            how powerful they are
+          </strong>
+          .
         </Paragraph>
         <Figure
           kind="carousel"
@@ -102,13 +106,16 @@ const About = () => (
         />
         <Paragraph>
           For many others in my life, though, computers were more like a
-          minefield than a playground. By the time I was 14, I&apos;d taught
-          enough apprehensive people how to use their computers to understand
-          why so many of them preferred pen and paper. Technology was
-          intimidating, and nobody wanted to break the expensive, confusing box
-          by making one wrong click. That&apos;s a big part of why I taught
-          myself to code. I wanted to help turn more of those minefields into
-          playgrounds.
+          minefield than a playground.{" "}
+          <strong>
+            By the time I was 14, I&apos;d taught enough apprehensive people how
+            to use their computers to understand why so many of them preferred
+            pen and paper
+          </strong>
+          . Technology was intimidating, and nobody wanted to break the
+          expensive, confusing box by making one wrong click. That&apos;s a big
+          part of why I taught myself to code. I wanted to help turn more of
+          those minefields into playgrounds.
         </Paragraph>
       </div>
     </Section>
@@ -119,18 +126,17 @@ const About = () => (
           <Paragraph>
             Being both an engineer and an educator has taught me that
             definitions should always come first, so here are mine:{" "}
-            <strong>interaction</strong> is <em>information in motion</em>, and{" "}
-            <strong>interaction design</strong> is{" "}
-            <em>deciding how that information moves</em>. If interaction is a
-            game of Uno, then interaction design is deciding which of the many
-            conflicting house rules that inevitably come up beforehand will
-            actually be in play.
+            <strong>interaction is information in motion</strong>, and{" "}
+            interaction design is deciding how that information moves. If
+            interaction is a game of Uno, then interaction design is deciding
+            which of the many conflicting house rules that inevitably come up
+            beforehand will actually be in play.
           </Paragraph>
           <Paragraph>
-            For about twelve years now, my personal mission has been to{" "}
-            <strong>enable interaction</strong>, whether it&apos;s between
-            people and software, between one program and another, or between
-            people and ideas. Here&apos;s how:
+            For the past twelve years,{" "}
+            <strong>my personal mission has been to enable interaction</strong>,
+            whether it&apos;s between people and software, between one program
+            and another, or between people and ideas. Here&apos;s how:
           </Paragraph>
         </div>
         <div className="flex flex-col gap-4">
@@ -144,12 +150,13 @@ const About = () => (
       <div className="flex flex-col gap-8">
         <Paragraph>
           When I&apos;m not working or playing games, you&apos;ll probably find
-          me making music (I love to sing, arrange video game music for a
-          cappella chorus, and even compose my own pieces on occasion), binging
-          educational YouTube videos (the plethora of random facts I know have
-          to come from somewhere!), or fiddling with productivity software (yes,
-          really - I&apos;ve spent what I can only describe as an unreasonable
-          amount of time customizing keyboard shortcuts).
+          me <strong>making music</strong> (I love to sing, arrange video game
+          music for a cappella chorus, and even compose my own pieces on
+          occasion), <strong>binging educational YouTube videos</strong> (the
+          plethora of random facts I know have to come from somewhere!), or{" "}
+          <strong>fiddling with productivity software</strong> (yes, really -
+          I&apos;ve spent what I can only describe as an unreasonable amount of
+          time customizing keyboard shortcuts).
         </Paragraph>
         <Figure
           kind="group"
@@ -186,22 +193,13 @@ const About = () => (
                     handles fit in a third of the column */}
                 <div className="font-semibold md:text-sm">
                   {/* `after:` classes stretch each link over its whole card */}
-                  {href.startsWith("mailto:") ? (
-                    <a
-                      href={href}
-                      className="link link-hover after:absolute after:inset-0"
-                    >
-                      {handle}
-                    </a>
-                  ) : (
-                    <ExternalLink
-                      kind="underline"
-                      href={href}
-                      className="after:absolute after:inset-0"
-                    >
-                      {handle}
-                    </ExternalLink>
-                  )}
+                  <ExternalLink
+                    kind="underline"
+                    href={href}
+                    className="after:absolute after:inset-0"
+                  >
+                    {handle}
+                  </ExternalLink>
                 </div>
               </div>
             </Card>

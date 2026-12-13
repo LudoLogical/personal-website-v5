@@ -1,6 +1,6 @@
 import { Boxes, Mail, NotebookPen, Sparkles, Target } from "lucide-react";
 import type { ComponentType } from "react";
-import { FaGithub, FaLinkedin } from "react-icons/fa6";
+import { FaDiscord, FaLinkedin } from "react-icons/fa6";
 import type { CardItem, Picture, Quote } from "@/components/Figure";
 import Mark from "@/components/Mark";
 import type { Organization } from "@/components/OrgName";
@@ -244,9 +244,9 @@ export const CONTACT_METHODS: ContactMethod[] = [
     icon: FaLinkedin,
   },
   {
-    label: "GitHub",
-    handle: "LudoLogical",
-    href: "https://github.com/LudoLogical",
-    icon: FaGithub,
+    label: "Discord",
+    handle: "@ludological",
+    href: "https://discord.com/users/355536854176497668",
+    icon: FaDiscord,
   },
 ];
