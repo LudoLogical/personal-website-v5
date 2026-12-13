@@ -38,13 +38,13 @@ export const PICTURES = {
 // General order: most -> least interesting
 export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
   {
-    src: "/about/video-games/treasure-galaxy.jpg",
-    alt: 'A cartoon astronaut seated at a control console on a floating rock in outer space, with a satellite, a comet, and a ringed planet nearby, above a control panel with gauges labeled "Sunbeams," "Digits," and "Crystals."',
+    src: "/about/video-games/putt-putt-saves-the-zoo.jpg",
+    alt: "A purple cartoon car driving along a dirt path past a watering hole with zebras and antelope, seen over a dashboard that holds a dog and other collected items.",
     width: 640,
     height: 480,
     caption: (
       <>
-        <em>Treasure Galaxy!</em> (1994)
+        <em>Putt-Putt Saves the Zoo</em> (1995)
       </>
     ),
   },
@@ -60,17 +60,6 @@ export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
     ),
   },
   {
-    src: "/about/video-games/putt-putt-saves-the-zoo.jpg",
-    alt: "A purple cartoon car driving along a dirt path past a watering hole with zebras and antelope, seen over a dashboard that holds a dog and other collected items.",
-    width: 640,
-    height: 480,
-    caption: (
-      <>
-        <em>Putt-Putt Saves the Zoo</em> (1995)
-      </>
-    ),
-  },
-  {
     src: "/about/video-games/freddi-fish-and-the-case-of-the-missing-kelp-seeds.png",
     alt: "A yellow cartoon fish holding a seashell, swimming through a dark underwater cave beside a small green fish, above a row of bubbles that hold collected items.",
     width: 640,
@@ -78,6 +67,18 @@ export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
     caption: (
       <>
         <em>Freddi Fish and the Case of the Missing Kelp Seeds</em> (1994)
+      </>
+    ),
+  },
+
+  {
+    src: "/about/video-games/treasure-galaxy.jpg",
+    alt: 'A cartoon astronaut seated at a control console on a floating rock in outer space, with a satellite, a comet, and a ringed planet nearby, above a control panel with gauges labeled "Sunbeams," "Digits," and "Crystals."',
+    width: 640,
+    height: 442,
+    caption: (
+      <>
+        <em>Treasure Galaxy!</em> (1994)
       </>
     ),
   },
