@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import ExternalLink from "@/components/ExternalLink";
 import Eyebrow from "@/components/Eyebrow";
 import InfoDialog from "@/components/InfoDialog";
-import type { default as OrgLogo } from "@/components/OrgLogo";
+import type { default as Mark } from "@/components/Mark";
 import Paragraph from "@/components/Paragraph";
 
 /**
@@ -28,7 +28,7 @@ export type Organization =
        * {@link Organization}. Expected to be a square image with a filled
        * (i.e., not transparent) background. If omitted, the initials of this
        * {@link Organization}'s name are used as a placeholder instead (see
-       * {@link OrgLogo}).
+       * {@link Mark}).
        */
       logo?: string;
 

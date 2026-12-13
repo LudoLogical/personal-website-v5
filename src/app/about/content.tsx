@@ -2,7 +2,7 @@ import { Boxes, Mail, NotebookPen, Sparkles, Target } from "lucide-react";
 import type { ComponentType } from "react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import type { CardItem, Picture, Quote } from "@/components/Figure";
-import OrgLogo from "@/components/OrgLogo";
+import Mark from "@/components/Mark";
 import type { Organization } from "@/components/OrgName";
 import type { SectionHeading } from "@/components/TableOfContents";
 
@@ -127,12 +127,6 @@ export const PRINCIPLES: CardItem[] = [
   },
 ];
 
-const CMU: Organization = {
-  name: "Carnegie Mellon University",
-  href: "https://www.cmu.edu",
-  logo: "/logos/cmu.png",
-};
-
 const CODEDAY: Organization = {
   name: "CodeDay",
   href: "https://www.codeday.org",
@@ -145,7 +139,13 @@ export const TESTIMONIALS: Quote[] = [
     attribution: {
       name: "Hirokazu Shirado",
       title: "MHCI capstone faculty advisor",
-      mark: <OrgLogo organization={CMU} small />,
+      mark: (
+        <Mark
+          name="Hirokazu Shirado"
+          graphic="/about/testimonials/hirokazu-shirado.webp"
+          small
+        />
+      ),
     },
   },
   {
@@ -153,7 +153,13 @@ export const TESTIMONIALS: Quote[] = [
     attribution: {
       name: "Priyal Shrivastava",
       title: "MHCI capstone teammate",
-      mark: <OrgLogo organization={CMU} small />,
+      mark: (
+        <Mark
+          name="Priyal Shrivastava"
+          graphic="/case-studies/vibrant-grants/team/priyal.png"
+          small
+        />
+      ),
     },
   },
   {
@@ -161,7 +167,13 @@ export const TESTIMONIALS: Quote[] = [
     attribution: {
       name: "Raelin Musuraca",
       title: "Director, MHCI Program",
-      mark: <OrgLogo organization={CMU} small />,
+      mark: (
+        <Mark
+          name="Raelin Musuraca"
+          graphic="/about/testimonials/raelin-musuraca.webp"
+          small
+        />
+      ),
     },
   },
   {
@@ -169,14 +181,21 @@ export const TESTIMONIALS: Quote[] = [
     attribution: {
       name: "Michael Kowata",
       title: "CodeDay Labs alum",
-      mark: <OrgLogo organization={CODEDAY} small />,
+      mark: (
+        <Mark
+          name="Michael Kowata"
+          graphic="/about/testimonials/michael-kowata.jpg"
+          small
+        />
+      ),
     },
   },
   {
     text: "When someone takes the time to explain or teach something to me without assuming that I wouldn't understand anyway, [like Ludo did,] that means a lot to me.",
     attribution: {
-      name: "CodeDay Labs alum",
-      mark: <OrgLogo organization={CODEDAY} small />,
+      name: "Anonymous",
+      title: "CodeDay Labs alum",
+      mark: <Mark name={CODEDAY.name} graphic={CODEDAY.logo} small />,
     },
   },
 ];

@@ -4,7 +4,7 @@ import DateRange from "@/components/DateRange";
 import ExternalLink from "@/components/ExternalLink";
 import Eyebrow from "@/components/Eyebrow";
 import type { default as InfoDialog } from "@/components/InfoDialog";
-import OrgLogo from "@/components/OrgLogo";
+import Mark from "@/components/Mark";
 import OrgName, { type Organization } from "@/components/OrgName";
 import { twMerge } from "@/lib/twMerge";
 
@@ -254,7 +254,7 @@ const CaseStudySummary = ({
     {client && (
       <CaseStudySummaryItem
         label="Client"
-        logo={<OrgLogo organization={client} />}
+        logo={<Mark name={client.name} graphic={client.logo} />}
         // Spacious like the TEAM label so that the logo, laid out on wide
         // viewports, aligns with the first portrait beside it
         spacious={!!team}

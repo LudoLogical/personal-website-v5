@@ -13,7 +13,7 @@ import type {
   Video,
 } from "@/components/Figure";
 import type { Insight } from "@/components/InsightHero";
-import OrgLogo from "@/components/OrgLogo";
+import Mark from "@/components/Mark";
 import type { Heading, SectionHeading } from "@/components/TableOfContents";
 import { NUM_GRANT_OPPORTUNITY_PAGES } from "./illustrations";
 
@@ -603,7 +603,7 @@ export const EXECUTIVE_DIRECTOR_TESTIMONIAL: Quote = {
     name: CLIENT_EXECUTIVE_DIRECTOR.name,
     href: CLIENT_EXECUTIVE_DIRECTOR.href,
     title: `Executive Director, ${CLIENT.name}`,
-    mark: <OrgLogo organization={CLIENT} small />,
+    mark: <Mark name={CLIENT.name} graphic={CLIENT.logo} small />,
   },
   featured: true,
 };

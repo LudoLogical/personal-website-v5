@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { default as Expandable } from "@/components/Expandable";
-import OrgLogo from "@/components/OrgLogo";
+import Mark from "@/components/Mark";
 import type { Organization } from "@/components/OrgName";
 import type { default as EducationEntry } from "./EducationEntry";
 import type { default as ExperienceEntry } from "./ExperienceEntry";
@@ -52,7 +52,12 @@ const TimelineItem = ({
 }: TimelineItemProps) => (
   <li data-extra={extra || undefined} className="[--timeline-row-start:0]">
     <div className="timeline-middle">
-      <OrgLogo organization={organization} small className="sm:size-12" />
+      <Mark
+        name={organization.name}
+        graphic={organization.logo}
+        small
+        className="sm:size-12"
+      />
     </div>
     <div className="timeline-end m-0 ms-4 self-start justify-self-stretch sm:ms-6">
       {children}
