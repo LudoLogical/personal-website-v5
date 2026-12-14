@@ -1,19 +1,32 @@
 import {
   BadgeCheck,
-  BookOpenText,
+  Blocks,
+  Boxes,
+  BrainCircuit,
   Briefcase,
-  ChartNetwork,
+  Bug,
+  ChartLine,
+  Component,
+  ConciergeBell,
   Database,
   FlaskConical,
+  GitPullRequest,
   GraduationCap,
   HandHelping,
+  Handshake,
+  IterationCw,
+  ListChecks,
+  MessagesSquare,
+  MousePointerClick,
   Network,
   PenTool,
-  Presentation,
   Puzzle,
   ScanSearch,
+  ScanText,
+  School,
   Server,
   Sparkles,
+  SquareTerminal,
   Trophy,
   Users,
   Workflow,
@@ -21,19 +34,27 @@ import {
 } from "lucide-react";
 import { FaAws, FaJava } from "react-icons/fa6";
 import {
-  SiAngular,
   SiClaude,
+  SiConfluence,
+  SiCplusplus,
   SiCss,
+  SiEslint,
   SiFigma,
   SiGithub,
   SiHtml5,
   SiJavascript,
   SiJira,
+  SiKotlin,
   SiNextdotjs,
+  SiNodedotjs,
   SiNotion,
+  SiPostgresql,
+  SiPrettier,
   SiPython,
   SiReact,
+  SiTailwindcss,
   SiTypescript,
+  SiVercel,
 } from "react-icons/si";
 import ExternalLink from "@/components/ExternalLink";
 import type { Recognition } from "@/components/RecognitionList";
@@ -43,46 +64,6 @@ import type { Education, Experience } from "@/components/Timeline";
 
 // Not annotated as `Record<string, Skill>`, which would let a mistyped key
 // in `EXPERIENCES` (e.g., `ENGINEERING.recat`) compile
-const ENGINEERING = {
-  react: { name: "React", icon: SiReact, featured: true, highlighted: true },
-  nextjs: { name: "Next.js", icon: SiNextdotjs, featured: true },
-  typescript: { name: "TypeScript", icon: SiTypescript, featured: true },
-  javascript: { name: "JavaScript", icon: SiJavascript, featured: true },
-  java: { name: "Java", icon: FaJava, featured: true },
-  python: { name: "Python", icon: SiPython, featured: true },
-  angularjs: { name: "Angular.js", icon: SiAngular },
-  restAPIs: { name: "REST APIs", icon: Server },
-  automatedTesting: { name: "Automated Testing", icon: FlaskConical },
-  dataModeling: { name: "Data Modeling", icon: Database },
-  networkAnalysis: { name: "Network Analysis", icon: ChartNetwork },
-  html: { name: "HTML", icon: SiHtml5 },
-  css: { name: "CSS", icon: SiCss },
-} satisfies Record<string, Skill>;
-
-const TOOLS = {
-  figma: { name: "Figma", icon: SiFigma, featured: true, highlighted: true },
-  notion: { name: "Notion", icon: SiNotion, featured: true },
-  github: { name: "GitHub", icon: SiGithub, featured: true },
-  jira: { name: "Jira", icon: SiJira, featured: true },
-  claudeCode: { name: "Claude Code", icon: SiClaude },
-  aws: { name: "AWS", icon: FaAws },
-} satisfies Record<string, Skill>;
-
-const PRACTICES = {
-  informationArchitecture: {
-    name: "Information Architecture",
-    icon: Network,
-    featured: true,
-    highlighted: true,
-  },
-  diagramming: { name: "Diagramming", icon: Workflow, featured: true },
-  documentation: { name: "Documentation", icon: BookOpenText, featured: true },
-  problemSolving: { name: "Problem Solving", icon: Puzzle, featured: true },
-  mentorship: { name: "Mentorship", icon: HandHelping, featured: true },
-  teamLeadership: { name: "Team Leadership", icon: Users },
-  publicSpeaking: { name: "Public Speaking", icon: Presentation },
-} satisfies Record<string, Skill>;
-
 const DESIGN = {
   aiInteractionDesign: {
     name: "AI Interaction Design",
@@ -90,16 +71,143 @@ const DESIGN = {
     featured: true,
     highlighted: true,
   },
-  uiUxDesign: { name: "UI/UX Design", icon: PenTool },
+  informationArchitecture: {
+    name: "Information Architecture",
+    icon: Network,
+    featured: true,
+    highlighted: true,
+  },
+  uiUxDesign: {
+    name: "UI/UX Design",
+    icon: PenTool,
+    featured: true,
+  },
+  prototyping: {
+    name: "Prototyping",
+    icon: MousePointerClick,
+    featured: true,
+  },
+  designSystems: { name: "Design Systems", icon: Component },
+  serviceDesign: {
+    name: "Service Design",
+    icon: ConciergeBell,
+  },
+
   userResearch: { name: "User Research", icon: ScanSearch },
+  usabilityTesting: { name: "Usability Testing", icon: ListChecks },
+} satisfies Record<string, Skill>;
+
+const ENGINEERING = {
+  aiEngineering: {
+    name: "AI Engineering",
+    icon: BrainCircuit,
+    featured: true,
+    highlighted: true,
+  },
+  softwareArchitecture: {
+    name: "Software Architecture",
+    icon: Blocks,
+    featured: true,
+    highlighted: true,
+  },
+  dataModeling: { name: "Data Modeling", icon: Database, featured: true },
+  debugging: { name: "Debugging", icon: Bug, featured: true },
+  restAPIs: { name: "REST APIs", icon: Server },
+  automatedTesting: { name: "Automated Testing", icon: FlaskConical },
+  webScraping: { name: "Web Scraping", icon: ScanText },
+} satisfies Record<string, Skill>;
+
+const LANGUAGES = {
+  typescript: {
+    name: "TypeScript",
+    icon: SiTypescript,
+    featured: true,
+    highlighted: true,
+  },
+  javascript: { name: "JavaScript", icon: SiJavascript, featured: true },
+  python: { name: "Python", icon: SiPython, featured: true },
+  java: { name: "Java", icon: FaJava, featured: true },
+  kotlin: { name: "Kotlin", icon: SiKotlin },
+  cpp: { name: "C++", icon: SiCplusplus },
+  html: { name: "HTML", icon: SiHtml5 },
+  css: { name: "CSS", icon: SiCss },
+} satisfies Record<string, Skill>;
+
+const FRAMEWORKS_AND_PLATFORMS = {
+  react: { name: "React", icon: SiReact, featured: true, highlighted: true },
+  nextjs: { name: "Next.js", icon: SiNextdotjs, featured: true },
+  nodejs: { name: "Node.js", icon: SiNodedotjs },
+  tailwindCSS: { name: "Tailwind CSS", icon: SiTailwindcss, featured: true },
+  postgreSQL: { name: "PostgreSQL", icon: SiPostgresql, featured: true },
+  vercel: { name: "Vercel", icon: SiVercel },
+  aws: { name: "AWS", icon: FaAws },
+} satisfies Record<string, Skill>;
+
+const DEVELOPER_TOOLS = {
+  claudeCode: {
+    name: "Claude Code",
+    icon: SiClaude,
+    featured: true,
+    highlighted: true,
+  },
+  github: { name: "GitHub", icon: SiGithub, featured: true },
+  eslint: { name: "ESLint", icon: SiEslint },
+  prettier: { name: "Prettier", icon: SiPrettier },
+  terminal: { name: "Terminal", icon: SquareTerminal },
+} satisfies Record<string, Skill>;
+
+const PRODUCT_TOOLS = {
+  figma: { name: "Figma", icon: SiFigma, featured: true, highlighted: true },
+  notion: { name: "Notion", icon: SiNotion, featured: true },
+  jira: { name: "Jira", icon: SiJira, featured: true },
+  confluence: { name: "Confluence", icon: SiConfluence },
+} satisfies Record<string, Skill>;
+
+const WAYS_OF_WORKING = {
+  systemsThinking: {
+    name: "Systems Thinking",
+    icon: Boxes,
+    featured: true,
+    highlighted: true,
+  },
+  problemSolving: { name: "Problem Solving", icon: Puzzle, featured: true },
+  diagramming: { name: "Diagramming", icon: Workflow, featured: true },
+  dataAnalysis: { name: "Data Analysis", icon: ChartLine },
+  agileDevelopment: { name: "Agile Development", icon: IterationCw },
+} satisfies Record<string, Skill>;
+
+const LEADERSHIP_AND_COMMUNITY = {
+  teaching: {
+    name: "Teaching",
+    icon: School,
+    featured: true,
+    highlighted: true,
+  },
+  mentorship: {
+    name: "Mentorship",
+    icon: HandHelping,
+    featured: true,
+  },
+  stakeholderManagement: {
+    name: "Stakeholder Management",
+    icon: Handshake,
+    featured: true,
+  },
+  teamLeadership: { name: "Team Leadership", icon: Users },
+  workshopFacilitation: { name: "Workshop Facilitation", icon: MessagesSquare },
+  openSource: { name: "Open Source", icon: GitPullRequest },
 } satisfies Record<string, Skill>;
 
 // Listed in order of appearance
 export const SKILL_GROUPS: Record<string, Skill[]> = {
-  Engineering: Object.values(ENGINEERING),
-  Tools: Object.values(TOOLS),
-  Practices: Object.values(PRACTICES),
   Design: Object.values(DESIGN),
+  Engineering: Object.values(ENGINEERING),
+  Languages: Object.values(LANGUAGES),
+  "Frameworks & Platforms": Object.values(FRAMEWORKS_AND_PLATFORMS),
+  "Developer Tools": Object.values(DEVELOPER_TOOLS),
+  "Product Tools": Object.values(PRODUCT_TOOLS),
+  "Ways of Working": Object.values(WAYS_OF_WORKING),
+  "Leadership & Community": Object.values(LEADERSHIP_AND_COMMUNITY),
 };
 
 export const EXPERIENCES: Experience[] = [
@@ -135,12 +243,18 @@ export const EXPERIENCES: Experience[] = [
     ],
     links: [{ label: "CodeDay Labs", href: "https://labs.codeday.org" }],
     skills: [
-      PRACTICES.teamLeadership,
-      PRACTICES.mentorship,
-      PRACTICES.publicSpeaking,
-      PRACTICES.informationArchitecture,
-      PRACTICES.problemSolving,
-      TOOLS.github,
+      LEADERSHIP_AND_COMMUNITY.teaching,
+      DESIGN.informationArchitecture,
+      PRODUCT_TOOLS.figma,
+      LEADERSHIP_AND_COMMUNITY.teamLeadership,
+      LEADERSHIP_AND_COMMUNITY.mentorship,
+      WAYS_OF_WORKING.problemSolving,
+      ENGINEERING.debugging,
+      WAYS_OF_WORKING.dataAnalysis,
+      DEVELOPER_TOOLS.terminal,
+      FRAMEWORKS_AND_PLATFORMS.postgreSQL,
+      DEVELOPER_TOOLS.github,
+      LEADERSHIP_AND_COMMUNITY.openSource,
     ],
     featured: true,
   },
@@ -176,14 +290,26 @@ export const EXPERIENCES: Experience[] = [
       },
     ],
     skills: [
+      WAYS_OF_WORKING.systemsThinking,
       DESIGN.aiInteractionDesign,
-      ENGINEERING.react,
-      ENGINEERING.nextjs,
-      ENGINEERING.typescript,
+      PRODUCT_TOOLS.figma,
+      ENGINEERING.aiEngineering,
+      ENGINEERING.softwareArchitecture,
+      DEVELOPER_TOOLS.claudeCode,
+      LANGUAGES.typescript,
+      FRAMEWORKS_AND_PLATFORMS.react,
+      FRAMEWORKS_AND_PLATFORMS.nextjs,
       ENGINEERING.dataModeling,
-      TOOLS.claudeCode,
-      DESIGN.userResearch,
+      DESIGN.prototyping,
+      DESIGN.serviceDesign,
       DESIGN.uiUxDesign,
+      DESIGN.usabilityTesting,
+      DESIGN.userResearch,
+      LEADERSHIP_AND_COMMUNITY.stakeholderManagement,
+      LEADERSHIP_AND_COMMUNITY.workshopFacilitation,
+      LEADERSHIP_AND_COMMUNITY.mentorship,
+      ENGINEERING.webScraping,
+      FRAMEWORKS_AND_PLATFORMS.vercel,
     ],
     featured: true,
   },
@@ -212,11 +338,22 @@ export const EXPERIENCES: Experience[] = [
       },
     ],
     skills: [
-      ENGINEERING.react,
-      ENGINEERING.nextjs,
-      ENGINEERING.typescript,
+      WAYS_OF_WORKING.systemsThinking,
+      ENGINEERING.softwareArchitecture,
+      PRODUCT_TOOLS.figma,
+      LANGUAGES.typescript,
+      FRAMEWORKS_AND_PLATFORMS.react,
+      FRAMEWORKS_AND_PLATFORMS.nextjs,
+      ENGINEERING.dataModeling,
+      DESIGN.serviceDesign,
+      DESIGN.prototyping,
       DESIGN.uiUxDesign,
-      TOOLS.github,
+      DESIGN.designSystems,
+      FRAMEWORKS_AND_PLATFORMS.tailwindCSS,
+      DEVELOPER_TOOLS.eslint,
+      DEVELOPER_TOOLS.prettier,
+      DEVELOPER_TOOLS.github,
+      FRAMEWORKS_AND_PLATFORMS.vercel,
     ],
     featured: true,
   },
@@ -238,10 +375,15 @@ export const EXPERIENCES: Experience[] = [
       "Improved internal documentation by correcting outdated information and creating new diagrams and resources",
     ],
     skills: [
+      LANGUAGES.java,
       ENGINEERING.restAPIs,
+      FRAMEWORKS_AND_PLATFORMS.postgreSQL,
       ENGINEERING.automatedTesting,
-      PRACTICES.documentation,
-      PRACTICES.diagramming,
+      ENGINEERING.debugging,
+      WAYS_OF_WORKING.diagramming,
+      WAYS_OF_WORKING.agileDevelopment,
+      PRODUCT_TOOLS.jira,
+      PRODUCT_TOOLS.confluence,
     ],
     featured: true,
   },
@@ -261,10 +403,15 @@ export const EXPERIENCES: Experience[] = [
       "Migrated a complex Single-Page Application (SPA) from Angular.js to React and added dozens of unit tests",
     ],
     skills: [
-      ENGINEERING.react,
-      ENGINEERING.angularjs,
-      ENGINEERING.javascript,
+      FRAMEWORKS_AND_PLATFORMS.react,
+      LANGUAGES.javascript,
+      DESIGN.prototyping,
+      ENGINEERING.dataModeling,
       ENGINEERING.automatedTesting,
+      ENGINEERING.debugging,
+      WAYS_OF_WORKING.agileDevelopment,
+      PRODUCT_TOOLS.jira,
+      PRODUCT_TOOLS.confluence,
     ],
     featured: true,
   },
@@ -289,7 +436,7 @@ export const EXPERIENCES: Experience[] = [
         href: "https://www.alphaxiv.org/abs/2104.01261",
       },
     ],
-    skills: [ENGINEERING.networkAnalysis],
+    skills: [LANGUAGES.python, WAYS_OF_WORKING.dataAnalysis],
   },
   {
     role: "Early Website Designer",
@@ -311,7 +458,7 @@ export const EXPERIENCES: Experience[] = [
       },
       { label: "Source code", href: "https://github.com/anke-hao/PeopleSV" },
     ],
-    skills: [ENGINEERING.html, ENGINEERING.css, DESIGN.uiUxDesign],
+    skills: [LANGUAGES.html, LANGUAGES.css, DESIGN.uiUxDesign],
   },
 ];
 
