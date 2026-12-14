@@ -26,7 +26,7 @@ An end-to-end grant workflow for community-driven non-profit leaders
 
 ## The Client
 
-Meet **New Sun Rising (NSR), a non-profit incubator** serving Greater Pittsburgh. Think of it as a [Y Combinator](https://www.ycombinator.com/) for public benefit initiatives.
+Meet **New Sun Rising (NSR), a non-profit incubator** serving Greater Pittsburgh. Think of it as a [Y Combinator](https://www.ycombinator.com) for public benefit initiatives.
 
 > **Visual**: `photos/new-sun-rising-team.jpg`
 > **Caption**: (None)
@@ -50,7 +50,7 @@ NSR and its clients were **struggling to secure grant funding**. Its digital ser
 
 ## Our Strategy
 
-**This design challenge implicated many different stakeholders**. We took care to ensure that our work would benefit them all by routinely seeking input from each one throughout the project.
+**This design challenge involved many different stakeholders**. We took care to ensure that our work would benefit them all by routinely seeking input from each one throughout the project.
 
 > **Visual**: Illustrate the following stakeholder groups (given in order from largest to smallest) as labeled circles placed one inside the next: "Community members," "All non-profits," "Client non-profits," and "NSR." Each inner circle should sit low in the one immediately surrounding it so that the outer rings are widest at the top (to accommodate their text labels, except for that of the innermost circle, which should be centered inside it instead). The fills should be shades of yellow that get darker from the outermost circle to the innermost one. Every circle except the outermost should have a thin dark-yellow outline. The "Client non-profits" outline (and only that outline) should be dashed (because the set of client non-profits changes over time).
 > **Caption**: (None)
@@ -59,7 +59,7 @@ NSR and its clients were **struggling to secure grant funding**. Its digital ser
 
 ### Participatory System Mapping
 
-Purpose: Learn how NSR's many services **fit together**
+Purpose: Discover how NSR's many services **fit together**
 
 > **Visuals** and corresponding **captions**:
 > 
@@ -70,7 +70,6 @@ Purpose: Learn how NSR's many services **fit together**
 
 Purpose: Appreciate the **experiences, processes, and pain points** of non-profit leaders
 
-> **Visuals** and corresponding **captions** (which should appear in a carousel):
 > **Visual**: a carousel of photographs (located in `photos/`) showing off the impact that several NSR client non-profits have on their communities. A caption should be displayed alongside each image in the carousel. In order of appearance, the photos and their **captions** are:
 > 
 > - `photos/client-non-profits-001.png`: [Art in the Garden](https://www.newsunrising.org/project/art-in-the-garden/)
@@ -85,14 +84,14 @@ Purpose: Assess how non-profit leaders intuit the **organization and structure**
 
 > **Visuals** and corresponding **captions**:
 > 
-> - `diagrams/dendrogram-mini.png`: This diagram (known as a "[dendrogram](https://en.wikipedia.org/wiki/Dendrogram)") shows how often [card sorting](https://www.nngroup.com/articles/card-sorting-definition/) participants grouped the concepts and content we gave them. Consensus decreases from left to right, so the leftmost merges represent the most common groupings.
+> - `diagrams/dendrogram-mini.png`: This diagram (known as a "[dendrogram](https://en.wikipedia.org/wiki/Dendrogram)") shows how often [card sorting](https://www.nngroup.com/articles/card-sorting-definition/) participants grouped the concepts and content we gave them. Consensus decreases from left to right, so the leftmost merges represent the most common groupings. Expanding this image shows `diagrams/dendrogram-full.png` instead, which labels every concept.
 > - `diagrams/usability-testing.png`: We were particularly interested in NSR's Vibrancy Index because our initial research suggested that it was underutilized. Our testing revealed that few people knew when, why, or even how to use it.
 
-### Other Research Activities
+### Additional Research Activities
 
 - [Directed storytelling](https://www.youtube.com/watch?v=x8OJd4tpMoM)
 - [MoSCoW analysis](https://en.wikipedia.org/wiki/MoSCoW_method)
-- [Mixed-methods](https://www.nngroup.com/articles/mixed-methods-research/) survey
+- [Mixed-methods survey](https://www.nngroup.com/articles/mixed-methods-research/)
 - [Speed dating](https://www.designreference.xyz/ux-methods/ideation/speed-dating)
 - [Co-design](https://ixdf.org/literature/topics/codesign)
 - [Concept testing](https://maze.co/guides/concept-testing/)
@@ -103,8 +102,8 @@ Purpose: Assess how non-profit leaders intuit the **organization and structure**
 
 They excel at qualitative thinking and delivering impact, but struggle with the admin work that keeps their orgs up and running. In their eyes, that extra work gets in the way of doing good.
 
-> **Visual**: the left half of `photos/community-oriented.svg` and the right half of `photos/data-driven.svg`, rendered side-by-side as a single image.
-> **Captions**: COMMUNITY-ORIENTED (for the left half); DATA DRIVEN (for the right half)
+> **Visual**: the left half of `diagrams/community-oriented.svg` and the right half of `diagrams/data-driven.svg`, rendered side-by-side as a single image.
+> **Captions**: COMMUNITY-ORIENTED (for the left half); DATA-DRIVEN (for the right half)
 
 ### Finding relevant grant opportunities can be overwhelming and time-consuming.
 
@@ -138,7 +137,7 @@ When both time and money are hard to come by and existing tools are "good enough
 > 
 > **AMOUNT DUE: 0.00 hrs**
 > 
-> Both receipts should be designed, formatted, and rendered such that their appearances (abstractly) align with that of actual receipts.
+> Both receipts should be designed, formatted, and rendered such that their appearances (abstractly) align with that of actual receipts. They should appear side by side on wide viewports and stacked vertically on narrow ones.
 > 
 > **Caption**: (None)
 
@@ -209,10 +208,19 @@ NSR and its clients **overwhelmingly endorsed** Vibrant Grants as useful, usable
 
 NSR staff also praised our design work as setting a new standard for their organization and have since made plans to **fully integrate Vibrant Grants into their digital service ecosystem**.
 
-> **Visual**: Callout with the following quote from Scott: "The UI \[of Vibrant Grants\] can help us set more modern, more accessible, cleaner ways for the information to be presented on \[NSR's Vibrancy Portal\]."
+> **Visual**: Featured callout with the following quote from Scott, attributed to him as "Executive Director, New Sun Rising" (with NSR's logo): "The UI \[of Vibrant Grants\] can help us set more modern, more accessible, cleaner ways for the information to be presented on \[NSR's Vibrancy Portal\]."
 > **Caption**: (None)
 
 > **Visual**: Callout with the following copy: NSR had already **secured partial funding** less than two weeks after our initial presentation of the near-final concept.
 > **Caption**: (None)
 
 Thanks to Vibrant Grants, NSR and its clients will soon be able to spend significantly less time on grant work and submit stronger, data-rich applications. Instead of being slowed and drained by a never-ending struggle for funding, **non-profit leaders can focus on doing what they do best: actually supporting and improving their communities.**
+
+## Behind the Scenes
+
+- [Final Report](https://drive.google.com/file/d/1UVxNzxAdl2T6pmu-kuVHQAmY5hBDONXi/view?usp=sharing) (Document)
+- [Final Presentation (Slides)](https://drive.google.com/file/d/17HemijgzuVmfemjm05bS7ZpfgORYylsc/view?usp=sharing) (Slides)
+- [Final Presentation (Livestream)](https://drive.google.com/file/d/1vZlGnbEX9vZ7NJV_YbQAhxvJE7f0dshX/view?usp=sharing) (Video)
+- [Final Prototype](https://capstone-project-eight-pied.vercel.app) (Prototype)
+- [Source Code](https://github.com/LudoLogical/capstone-project) (Source Code)
+- [Relevance Formula Docs](https://github.com/LudoLogical/capstone-project/blob/main/docs/RELEVANCE.md) (Document)
