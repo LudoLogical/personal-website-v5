@@ -5,6 +5,18 @@ import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
 import type { DemoVideoTeaser } from "@/components/DemoVideoCard";
 import OrgName, { type Organization } from "@/components/OrgName";
 
+export const INTRO = (
+  <>
+    <strong>
+      Each of these projects began as nothing more than an unmet{" "}
+      <span className="whitespace-nowrap">user need</span>.
+    </strong>{" "}
+    <span className="whitespace-nowrap">Case studies</span> take you through the
+    full story of how I figured out what to build and then made it real; video
+    demos just show off the final product.
+  </>
+);
+
 export const CASE_STUDIES: CaseStudyTeaser[] = [
   VIBRANT_GRANTS_TEASER,
   RENDEZVOUS_AND_MEET_CUTE_TEASER,

@@ -1,5 +1,6 @@
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import CaseStudyCard from "@/components/CaseStudyCard";
 import CharCodeText from "@/components/CharCodeText";
 import ConnectingDotsText from "@/components/ConnectingDotsText";
@@ -148,17 +149,22 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <ul
+      <section
         id="wonderful"
-        aria-label="Case studies"
         className="mx-auto flex w-full max-w-5xl scroll-mt-8 flex-col gap-8 px-6 pb-24"
       >
-        {CASE_STUDIES.map((teaser, i) => (
-          <li key={teaser.href}>
-            <CaseStudyCard teaser={teaser} reversed={i % 2 === 1} />
-          </li>
-        ))}
-      </ul>
+        <ul aria-label="Case studies" className="flex flex-col gap-8">
+          {CASE_STUDIES.map((teaser, i) => (
+            <li key={teaser.href}>
+              <CaseStudyCard teaser={teaser} reversed={i % 2 === 1} />
+            </li>
+          ))}
+        </ul>
+        <Link href="/work" className="btn gap-2 self-end rounded-lg btn-soft">
+          See more of my work
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </section>
     </main>
   );
 };
