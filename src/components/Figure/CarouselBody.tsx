@@ -11,7 +11,6 @@ import DeviceFrame, {
 } from "@/components/DeviceFrame";
 import FloatingButton from "@/components/FloatingButton";
 import Lightbox from "@/components/Lightbox";
-import ProgressSteps from "@/components/ProgressSteps";
 import type { default as ProgressTrack } from "@/components/ProgressTrack";
 import ProgressTracks from "@/components/ProgressTracks";
 import ScrubbingPlayer from "@/components/ScrubbingPlayer";
@@ -250,10 +249,10 @@ export type CarouselBodyProps = {
  * - window videos sit in a window's {@link DeviceFrame}, with the current
  *   video's caption and {@link ProgressTracks} in a {@link StatusBar} at
  *   its bottom;
- * - phone and watch videos sit in their {@link Device}'s
- *   {@link DeviceFrame}, beside {@link ProgressSteps} that list every
- *   caption if this component is wide enough, or else above
- *   {@link ProgressTracks} and the current video's caption.
+ * - phone and watch videos sit in their {@link Device}'s {@link DeviceFrame},
+ *   beside `labeled` {@link ProgressTracks} that list every caption if this
+ *   component is wide enough, or else above {@link ProgressTracks} and the
+ *   current video's caption.
  *
  * Unless `noCaption` is set, the item captions are shown as plain text
  * (never `<figcaption>`s), and every caption is laid out at once so that
@@ -265,9 +264,9 @@ export type CarouselBodyProps = {
  * on to the next video (or back to the first one) when it ends. A picture
  * carousel shows each picture for `itemDuration` before moving on, and its
  * controls pause or resume it. Selecting an item makes it the current one
- * (and resumes a video carousel). The {@link ProgressTrack} or step of the
- * current item fills to show how much of it has played. The carousel is
- * paused by default if the user `prefers-reduced-motion`.
+ * (and resumes a video carousel). The {@link ProgressTrack} of the current
+ * item fills to show how much of it has played. The carousel is paused by
+ * default if the user `prefers-reduced-motion`.
  *
  * If this component is `expandable`, an `"expand"` {@link FloatingButton} in
  * the top-right corner of the current item opens a {@link Lightbox} version
@@ -530,9 +529,10 @@ const CarouselBody = ({
         </DeviceFrame>
 
         {/* Wide layout: every caption, beside the frame. A video without
-            a caption falls back to its `alt` so that its step is named */}
+            a caption falls back to its `alt` so that its track is named */}
         {!noCaption && (
-          <ProgressSteps
+          <ProgressTracks
+            labeled
             labels={videos.map(({ caption, alt }) => caption ?? alt)}
             currentIndex={currentItemIndex}
             className="hidden max-w-60 flex-1 text-lg leading-snug lg:max-w-fit @xl:flex"
