@@ -161,7 +161,7 @@ const CaseStudyCard = ({
       <div className="flex items-center gap-3">
         <Mark name={client.name} graphic={client.logo} small />
         <div className="flex flex-col gap-1">
-          <Eyebrow highlighted>Project</Eyebrow>
+          <Eyebrow highlighted>Case Study</Eyebrow>
           <span className="text-sm text-base-content/60">{client.name}</span>
         </div>
       </div>
@@ -187,9 +187,8 @@ const CaseStudyCard = ({
           </dd>
         </div>
       </dl>
-      {/* TODO: Confirm this label, which Claude drafted */}
       <span className="inline-flex items-center gap-2 font-bold text-primary">
-        Read the case study
+        Learn more
         <ArrowRight
           aria-hidden
           className="size-4 transition-transform group-hover/case-study-card:translate-x-1 motion-reduce:transition-none"
