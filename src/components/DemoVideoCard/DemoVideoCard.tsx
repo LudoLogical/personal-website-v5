@@ -9,7 +9,7 @@ import ExternalLink from "@/components/ExternalLink";
 import Eyebrow from "@/components/Eyebrow";
 import type { default as Lightbox } from "@/components/Lightbox";
 import type { default as OrgName } from "@/components/OrgName";
-import LightboxPlayer from "./LightboxPlayer";
+import YouTubeLightboxTrigger from "./YouTubeLightboxTrigger";
 
 /**
  * The information about a project that a {@link DemoVideoCard}
@@ -138,13 +138,13 @@ const DemoVideoCard = ({
         <h2 className="text-lg leading-tight font-bold text-balance">
           {/* Its hit area is stretched over the whole card, whose
               outline shows when it has focus */}
-          <LightboxPlayer
+          <YouTubeLightboxTrigger
             videoID={videoID}
             title={title}
             className="cursor-pointer text-start after:absolute after:inset-0 focus-visible:outline-none"
           >
             {title}
-          </LightboxPlayer>
+          </YouTubeLightboxTrigger>
         </h2>
         {/* A `<div>` b/c an `OrgName` renders a `<dialog>`, which can't be
             in a `<p>`; its button is raised above the stretched hit area */}

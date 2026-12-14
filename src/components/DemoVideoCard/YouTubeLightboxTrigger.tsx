@@ -15,7 +15,7 @@ const EMBED_ORIGIN = "https://www.youtube-nocookie.com";
  */
 const VIDEO_ASPECT_RATIO = 16 / 9;
 
-export type LightboxPlayerProps = {
+export type YouTubeLightboxTriggerProps = {
   /**
    * The ID of the YouTube video to be played.
    */
@@ -28,7 +28,7 @@ export type LightboxPlayerProps = {
   title: string;
 
   /**
-   * Classes for the `<button>` of this {@link LightboxPlayer}.
+   * Classes for the `<button>` of this {@link YouTubeLightboxTrigger}.
    */
   className?: string;
 
@@ -44,12 +44,12 @@ export type LightboxPlayerProps = {
  * the videos depict their own browser chrome), where it starts playing
  * immediately. The player is loaded only while the {@link Lightbox} is open.
  */
-const LightboxPlayer = ({
+const YouTubeLightboxTrigger = ({
   videoID,
   title,
   className,
   children,
-}: LightboxPlayerProps) => {
+}: YouTubeLightboxTriggerProps) => {
   const [open, setOpen] = useState(false);
 
   return (
@@ -83,4 +83,4 @@ const LightboxPlayer = ({
   );
 };
 
-export default LightboxPlayer;
+export default YouTubeLightboxTrigger;
