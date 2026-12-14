@@ -1,4 +1,4 @@
-import { Boxes, Mail, NotebookPen, Sparkles, Target } from "lucide-react";
+import { Boxes, Mail, Route, Signpost, Sparkles } from "lucide-react";
 import type { ComponentType } from "react";
 import { FaDiscord, FaLinkedin } from "react-icons/fa6";
 import type { CardItem, Picture, Quote } from "@/components/Figure";
@@ -104,7 +104,7 @@ export const SECTION_HEADINGS = {
 } satisfies Record<string, SectionHeading>;
 
 export const FEATURED_PRINCIPLE: CardItem = {
-  icon: NotebookPen,
+  icon: Route,
   title: "Always show your work",
   body: "Good design decisions are most effective when everyone understands the reasoning behind them. That way, engineers get the granular detail they need for implementation, decision makers get a clear picture of the business value, product owners get confirmation that the right user needs are being addressed, and users get products that are as approachable as possible.",
 };
@@ -116,7 +116,7 @@ export const PRINCIPLES: CardItem[] = [
     body: "Screens comprise features, features comprise products, and products change over time. Appearance is important, but so are permissions, accessibility, edge cases, downstream effects, and more.",
   },
   {
-    icon: Target,
+    icon: Signpost,
     title: 'Create "pits of success"',
     body: "The best interfaces make mistakes so hard to make that even first-time users can't help but get it right.",
   },

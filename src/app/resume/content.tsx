@@ -1,35 +1,35 @@
 import {
   BadgeCheck,
   Blocks,
+  BotMessageSquare,
   Boxes,
   BrainCircuit,
   Briefcase,
   Bug,
   ChartLine,
-  Component,
-  ConciergeBell,
   Database,
   FlaskConical,
   GitPullRequest,
   GraduationCap,
-  HandHelping,
   Handshake,
-  IterationCw,
+  LayoutTemplate,
+  Lectern,
   ListChecks,
+  Map,
   MessagesSquare,
-  MousePointerClick,
-  Network,
+  NotebookPen,
   PenTool,
   Puzzle,
-  ScanSearch,
+  RefreshCw,
   ScanText,
-  School,
   Server,
-  Sparkles,
+  Shapes,
+  Sprout,
+  SquareDashedMousePointer,
   SquareTerminal,
+  SwatchBook,
   Trophy,
   Users,
-  Workflow,
   Wrench,
 } from "lucide-react";
 import { FaAws, FaJava } from "react-icons/fa6";
@@ -67,13 +67,13 @@ import type { Education, Experience } from "@/components/Timeline";
 const DESIGN = {
   aiInteractionDesign: {
     name: "AI Interaction Design",
-    icon: Sparkles,
+    icon: BotMessageSquare,
     featured: true,
     highlighted: true,
   },
   informationArchitecture: {
     name: "Information Architecture",
-    icon: Network,
+    icon: LayoutTemplate,
     featured: true,
     highlighted: true,
   },
@@ -84,16 +84,16 @@ const DESIGN = {
   },
   prototyping: {
     name: "Prototyping",
-    icon: MousePointerClick,
+    icon: SquareDashedMousePointer,
     featured: true,
   },
-  designSystems: { name: "Design Systems", icon: Component },
+  designSystems: { name: "Design Systems", icon: SwatchBook },
   serviceDesign: {
     name: "Service Design",
-    icon: ConciergeBell,
+    icon: Map,
   },
 
-  userResearch: { name: "User Research", icon: ScanSearch },
+  userResearch: { name: "User Research", icon: NotebookPen },
   usabilityTesting: { name: "Usability Testing", icon: ListChecks },
 } satisfies Record<string, Skill>;
 
@@ -171,21 +171,21 @@ const WAYS_OF_WORKING = {
     highlighted: true,
   },
   problemSolving: { name: "Problem Solving", icon: Puzzle, featured: true },
-  diagramming: { name: "Diagramming", icon: Workflow, featured: true },
+  diagramming: { name: "Diagramming", icon: Shapes, featured: true },
   dataAnalysis: { name: "Data Analysis", icon: ChartLine },
-  agileDevelopment: { name: "Agile Development", icon: IterationCw },
+  agileDevelopment: { name: "Agile Development", icon: RefreshCw },
 } satisfies Record<string, Skill>;
 
 const LEADERSHIP_AND_COMMUNITY = {
   teaching: {
     name: "Teaching",
-    icon: School,
+    icon: Lectern,
     featured: true,
     highlighted: true,
   },
   mentorship: {
     name: "Mentorship",
-    icon: HandHelping,
+    icon: Sprout,
     featured: true,
   },
   stakeholderManagement: {
