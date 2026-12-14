@@ -14,6 +14,7 @@ import type {
   Video,
 } from "@/components/Figure";
 import type { Insight } from "@/components/InsightHero";
+import Mark from "@/components/Mark";
 import type { Heading, SectionHeading } from "@/components/TableOfContents";
 import { CapabilityTable } from "./illustrations";
 
@@ -162,6 +163,7 @@ export const INSTRUCTOR = {
   href: "https://hcii.cmu.edu/people/meg-neumann",
   title:
     "Assistant Teaching Professor, Human-Computer Interaction Institute, Carnegie Mellon University",
+  portrait: "/case-studies/rendezvous-and-meet-cute/meg-neumann.webp",
 };
 
 export const FEATURED_ACTIVITIES = {
@@ -631,6 +633,7 @@ export const FEATURED_INSTRUCTOR_TESTIMONIAL: Quote = {
     name: INSTRUCTOR.name,
     href: INSTRUCTOR.href,
     title: INSTRUCTOR.title,
+    mark: <Mark name={INSTRUCTOR.name} graphic={INSTRUCTOR.portrait} small />,
   },
   featured: true,
 };

@@ -103,6 +103,7 @@ export const CLIENT: Client = {
 export const CLIENT_EXECUTIVE_DIRECTOR = {
   name: "Scott Wolovich",
   href: "https://www.linkedin.com/in/scott-wolovich-91141033b/",
+  portrait: "/case-studies/vibrant-grants/scott-wolovich.jpg",
 };
 
 export const OUTCOME = (
@@ -621,7 +622,13 @@ export const EXECUTIVE_DIRECTOR_TESTIMONIAL: Quote = {
     name: CLIENT_EXECUTIVE_DIRECTOR.name,
     href: CLIENT_EXECUTIVE_DIRECTOR.href,
     title: `Executive Director, ${CLIENT.name}`,
-    mark: <Mark name={CLIENT.name} graphic={CLIENT.logo} small />,
+    mark: (
+      <Mark
+        name={CLIENT_EXECUTIVE_DIRECTOR.name}
+        graphic={CLIENT_EXECUTIVE_DIRECTOR.portrait}
+        small
+      />
+    ),
   },
   featured: true,
 };
