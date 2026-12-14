@@ -126,7 +126,7 @@ const DemoVideoCard = ({
           className="block size-full object-cover"
         />
       </DeviceFrame>
-      <span className="absolute bottom-4 left-4 grid size-12 place-items-center rounded-full bg-primary text-primary-content shadow-lg transition-transform duration-300 group-hover/demo-video-card:scale-110 motion-reduce:transition-none">
+      <span className="absolute bottom-4 left-4 grid size-12 place-items-center rounded-full bg-neutral text-primary shadow-lg transition-transform duration-300 group-hover/demo-video-card:scale-110 motion-reduce:transition-none">
         {/* Nudged right so that the triangle looks optically centered */}
         <Play className="size-5 translate-x-px fill-current" />
       </span>

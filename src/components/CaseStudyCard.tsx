@@ -189,10 +189,7 @@ const CaseStudyCard = ({
       </dl>
       <span className="inline-flex items-center gap-2 font-bold text-primary">
         Learn more
-        <ArrowRight
-          aria-hidden
-          className="size-4 transition-transform group-hover/case-study-card:translate-x-1 motion-reduce:transition-none"
-        />
+        <ArrowRight aria-hidden className="size-4" />
       </span>
     </div>
 
