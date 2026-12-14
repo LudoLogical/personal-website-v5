@@ -1,9 +1,9 @@
 import { Info } from "lucide-react";
 import { TEASER as RENDEZVOUS_AND_MEET_CUTE_TEASER } from "@/app/work/rendezvous-and-meet-cute/content";
 import { TEASER as VIBRANT_GRANTS_TEASER } from "@/app/work/vibrant-grants/content";
-import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
-import type { DemoVideoTeaser } from "@/components/DemoVideoCard";
-import OrgName, { type Organization } from "@/components/OrgName";
+import type { CaseStudyTeaser } from "@/components/projects/CaseStudyCard";
+import type { DemoVideoTeaser } from "@/components/projects/DemoVideoCard";
+import OrgName, { type Organization } from "@/components/text/OrgName";
 
 export const INTRO = (
   <>

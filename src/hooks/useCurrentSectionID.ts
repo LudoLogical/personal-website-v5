@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import type { default as Section } from "@/components/Section";
-import type { default as Subsection } from "@/components/Subsection";
-import type { default as TableOfContents } from "@/components/TableOfContents";
+import type { default as Section } from "@/components/sections/Section";
+import type { default as Subsection } from "@/components/sections/Subsection";
+import type { default as TableOfContents } from "@/components/sections/TableOfContents";
 
 /**
  * The distance, in pixels, between the top of the viewport and the line

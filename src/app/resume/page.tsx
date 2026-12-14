@@ -1,15 +1,15 @@
 import { Download } from "lucide-react";
 import type { Metadata } from "next";
-import Eyebrow from "@/components/Eyebrow";
-import LabeledExpandable from "@/components/LabeledExpandable";
-import RecognitionList from "@/components/RecognitionList";
-import Section from "@/components/Section";
-import SkillChipGroup from "@/components/SkillChipGroup";
+import RecognitionList from "@/components/career/RecognitionList";
+import SkillChipGroup from "@/components/career/SkillChipGroup";
 import Timeline, {
   EducationEntry,
   ExperienceEntry,
   TimelineItem,
-} from "@/components/Timeline";
+} from "@/components/career/Timeline";
+import Section from "@/components/sections/Section";
+import Eyebrow from "@/components/text/Eyebrow";
+import LabeledExpandable from "@/components/ui/LabeledExpandable";
 import {
   CERTIFICATIONS,
   EDUCATIONS,

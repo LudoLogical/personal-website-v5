@@ -1,4 +1,4 @@
-import type { default as ProgressTrack } from "@/components/ProgressTrack";
+import type { default as ProgressTrack } from "@/components/media/ProgressTrack";
 
 /**
  * Plays the specified video.

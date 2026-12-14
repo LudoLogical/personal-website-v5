@@ -1,10 +1,10 @@
 import { Boxes, Mail, Route, Signpost, Sparkles } from "lucide-react";
 import type { ComponentType } from "react";
 import { FaDiscord, FaLinkedin } from "react-icons/fa6";
-import type { CardItem, Picture, Quote } from "@/components/Figure";
-import Mark from "@/components/Mark";
-import type { Organization } from "@/components/OrgName";
-import type { SectionHeading } from "@/components/TableOfContents";
+import type { CardItem, Picture, Quote } from "@/components/media/Figure";
+import type { SectionHeading } from "@/components/sections/TableOfContents";
+import type { Organization } from "@/components/text/OrgName";
+import Mark from "@/components/ui/Mark";
 
 // TODO: Review the alt text that Claude drafted for each picture
 export const PICTURES = {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Mulish } from "next/font/google";
-import PrimaryNav from "@/components/PrimaryNav";
-import SiteFooter from "@/components/SiteFooter";
+import PrimaryNav from "@/components/site/PrimaryNav";
+import SiteFooter from "@/components/site/SiteFooter";
 import "./globals.css";
 
 const mulish = Mulish({

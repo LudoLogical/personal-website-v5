@@ -1,21 +1,27 @@
 import { Compass, Info } from "lucide-react";
-import type { FeaturedActivity } from "@/components/ActivityAccordionItem";
-import type { AdditionalActivity } from "@/components/AdditionalActivities";
-import { ArtifactKind, type Artifact } from "@/components/ArtifactStrip";
-import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
-import type { Client } from "@/components/CaseStudySummary";
-import ExternalLink from "@/components/ExternalLink";
-import type { FeatureGroup } from "@/components/FeatureGroupShowcase";
 import type {
   Callout,
   CardItem,
   Picture,
   Quote,
   Video,
-} from "@/components/Figure";
-import type { Insight } from "@/components/InsightHero";
-import Mark from "@/components/Mark";
-import type { Heading, SectionHeading } from "@/components/TableOfContents";
+} from "@/components/media/Figure";
+import type { FeaturedActivity } from "@/components/projects/ActivityAccordionItem";
+import type { AdditionalActivity } from "@/components/projects/AdditionalActivities";
+import {
+  ArtifactKind,
+  type Artifact,
+} from "@/components/projects/ArtifactStrip";
+import type { CaseStudyTeaser } from "@/components/projects/CaseStudyCard";
+import type { Client } from "@/components/projects/CaseStudySummary";
+import type { FeatureGroup } from "@/components/projects/FeatureGroupShowcase";
+import type { Insight } from "@/components/projects/InsightHero";
+import type {
+  Heading,
+  SectionHeading,
+} from "@/components/sections/TableOfContents";
+import ExternalLink from "@/components/text/ExternalLink";
+import Mark from "@/components/ui/Mark";
 import { CapabilityTable } from "./illustrations";
 
 export const TITLE = "Bumble Rendezvous and Meet-Cute";

@@ -1,8 +1,8 @@
 import { ArrowRight, PencilLine } from "lucide-react";
 import type { Metadata } from "next";
-import Card from "@/components/Card";
-import CaseStudyCard from "@/components/CaseStudyCard";
-import DemoVideoCard from "@/components/DemoVideoCard";
+import CaseStudyCard from "@/components/projects/CaseStudyCard";
+import DemoVideoCard from "@/components/projects/DemoVideoCard";
+import Card from "@/components/ui/Card";
 import { CASE_STUDIES, DEMO_VIDEOS, INTRO } from "./content";
 
 export const metadata: Metadata = {

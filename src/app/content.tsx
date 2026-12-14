@@ -1,6 +1,5 @@
 import { TEASER as RENDEZVOUS_AND_MEET_CUTE_TEASER } from "@/app/work/rendezvous-and-meet-cute/content";
 import { TEASER as VIBRANT_GRANTS_TEASER } from "@/app/work/vibrant-grants/content";
-import type { CaseStudyTeaser } from "@/components/CaseStudyCard";
 import {
   along,
   anchor,
@@ -8,8 +7,9 @@ import {
   MarkerShape,
   Side,
   type Arrow,
-} from "@/components/DiagramAnimation";
-import type { Levels } from "@/components/IcebergExplainerText";
+} from "@/components/flourishes/DiagramAnimation";
+import type { Levels } from "@/components/flourishes/IcebergExplainerText";
+import type { CaseStudyTeaser } from "@/components/projects/CaseStudyCard";
 
 // TODO: Replace AI-generated tips with hand-written ones
 export const TIPS = [

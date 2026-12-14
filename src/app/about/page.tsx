@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Card from "@/components/Card";
-import ExternalLink from "@/components/ExternalLink";
-import Eyebrow from "@/components/Eyebrow";
-import Figure from "@/components/Figure";
-import Paragraph from "@/components/Paragraph";
-import Section from "@/components/Section";
-import WaveText from "@/components/WaveText";
+import WaveText from "@/components/flourishes/WaveText";
+import Figure from "@/components/media/Figure";
+import Section from "@/components/sections/Section";
+import ExternalLink from "@/components/text/ExternalLink";
+import Eyebrow from "@/components/text/Eyebrow";
+import Paragraph from "@/components/text/Paragraph";
+import Card from "@/components/ui/Card";
 import {
   CONTACT_METHODS,
   EDUTAINMENT_SCREENSHOTS,

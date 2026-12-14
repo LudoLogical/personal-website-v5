@@ -1,14 +1,14 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import CaseStudyCard from "@/components/CaseStudyCard";
-import CharCodeText from "@/components/CharCodeText";
-import ConnectingDotsText from "@/components/ConnectingDotsText";
-import DiagramAnimation from "@/components/DiagramAnimation";
-import HoverOrTapAffordance from "@/components/HoverOrTapAffordance";
-import IcebergExplainerText from "@/components/IcebergExplainerText";
-import SpokenTips from "@/components/SpokenTips";
-import WaveText from "@/components/WaveText";
+import CharCodeText from "@/components/flourishes/CharCodeText";
+import ConnectingDotsText from "@/components/flourishes/ConnectingDotsText";
+import DiagramAnimation from "@/components/flourishes/DiagramAnimation";
+import HoverOrTapAffordance from "@/components/flourishes/HoverOrTapAffordance";
+import IcebergExplainerText from "@/components/flourishes/IcebergExplainerText";
+import SpokenTips from "@/components/flourishes/SpokenTips";
+import WaveText from "@/components/flourishes/WaveText";
+import CaseStudyCard from "@/components/projects/CaseStudyCard";
 import { twMerge } from "@/lib/twMerge";
 import { ARROWS, CASE_STUDIES, DOT_POSITIONS, LEVELS, TIPS } from "./content";
 

@@ -20,7 +20,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Project layout
 
 - `src/app/` holds routes. A route folder holds `page.tsx`, its authored data in `content.tsx`, and bespoke visuals in `illustrations.tsx`.
-- `src/components/` holds shared components. A single-file component is `src/components/Name.tsx`. A component with a CSS module, its own content, helper modules, or subcomponents is a folder `Name/` containing `Name.tsx` and an `index.ts` barrel.
+- `src/components/` holds shared components, grouped by role into lowercase folders: `site/` (site-wide chrome and the logo), `sections/` (section and heading scaffolding and its navigation), `text/` (text primitives), `ui/` (content-agnostic surfaces and controls), `flourishes/` (treatments of display text), `media/` (visuals and their players), `projects/` (blocks that present a project), and `career/` (blocks that present a career history). A single-file component is `src/components/group/Name.tsx`. A component with a CSS module, its own content, helper modules, or subcomponents is a folder `Name/` in its group, containing `Name.tsx` and an `index.ts` barrel. Groups have no barrels, and their names avoid framework terms (no `layout/`, `effects/`).
 - In a component folder, other modules are lowercase nouns named for their concern (`dots.ts`, `timing.ts`, `paths.ts`, `timeline.ts`, `types.ts`, `levels.ts`, `content.ts`), and extracted subcomponents are PascalCase siblings (`LevelPanels.tsx`, `Iceberg.tsx`).
 - `src/hooks/` holds shared hooks, one per file named after the hook (`useTapOutside.ts`). `src/lib/` holds `.d.ts` shims named after packages whose own types can't be imported (`orthogonal-path-finding.d.ts`), each opening with a doc comment that says why it exists, and configured instances of third-party helpers, named after what they export (`twMerge.ts`). `src/utils/` holds shared helper modules, named with lowercase nouns for their concern (`playback.ts`).
 - Files in `public/` are kebab-case (`resume-daniel-ludo-deanda.pdf`, `marks/logos/nebula-labs.png`).
@@ -50,9 +50,9 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Imports
 
 - Order imports in three groups with no blank lines between them: packages, then `@/` aliases, then same-folder `./` paths. Sort each group case-insensitively by path, and put global CSS and CSS modules last.
-- Reach other folders through `@/` (`@/components/Expandable`, `@/hooks/useTapOutside`), never `../`, and import components through their barrels.
+- Reach other folders through `@/` (`@/components/ui/Expandable`, `@/hooks/useTapOutside`), never `../`, and import components through their barrels.
 - Sort the names inside braces case-insensitively, values first and then inline `type` specifiers: `{ along, anchor, free, MarkerShape, Side, type Arrow }`.
-- Use `import type { … }` when every name is a type, inline `type` when mixing, `import Logo, { type LogoProps } from "@/components/Logo";` for a default plus types, and `import type { default as Name, NameOptions } from "./Name";` when the default is needed only as a type. `default` sorts as the word "default" (`{ ConnectingDotsTextOptions, default as ConnectingDotsText }`).
+- Use `import type { … }` when every name is a type, inline `type` when mixing, `import Logo, { type LogoProps } from "@/components/site/Logo";` for a default plus types, and `import type { default as Name, NameOptions } from "./Name";` when the default is needed only as a type. `default` sorts as the word "default" (`{ ConnectingDotsTextOptions, default as ConnectingDotsText }`).
 - `pnpm lint` enforces these rules (except for side-effect imports like `import "./globals.css";`). `import/order` checks the ordering, and `pnpm exec eslint --fix <paths>` applies it. `no-restricted-syntax` flags `import { type … }` and `export { type … }` statements whose names are all types, but it can't fix them since it is a custom rule.
 
 ## Naming

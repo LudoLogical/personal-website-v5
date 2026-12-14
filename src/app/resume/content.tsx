@@ -56,11 +56,11 @@ import {
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
-import ExternalLink from "@/components/ExternalLink";
-import type { Recognition } from "@/components/RecognitionList";
-import type { Skill } from "@/components/SkillChip";
-import type { SectionHeading } from "@/components/TableOfContents";
-import type { Education, Experience } from "@/components/Timeline";
+import type { Recognition } from "@/components/career/RecognitionList";
+import type { Skill } from "@/components/career/SkillChip";
+import type { Education, Experience } from "@/components/career/Timeline";
+import type { SectionHeading } from "@/components/sections/TableOfContents";
+import ExternalLink from "@/components/text/ExternalLink";
 
 // Not annotated as `Record<string, Skill>`, which would let a mistyped key
 // in `EXPERIENCES` (e.g., `ENGINEERING.recat`) compile
