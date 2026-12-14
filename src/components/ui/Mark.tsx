@@ -1,6 +1,22 @@
 import Image from "next/image";
 import { twMerge } from "@/lib/twMerge";
 
+/**
+ * Computes the initials of the specified `name` from its first two words,
+ * ignoring any parentheticals (e.g., "B" for "Bumble (Concept)").
+ * @param name the name whose initials are to be computed
+ * @returns the first character of each of the first two words of the `name`
+ *          that aren't inside parentheses, concatenated
+ */
+const getInitials = (name: string): string =>
+  name
+    .replace(/\([^)]*\)/g, "")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
+
 export type MarkProps = {
   /**
    * The name of the person or organization represented by this
@@ -51,11 +67,7 @@ const Mark = ({ name, graphic, small = false, className }: MarkProps) => (
       />
     ) : (
       <span className="text-sm font-bold text-base-content/60">
-        {name
-          .split(/\s+/)
-          .slice(0, 2)
-          .map((word) => word[0])
-          .join("")}
+        {getInitials(name)}
       </span>
     )}
   </span>
