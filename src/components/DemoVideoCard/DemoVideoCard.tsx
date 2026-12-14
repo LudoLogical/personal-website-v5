@@ -133,8 +133,8 @@ const DemoVideoCard = ({
     </div>
 
     <div className="flex flex-1 flex-col gap-4 p-5">
-      <Eyebrow>Demo Video</Eyebrow>
       <div className="flex flex-col gap-2">
+        <Eyebrow highlighted>Demo Video</Eyebrow>
         <h2 className="text-lg leading-tight font-bold text-balance">
           {/* Its hit area is stretched over the whole card, whose
               outline shows when it has focus */}
