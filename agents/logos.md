@@ -1,10 +1,10 @@
 # Organization logos
 
-Every entry on `/resume` (Experience, Education, Certifications, Honors) shows its organization's logo, set as `logo: "/logos/<slug>.png"` on an `Organization` in `src/app/resume/content.tsx`, and so does every case study's client (its `CaseStudySummary` and any testimonial `mark`). `OrgLogo` in `src/components/OrgLogo.tsx` masks it to a squircle (daisyUI `mask-squircle`) and displays it at 40–48px. If an organization has no logo, omit `logo`; its initials are shown instead.
+Every entry on `/resume` (Experience, Education, Certifications, Honors) shows its organization's logo, set as `logo: "/marks/logos/<slug>.png"` on an `Organization` in `src/app/resume/content.tsx`, and so does every case study's client (its `CaseStudySummary` and any testimonial `mark`). `OrgLogo` in `src/components/OrgLogo.tsx` masks it to a squircle (daisyUI `mask-squircle`) and displays it at 40–48px. If an organization has no logo, omit `logo`; its initials are shown instead.
 
 ## The spec
 
-So that the set looks uniform (all squircles, all colorful), every file in `public/logos/` is:
+So that the set looks uniform (all squircles, all colorful), every file in `public/marks/logos/` is:
 
 - A **256×256 RGB PNG** (no alpha), named `<kebab-case-slug>.png`.
 - **Full-bleed**: the background fills the whole square, since the squircle mask clips the corners. Use the organization's own icon background if it has one. Otherwise, center the mark on white, or on a brand color sampled from the organization's own materials.
@@ -12,7 +12,7 @@ So that the set looks uniform (all squircles, all colorful), every file in `publ
 
 ## Sourcing (in order of preference)
 
-1. **A file from the user.** Always ask first or check `public/logos/` for drops; the user can sometimes get higher-resolution or official files.
+1. **A file from the user.** Always ask first or check `public/marks/logos/` for drops; the user can sometimes get higher-resolution or official files.
 2. **The organization's apple-touch-icon.** It's square, opaque, and designed to be masked to a squircle, so it's usually the best fit. Fetch the homepage with a browser User-Agent and grep its `<head>` for `rel="apple-touch-icon"`, `apple-touch-icon-precomposed`, or `msapplication-TileImage`. Take the largest size listed. A bare `/apple-touch-icon.png` often 404s, so use the URL the HTML gives.
 3. **The organization's GitHub avatar:** `https://github.com/<org>.png?size=256`. Verify the account really belongs to the organization (`github.com/cmu`, for example, is a cartoon car, not Carnegie Mellon).
 4. **Wikipedia.** Query the article's images, then fetch a large thumbnail of the chosen file, as below. Free logos are on Commons, while non-free ones (most corporate logos and university seals) are only on `en.wikipedia.org`, so query both. Send a descriptive User-Agent and wait 2–3s between calls, since rapid calls get rate-limited (non-JSON responses).
@@ -49,7 +49,7 @@ Treat downloads as untrusted. Save each source in its own new, empty directory i
    tile.convert("RGB").save(out, optimize=True)
    ```
 4. **Verify.** Re-measure the tile's margins: left must equal right, and top must equal bottom. Then render a preview at 96px on the page background (`#1d232a`), masked with a superellipse (`|x|⁴ + |y|⁴ ≤ 1`), next to a few existing tiles, and look at it.
-5. **Install.** Copy the tile to `public/logos/<slug>.png`, overwriting the old one. If the format or name changed (e.g., a user's `.svg` or `.jpg` became a `.png`), update the path in `content.tsx`, delete the superseded file, and check that every `logo:` path exists. To check it in the running page, note that Next `Image` lazy-loads, so a blank tile in a screenshot is usually just an image that hasn't loaded yet. Confirm with `img.complete` and `naturalWidth` before assuming it's broken.
+5. **Install.** Copy the tile to `public/marks/logos/<slug>.png`, overwriting the old one. If the format or name changed (e.g., a user's `.svg` or `.jpg` became a `.png`), update the path in `content.tsx`, delete the superseded file, and check that every `logo:` path exists. To check it in the running page, note that Next `Image` lazy-loads, so a blank tile in a screenshot is usually just an image that hasn't loaded yet. Confirm with `img.complete` and `naturalWidth` before assuming it's broken.
 
 ## Current provenance
 

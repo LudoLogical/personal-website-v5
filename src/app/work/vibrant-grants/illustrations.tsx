@@ -85,7 +85,7 @@ export const NUM_GRANT_OPPORTUNITY_PAGES = 16;
 const GRANT_OPPORTUNITY_PAGES = Array.from(
   { length: NUM_GRANT_OPPORTUNITY_PAGES },
   (_, i) =>
-    `/case-studies/vibrant-grants/grant-pages/page-${String(i + 1).padStart(2, "0")}.png`,
+    `/work/vibrant-grants/grant-pages/page-${String(i + 1).padStart(2, "0")}.png`,
 );
 
 /**

@@ -25,7 +25,7 @@ export const SUBTITLE =
 
 export const VIDEOS = {
   search: {
-    src: "/case-studies/vibrant-grants/demos/search.webm",
+    src: "/work/vibrant-grants/demos/search.webm",
     alt: "Find the perfect grant opportunity",
     width: 1920,
     height: 1200,
@@ -33,7 +33,7 @@ export const VIDEOS = {
     caption: "Find the perfect grant opportunity",
   },
   collaboration: {
-    src: "/case-studies/vibrant-grants/demos/collaboration.webm",
+    src: "/work/vibrant-grants/demos/collaboration.webm",
     alt: "Team up with other like-minded organizations",
     width: 1920,
     height: 1200,
@@ -41,7 +41,7 @@ export const VIDEOS = {
     caption: "Team up with other like-minded organizations",
   },
   sources: {
-    src: "/case-studies/vibrant-grants/demos/sources.webm",
+    src: "/work/vibrant-grants/demos/sources.webm",
     alt: "Draw from curated and familiar data sources",
     width: 1920,
     height: 1200,
@@ -49,7 +49,7 @@ export const VIDEOS = {
     caption: "Draw from curated and familiar data sources",
   },
   conversation: {
-    src: "/case-studies/vibrant-grants/demos/conversation.webm",
+    src: "/work/vibrant-grants/demos/conversation.webm",
     alt: "Convert simple conversations into usable impact data",
     width: 1920,
     height: 1200,
@@ -57,7 +57,7 @@ export const VIDEOS = {
     caption: "Convert simple conversations into usable impact data",
   },
   analysis: {
-    src: "/case-studies/vibrant-grants/demos/analysis.webm",
+    src: "/work/vibrant-grants/demos/analysis.webm",
     alt: "Understand relevant data and use it to strengthen grant applications",
     width: 1920,
     height: 1200,
@@ -66,7 +66,7 @@ export const VIDEOS = {
       "Understand relevant data and use it to strengthen grant applications",
   },
   tracking: {
-    src: "/case-studies/vibrant-grants/demos/tracking.webm",
+    src: "/work/vibrant-grants/demos/tracking.webm",
     alt: "Stay on top of every grant from start to finish",
     width: 1920,
     height: 1200,
@@ -74,7 +74,7 @@ export const VIDEOS = {
     caption: "Stay on top of every grant from start to finish",
   },
   noWriting: {
-    src: "/case-studies/vibrant-grants/demos/no-writing.webm",
+    src: "/work/vibrant-grants/demos/no-writing.webm",
     alt: "Leave the Writing to the Experts",
     width: 1920,
     height: 1200,
@@ -97,13 +97,13 @@ export const TIMELINE = { start: "2026-01", end: "2026-07" };
 export const CLIENT: Client = {
   name: "New Sun Rising",
   href: "https://www.newsunrising.org",
-  logo: "/logos/nsr.png",
+  logo: "/marks/logos/nsr.png",
 };
 
 export const CLIENT_EXECUTIVE_DIRECTOR = {
   name: "Scott Wolovich",
   href: "https://www.linkedin.com/in/scott-wolovich-91141033b/",
-  portrait: "/case-studies/vibrant-grants/scott-wolovich.jpg",
+  portrait: "/marks/people/scott-wolovich.jpg",
 };
 
 export const OUTCOME = (
@@ -120,31 +120,31 @@ export const TEAM: TeamMember[] = [
     name: 'Daniel "Ludo" DeAnda',
     href: "https://www.linkedin.com/in/danielchristiandeanda/",
     role: "Lead Engineer",
-    portrait: "/case-studies/vibrant-grants/team/ludo.png",
+    portrait: "/marks/people/daniel-ludo-deanda.png",
   },
   {
     name: "Soyon Kim",
     href: "https://www.linkedin.com/in/soyon-kim/",
     role: "Co-Lead Researcher and Designer",
-    portrait: "/case-studies/vibrant-grants/team/soyon.png",
+    portrait: "/marks/people/soyon-kim.png",
   },
   {
     name: "Anissa Patel",
     href: "https://www.linkedin.com/in/anissa-patel/",
     role: "Project Manager and Data Engineer",
-    portrait: "/case-studies/vibrant-grants/team/anissa.png",
+    portrait: "/marks/people/anissa-patel.png",
   },
   {
     name: "Priyal Shrivastava",
     href: "https://www.linkedin.com/in/priyalshri/",
     role: "Co-Lead Researcher and AI Strategist",
-    portrait: "/case-studies/vibrant-grants/team/priyal.png",
+    portrait: "/marks/people/priyal-shrivastava.png",
   },
   {
     name: "Cameron Thompson",
     href: "https://www.linkedin.com/in/cameron-jaede-thompson/",
     role: "Co-Lead Designer",
-    portrait: "/case-studies/vibrant-grants/team/cameron.png",
+    portrait: "/marks/people/cameron-thompson.png",
   },
 ];
 
@@ -156,7 +156,7 @@ export const TEASER: CaseStudyTeaser = {
   role: TEAM[0].role,
   timeline: TIMELINE,
   picture: {
-    src: "/case-studies/vibrant-grants/cover.png",
+    src: "/work/vibrant-grants/cover.png",
     width: 2559,
     height: 1599,
     device: "window",
@@ -215,13 +215,13 @@ export const FEATURED_RESEARCH_METHODS = {
 
 export const PICTURES = {
   nsrTeam: {
-    src: "/case-studies/vibrant-grants/photos/new-sun-rising-team.jpg",
+    src: "/work/vibrant-grants/photos/new-sun-rising-team.jpg",
     alt: "The New Sun Rising staff cheering with their arms raised in front of an ivy-covered wall.",
     width: 2560,
     height: 1472,
   },
   dataFlowModel: {
-    src: "/case-studies/vibrant-grants/diagrams/data-flow-model-simplified.png",
+    src: "/work/vibrant-grants/diagrams/data-flow-model-simplified.png",
     alt: "A diagram in which more than a dozen generic data stores and processes are joined by a tangle of criss-crossing solid and dashed arrows.",
     width: 2936,
     height: 1988,
@@ -229,7 +229,7 @@ export const PICTURES = {
       "Modeling how data flowed through NSR revealed a disorganized and unnecessarily complex status quo.",
   },
   systemMappingFigurines: {
-    src: "/case-studies/vibrant-grants/photos/system-mapping-figurines.jpg",
+    src: "/work/vibrant-grants/photos/system-mapping-figurines.jpg",
     alt: 'Clay figurines with handwritten labels like "Non Profit," "Social Enterprise," and "Vibrancy Portal" sitting on a wooden table.',
     width: 4032,
     height: 3024,
@@ -237,7 +237,7 @@ export const PICTURES = {
       "We made a custom set of figurines and pre-labeled some based on our initial research.",
   },
   systemMappingInProgress: {
-    src: "/case-studies/vibrant-grants/photos/system-mapping-in-progress.jpg",
+    src: "/work/vibrant-grants/photos/system-mapping-in-progress.jpg",
     alt: "An NSR staff member gesturing at an arrangement of clay figurines, sticky notes, and hand-drawn arrows on a paper-covered table.",
     width: 5712,
     height: 4284,
@@ -245,7 +245,7 @@ export const PICTURES = {
       "NSR staff helped us make a model out of our miniatures in an on-site workshop.",
   },
   dendrogram: {
-    src: "/case-studies/vibrant-grants/diagrams/dendrogram-mini.png",
+    src: "/work/vibrant-grants/diagrams/dendrogram-mini.png",
     alt: "A diagram in which twenty concepts merge into six color-coded clusters at levels of consensus that range from 100% to 50%.",
     width: 1352,
     height: 1212,
@@ -271,7 +271,7 @@ export const PICTURES = {
       </>
     ),
     expanded: {
-      src: "/case-studies/vibrant-grants/diagrams/dendrogram-full.png",
+      src: "/work/vibrant-grants/diagrams/dendrogram-full.png",
       // TODO: Review this alt text, which Claude drafted
       alt: "A diagram in which twenty labeled concepts merge into six color-coded clusters at levels of consensus that range from 100% to 50%. Yellow: Capacity Assessment, Financial Tracking, Virtual Support Center, and Manage Organizational Data. Red: About the Portal and Public Data Explorer. Blue, each unmerged until 50%: Creative Advocacy Playbook, Ecosystem Mapping, and Sustainable Development Goals. Green: Impact Tracking and Data Story Reports. Orange: Explore Community Data, Neighborhood Stories, Community Voices, Environmental Justice Tracks, and Sustainability Sub-Index. Pink, which merges into orange: The Vibrancy Index, Interactive Analysis, Opportunity Sub-Index, and Culture Sub-Index.",
       width: 2279,
@@ -279,7 +279,7 @@ export const PICTURES = {
     },
   },
   usabilityTesting: {
-    src: "/case-studies/vibrant-grants/diagrams/usability-testing.png",
+    src: "/work/vibrant-grants/diagrams/usability-testing.png",
     alt: 'A screenshot of NSR\'s Vibrancy Portal in which specific interface elements are annotated with the design questions "Noticeable?", "Known to users?", "Meaningful?", "Helpful?", and "Important?"',
     width: 1703,
     height: 1471,
@@ -288,7 +288,7 @@ export const PICTURES = {
   },
   // Alt text adapted from the SVG's own `aria-label`, which `<img>` ignores
   communityOriented: {
-    src: "/case-studies/vibrant-grants/diagrams/community-oriented.svg",
+    src: "/work/vibrant-grants/diagrams/community-oriented.svg",
     alt: "A photo of a community supper annotated with handwritten circles and notes about the people in it.",
     width: 540,
     height: 380,
@@ -296,14 +296,14 @@ export const PICTURES = {
   },
   // Alt text adapted from the SVG's own `aria-label`, which `<img>` ignores
   dataDriven: {
-    src: "/case-studies/vibrant-grants/diagrams/data-driven.svg",
+    src: "/work/vibrant-grants/diagrams/data-driven.svg",
     alt: "A photo of a community supper annotated with object labels and confidence scores that evoke computer vision interfaces.",
     width: 540,
     height: 380,
     caption: "Data-driven",
   },
   ingestionMechanism: {
-    src: "/case-studies/vibrant-grants/diagrams/ingestion-mechanism.png",
+    src: "/work/vibrant-grants/diagrams/ingestion-mechanism.png",
     alt: "A flowchart that shows a list of grant hub URLs being supplied to an algorithmic web scraper, the output of which is fed through an AI-powered grant parser before ending up in the Vibrant Grants database.",
     width: 936,
     height: 840,
@@ -312,7 +312,7 @@ export const PICTURES = {
 
 export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
   {
-    src: "/case-studies/vibrant-grants/photos/client-non-profits-001.png",
+    src: "/work/vibrant-grants/photos/client-non-profits-001.png",
     alt: "Four children crouching to examine a tree stump.",
     width: 1458,
     height: 1084,
@@ -326,7 +326,7 @@ export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
     ),
   },
   {
-    src: "/case-studies/vibrant-grants/photos/client-non-profits-002.jpg",
+    src: "/work/vibrant-grants/photos/client-non-profits-002.jpg",
     alt: 'A room full of people seated at round tables and listening to a presenter. A slide projected on the walls reads "Who is in the room?"',
     width: 2560,
     height: 1920,
@@ -340,7 +340,7 @@ export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
     ),
   },
   {
-    src: "/case-studies/vibrant-grants/photos/client-non-profits-003.jpg",
+    src: "/work/vibrant-grants/photos/client-non-profits-003.jpg",
     alt: "A large room in which many neat rows of packed brown paper bags cover the floor.",
     width: 2016,
     height: 1512,
@@ -354,7 +354,7 @@ export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
     ),
   },
   {
-    src: "/case-studies/vibrant-grants/photos/client-non-profits-004.jpg",
+    src: "/work/vibrant-grants/photos/client-non-profits-004.jpg",
     alt: "Three people posing with a painting of raised fists in many skin tones and symbols from various religions above a single yellow bridge.",
     width: 1169,
     height: 894,
@@ -368,7 +368,7 @@ export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
     ),
   },
   {
-    src: "/case-studies/vibrant-grants/photos/client-non-profits-005.jpg",
+    src: "/work/vibrant-grants/photos/client-non-profits-005.jpg",
     alt: "A handful of people sharing coffee and doughnuts around a table in a colorful café.",
     width: 2048,
     height: 1536,

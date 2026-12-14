@@ -23,7 +23,7 @@ Follow these in new and edited code, even where an older line still deviates fro
 - `src/components/` holds shared components. A single-file component is `src/components/Name.tsx`. A component with a CSS module, its own content, helper modules, or subcomponents is a folder `Name/` containing `Name.tsx` and an `index.ts` barrel.
 - In a component folder, other modules are lowercase nouns named for their concern (`dots.ts`, `timing.ts`, `paths.ts`, `timeline.ts`, `types.ts`, `levels.ts`, `content.ts`), and extracted subcomponents are PascalCase siblings (`LevelPanels.tsx`, `Iceberg.tsx`).
 - `src/hooks/` holds shared hooks, one per file named after the hook (`useTapOutside.ts`). `src/lib/` holds `.d.ts` shims named after packages whose own types can't be imported (`orthogonal-path-finding.d.ts`), each opening with a doc comment that says why it exists, and configured instances of third-party helpers, named after what they export (`twMerge.ts`). `src/utils/` holds shared helper modules, named with lowercase nouns for their concern (`playback.ts`).
-- Files in `public/` are kebab-case (`resume-daniel-ludo-deanda.pdf`, `logos/nebula-labs.png`).
+- Files in `public/` are kebab-case (`resume-daniel-ludo-deanda.pdf`, `marks/logos/nebula-labs.png`).
 
 ## Colocation
 
@@ -148,4 +148,4 @@ Follow these in new and edited code, even where an older line still deviates fro
 ## Content and assets
 
 - Don't write or embellish personal content (bio text, resume entries, skills, tips, metadata descriptions) unless the user specifically asks you to. Leave a `TODO` for them instead.
-- Before adding or replacing any organization logo in `public/logos/` (shown on `/resume` and in case studies), read and follow `agents/logos.md`, which covers the spec, sourcing, processing, and provenance of every logo.
+- Before adding or replacing any organization logo in `public/marks/logos/` (shown on `/resume` and in case studies), read and follow `agents/logos.md`, which covers the spec, sourcing, processing, and provenance of every logo.

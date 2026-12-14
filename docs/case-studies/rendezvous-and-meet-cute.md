@@ -257,6 +257,6 @@ Rendezvous and Meet-Cute recreate the thrill of chance encounters with someone s
 
 ## Behind the Scenes
 
-- [Design Brief (Original)](/case-studies/rendezvous-and-meet-cute/artifacts/original-design-brief.pdf) (Document)
-- [Design Brief (My Reframing)](/case-studies/rendezvous-and-meet-cute/artifacts/reframed-design-brief.pdf) (Document)
+- [Design Brief (Original)](/work/rendezvous-and-meet-cute/artifacts/original-design-brief.pdf) (Document)
+- [Design Brief (My Reframing)](/work/rendezvous-and-meet-cute/artifacts/reframed-design-brief.pdf) (Document)
 - [Figma File](https://www.figma.com/design/aLgwZhLon6tuO9HCRjss5Q/project-002) (Design File)

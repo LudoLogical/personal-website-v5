@@ -216,7 +216,7 @@ export const EXPERIENCES: Experience[] = [
     organization: {
       name: "CodeDay",
       href: "https://www.codeday.org",
-      logo: "/logos/codeday.png",
+      logo: "/marks/logos/codeday.png",
     },
     location: "Seattle, Washington",
     isRemote: true,
@@ -263,7 +263,7 @@ export const EXPERIENCES: Experience[] = [
     organization: {
       name: "New Sun Rising",
       href: "https://www.newsunrising.org",
-      logo: "/logos/nsr.png",
+      logo: "/marks/logos/nsr.png",
     },
     context: (
       <ExternalLink
@@ -318,7 +318,7 @@ export const EXPERIENCES: Experience[] = [
     organization: {
       name: "Nebula Labs",
       href: "https://www.utdnebula.com",
-      logo: "/logos/nebula-labs.png",
+      logo: "/marks/logos/nebula-labs.png",
     },
     location: "Richardson, Texas",
     start: "2023-01",
@@ -362,7 +362,7 @@ export const EXPERIENCES: Experience[] = [
     organization: {
       name: "Cvent, Inc.",
       href: "https://www.cvent.com",
-      logo: "/logos/cvent.png",
+      logo: "/marks/logos/cvent.png",
     },
     location: "Dallas, Texas",
     isRemote: true,
@@ -392,7 +392,7 @@ export const EXPERIENCES: Experience[] = [
     organization: {
       name: "Onfleet, Inc.",
       href: "https://onfleet.com",
-      logo: "/logos/onfleet.png",
+      logo: "/marks/logos/onfleet.png",
     },
     location: "San Francisco, California",
     isRemote: true,
@@ -420,7 +420,7 @@ export const EXPERIENCES: Experience[] = [
     organization: {
       name: "University of Texas at Dallas",
       href: "https://www.utdallas.edu",
-      logo: "/logos/ut-dallas.png",
+      logo: "/marks/logos/ut-dallas.png",
     },
     location: "Richardson, Texas",
     start: "2020-05",
@@ -443,7 +443,7 @@ export const EXPERIENCES: Experience[] = [
     // The company's domain (peoplesv.com) has since been parked
     organization: {
       name: "People at Silicon Valley",
-      logo: "/logos/peoplesv.png",
+      logo: "/marks/logos/peoplesv.png",
     },
     location: "Milpitas, California",
     start: "2017-05",
@@ -469,7 +469,7 @@ export const EDUCATIONS: Education[] = [
     institution: {
       name: "Carnegie Mellon University",
       href: "https://www.cmu.edu",
-      logo: "/logos/cmu.png",
+      logo: "/marks/logos/cmu.png",
     },
     start: "2025-08",
     end: "2026-07",
@@ -480,7 +480,7 @@ export const EDUCATIONS: Education[] = [
     institution: {
       name: "University of Texas at Dallas",
       href: "https://www.utdallas.edu",
-      logo: "/logos/ut-dallas.png",
+      logo: "/marks/logos/ut-dallas.png",
     },
     start: "2019-08",
     end: "2023-05",
@@ -514,7 +514,7 @@ export const CERTIFICATIONS: Recognition[] = [
     organization: {
       name: "Coursera",
       href: "https://www.coursera.org",
-      logo: "/logos/coursera.png",
+      logo: "/marks/logos/coursera.png",
     },
     date: "2023-09-01",
   },
@@ -524,7 +524,7 @@ export const CERTIFICATIONS: Recognition[] = [
     organization: {
       name: "State of California",
       href: "https://www.ca.gov",
-      logo: "/logos/california.png",
+      logo: "/marks/logos/california.png",
     },
     date: "2019-06-06",
   },
@@ -536,7 +536,7 @@ export const HONORS: Recognition[] = [
     organization: {
       name: "Homestead High School",
       href: "https://hhs.fuhsd.org",
-      logo: "/logos/homestead.png",
+      logo: "/marks/logos/homestead.png",
     },
     location: "Cupertino, California",
     date: "2019-06-06",
@@ -546,7 +546,7 @@ export const HONORS: Recognition[] = [
     organization: {
       name: "National Merit Scholarship Corporation (NMSC)",
       href: "https://www.nationalmerit.org",
-      logo: "/logos/national-merit.png",
+      logo: "/marks/logos/national-merit.png",
     },
     date: "2019-02",
   },

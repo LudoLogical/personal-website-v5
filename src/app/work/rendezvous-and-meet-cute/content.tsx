@@ -25,7 +25,7 @@ export const SUBTITLE =
 
 export const VIDEOS = {
   senderPremiumRendezvous: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
     alt: "Ask a match to meet up right from your chat",
     width: 616,
     height: 1336,
@@ -33,7 +33,7 @@ export const VIDEOS = {
     caption: "Ask a match to meet up right from your chat",
   },
   receiverRendezvous: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
     alt: "Agree to see each other on a map for 30 minutes",
     width: 616,
     height: 1336,
@@ -41,7 +41,7 @@ export const VIDEOS = {
     caption: "Agree to see each other on a map for 30 minutes",
   },
   senderPremiumMeetCute: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
     alt: "Swipe right on someone nearby and ask to meet up",
     width: 616,
     height: 1336,
@@ -49,7 +49,7 @@ export const VIDEOS = {
     caption: "Swipe right on someone nearby and ask to meet up",
   },
   receiverMeetCute: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
     alt: "See who wants to meet you IRL, even without Premium",
     width: 616,
     height: 1336,
@@ -57,7 +57,7 @@ export const VIDEOS = {
     caption: "See who wants to meet you IRL, even without Premium",
   },
   config: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/config.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/config.webm",
     alt: "Stay in control with opt-in location permissions",
     width: 616,
     height: 1336,
@@ -65,14 +65,14 @@ export const VIDEOS = {
     caption: "Stay in control with opt-in location permissions",
   },
   senderFree: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/sender-free.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/sender-free.webm",
     alt: "Upsell in Context",
     width: 616,
     height: 1336,
     device: "phone",
   },
   watchSenderRendezvous: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
     alt: "Sending a Rendezvous request",
     width: 1098,
     height: 1598,
@@ -80,7 +80,7 @@ export const VIDEOS = {
     caption: "Sending a Rendezvous request",
   },
   watchReceiverRendezvous: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
     alt: "Responding to a Rendezvous request",
     width: 1098,
     height: 1598,
@@ -88,7 +88,7 @@ export const VIDEOS = {
     caption: "Responding to a Rendezvous request",
   },
   watchReceiverHelpMeFind: {
-    src: "/case-studies/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
+    src: "/work/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
     alt: "Close the Distance",
     width: 1098,
     height: 1598,
@@ -109,7 +109,7 @@ export const ROLE = "Sole UX Designer";
 
 export const CLIENT: Client = {
   name: "Bumble (Concept)",
-  logo: "/logos/bumble.png",
+  logo: "/marks/logos/bumble.png",
   note: {
     heading: "Disclaimer",
     icon: Info,
@@ -143,7 +143,7 @@ export const TEASER: CaseStudyTeaser = {
   role: ROLE,
   timeline: TIMELINE,
   picture: {
-    src: "/case-studies/rendezvous-and-meet-cute/cover.png",
+    src: "/work/rendezvous-and-meet-cute/cover.png",
     width: 402,
     height: 874,
     device: "phone",
@@ -163,7 +163,7 @@ export const INSTRUCTOR = {
   href: "https://hcii.cmu.edu/people/meg-neumann",
   title:
     "Assistant Teaching Professor, Human-Computer Interaction Institute, Carnegie Mellon University",
-  portrait: "/case-studies/rendezvous-and-meet-cute/meg-neumann.webp",
+  portrait: "/marks/people/meg-neumann.webp",
 };
 
 export const FEATURED_ACTIVITIES = {
@@ -238,37 +238,37 @@ export const DESIGN_PRINCIPLES_CAPTION = (
 // Listed in the order in which a user would encounter them
 export const USER_FLOWS: Picture[] = [
   {
-    src: "/case-studies/rendezvous-and-meet-cute/user-flows/onboarding-and-settings.png",
+    src: "/work/rendezvous-and-meet-cute/user-flows/onboarding-and-settings.png",
     alt: 'A flowchart titled "Onboarding and Settings" that shows how users grant location permission during onboarding and later toggle precise location and nearby visibility on the settings page.',
     width: 981,
     height: 492,
   },
   {
-    src: "/case-studies/rendezvous-and-meet-cute/user-flows/sending-a-rendezvous-request.png",
+    src: "/work/rendezvous-and-meet-cute/user-flows/sending-a-rendezvous-request.png",
     alt: 'A flowchart titled "Sending a Rendezvous Request" that shows how users start a request from a notification or a chat, how non-Premium users are upsold, and how a sent request can be cancelled, declined, or left to expire.',
     width: 1398,
     height: 624,
   },
   {
-    src: "/case-studies/rendezvous-and-meet-cute/user-flows/responding-to-a-rendezvous-request.png",
+    src: "/work/rendezvous-and-meet-cute/user-flows/responding-to-a-rendezvous-request.png",
     alt: 'A flowchart titled "Responding to a Rendezvous Request" that shows how users respond to a request from a notification, the Chats page, or the People page, and what happens when it\'s accepted, declined, cancelled, or left to expire.',
     width: 1192,
     height: 660,
   },
   {
-    src: "/case-studies/rendezvous-and-meet-cute/user-flows/sending-a-meet-cute-request.png",
+    src: "/work/rendezvous-and-meet-cute/user-flows/sending-a-meet-cute-request.png",
     alt: 'A flowchart titled "Sending a Meet-Cute Request" that shows how users send a request from the People page, how non-Premium users are upsold, and how a basic swipe bypasses the request.',
     width: 1023,
     height: 436,
   },
   {
-    src: "/case-studies/rendezvous-and-meet-cute/user-flows/responding-to-a-meet-cute-request.png",
+    src: "/work/rendezvous-and-meet-cute/user-flows/responding-to-a-meet-cute-request.png",
     alt: 'A flowchart titled "Responding to a Meet-Cute Request" that shows how users respond to a request from the Liked You page, with outcomes that depend on whether they have Premium.',
     width: 964,
     height: 504,
   },
   {
-    src: "/case-studies/rendezvous-and-meet-cute/user-flows/swapping-locations.png",
+    src: "/work/rendezvous-and-meet-cute/user-flows/swapping-locations.png",
     alt: 'A flowchart titled "Swapping Locations" that shows how users view each other\'s locations from a persistent notification or any of four pages, and what the chat logs when a swap expires or either person stops it early.',
     width: 1306,
     height: 525,
@@ -284,7 +284,7 @@ const SWAP_STATUSES_ALT =
 
 export const PICTURES = {
   componentsLockup: {
-    src: "/case-studies/rendezvous-and-meet-cute/components-lockup.png",
+    src: "/work/rendezvous-and-meet-cute/components-lockup.png",
     alt: "A collage of components in Bumble's style, including chat list items, filter chips, profile cards, colored banners, settings rows, tooltips, and a match modal.",
     width: 1672,
     height: 1080,
@@ -292,21 +292,21 @@ export const PICTURES = {
       "Copying Bumble's look and feel accurately meant hand-crafting more than 30 components from scratch.",
   },
   receivedRendezvousRequest: {
-    src: "/case-studies/rendezvous-and-meet-cute/notifications/received-rendezvous-request.png",
+    src: "/work/rendezvous-and-meet-cute/notifications/received-rendezvous-request.png",
     alt: 'An Android notification from Bumble that reads "Jasmine wants to swap locations. Swaps last for 30 minutes. Either of you can stop the swap early at any time." It has Accept and Decline buttons.',
     width: 380,
     height: 152,
     device: "phone",
   },
   receivedMeetCuteRequest: {
-    src: "/case-studies/rendezvous-and-meet-cute/notifications/received-meet-cute-request.png",
+    src: "/work/rendezvous-and-meet-cute/notifications/received-meet-cute-request.png",
     alt: 'An Android notification from Bumble that reads "Someone new wants to meet you! Open the app to see who it is and arrange a meet-cute with them."',
     width: 380,
     height: 124,
     device: "phone",
   },
   swapActive: {
-    src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-active.png",
+    src: "/work/rendezvous-and-meet-cute/notifications/swap-active.png",
     alt: 'An Android notification from Bumble that reads "You\'re swapping locations! Jasmine can see where you are. Time remaining: 29:59." It has View map and Stop swapping buttons.',
     width: 380,
     height: 152,
@@ -314,7 +314,7 @@ export const PICTURES = {
     caption: "During a swap",
   },
   swapEndedEarly: {
-    src: "/case-studies/rendezvous-and-meet-cute/notifications/swap-ended-early.png",
+    src: "/work/rendezvous-and-meet-cute/notifications/swap-ended-early.png",
     alt: 'An Android notification from Bumble that reads "Location swap ended early. Jasmine stopped swapping locations with you."',
     width: 380,
     height: 124,
@@ -322,26 +322,26 @@ export const PICTURES = {
     caption: "If a swap ends early",
   },
   swapStatuses: {
-    src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-horizontal.png",
+    src: "/work/rendezvous-and-meet-cute/state-diagrams/state-diagram-horizontal.png",
     alt: SWAP_STATUSES_ALT,
     width: 662,
     height: 229,
     compact: {
-      src: "/case-studies/rendezvous-and-meet-cute/state-diagrams/state-diagram-vertical.png",
+      src: "/work/rendezvous-and-meet-cute/state-diagrams/state-diagram-vertical.png",
       alt: SWAP_STATUSES_ALT,
       width: 313,
       height: 374,
     },
   },
   almostThereCheckWatch: {
-    src: "/case-studies/rendezvous-and-meet-cute/notifications/almost-there-check-watch.png",
+    src: "/work/rendezvous-and-meet-cute/notifications/almost-there-check-watch.png",
     alt: 'An Android notification from Bumble that reads "You\'re almost there! Need help finding Jasmine? Check the Bumble app on your Pixel Watch 4!"',
     width: 380,
     height: 124,
     device: "phone",
   },
   nearbyUpsell: {
-    src: "/case-studies/rendezvous-and-meet-cute/notifications/nearby-upsell.png",
+    src: "/work/rendezvous-and-meet-cute/notifications/nearby-upsell.png",
     alt: 'An Android notification from Bumble that reads "Jasmine is nearby! Arrange a rendezvous with Premium."',
     width: 380,
     height: 104,
@@ -659,12 +659,12 @@ export const ARTIFACTS_HEADING: Heading = {
 export const ARTIFACTS: Artifact[] = [
   {
     label: "Design Brief (Original)",
-    href: "/case-studies/rendezvous-and-meet-cute/artifacts/original-design-brief.pdf",
+    href: "/work/rendezvous-and-meet-cute/artifacts/original-design-brief.pdf",
     kind: ArtifactKind.Document,
   },
   {
     label: "Design Brief (My Reframing)",
-    href: "/case-studies/rendezvous-and-meet-cute/artifacts/reframed-design-brief.pdf",
+    href: "/work/rendezvous-and-meet-cute/artifacts/reframed-design-brief.pdf",
     kind: ArtifactKind.Document,
   },
   {

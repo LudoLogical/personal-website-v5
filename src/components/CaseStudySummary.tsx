@@ -40,7 +40,7 @@ export type TeamMember = {
  */
 export type Client = Organization & {
   /**
-   * The path (in `public/logos/`) to the logo for this {@link Client}.
+   * The path (in `public/marks/logos/`) to the logo for this {@link Client}.
    * Expected to be a square image with a filled (i.e., not transparent)
    * background.
    */

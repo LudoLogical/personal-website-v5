@@ -24,7 +24,7 @@ export type Organization =
       href?: string;
 
       /**
-       * The path (in `public/logos/`) to the logo for this
+       * The path (in `public/marks/logos/`) to the logo for this
        * {@link Organization}. Expected to be a square image with a filled
        * (i.e., not transparent) background. If omitted, the initials of this
        * {@link Organization}'s name are used as a placeholder instead (see

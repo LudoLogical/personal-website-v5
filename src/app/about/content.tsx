@@ -130,7 +130,7 @@ export const PRINCIPLES: CardItem[] = [
 const CODEDAY: Organization = {
   name: "CodeDay",
   href: "https://www.codeday.org",
-  logo: "/logos/codeday.png",
+  logo: "/marks/logos/codeday.png",
 };
 
 export const FEATURED_TESTIMONIAL: Quote = {
@@ -141,7 +141,7 @@ export const FEATURED_TESTIMONIAL: Quote = {
     mark: (
       <Mark
         name="Hirokazu Shirado"
-        graphic="/about/testimonials/hirokazu-shirado.webp"
+        graphic="/marks/people/hirokazu-shirado.webp"
         small
       />
     ),
@@ -158,7 +158,7 @@ export const TESTIMONIALS: Quote[] = [
       mark: (
         <Mark
           name="Priyal Shrivastava"
-          graphic="/case-studies/vibrant-grants/team/priyal.png"
+          graphic="/marks/people/priyal-shrivastava.png"
           small
         />
       ),
@@ -172,7 +172,7 @@ export const TESTIMONIALS: Quote[] = [
       mark: (
         <Mark
           name="Raelin Musuraca"
-          graphic="/about/testimonials/raelin-musuraca.webp"
+          graphic="/marks/people/raelin-musuraca.webp"
           small
         />
       ),
@@ -186,7 +186,7 @@ export const TESTIMONIALS: Quote[] = [
       mark: (
         <Mark
           name="Michael Kowata"
-          graphic="/about/testimonials/michael-kowata.jpg"
+          graphic="/marks/people/michael-kowata.jpg"
           small
         />
       ),
