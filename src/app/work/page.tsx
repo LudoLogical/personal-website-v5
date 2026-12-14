@@ -53,7 +53,7 @@ const Work = () => (
         </div>
         <a
           href="mailto:hello@danieldeanda.com"
-          className="btn shrink-0 gap-2 self-start rounded-lg btn-soft sm:self-auto"
+          className="btn shrink-0 gap-2 self-auto rounded-lg btn-soft"
         >
           Get in touch
           <ArrowRight aria-hidden className="size-4" />
