@@ -2,6 +2,7 @@
 
 import {
   useEffect,
+  useId,
   useRef,
   useState,
   type PointerEvent,
@@ -9,6 +10,10 @@ import {
 } from "react";
 import useTapOutside from "@/hooks/useTapOutside";
 import { twMerge } from "@/lib/twMerge";
+import {
+  useAffordanceVisits,
+  type default as AffordanceVisitsProvider,
+} from "./AffordanceVisitsProvider";
 
 /**
  * The minimum duration, in milliseconds, for which a single hover
@@ -111,6 +116,10 @@ export type HoverOrTapAffordanceProps = {
  *
  * On touch screens, the visibility of the line (or circle)
  * toggles on tap and the first tap always counts as a visit.
+ *
+ * Inside an {@link AffordanceVisitsProvider}, this component registers
+ * itself while mounted and reports its first visit so that the
+ * provider's descendants can tally visits across the page.
  */
 const HoverOrTapAffordance = ({
   shape = "underline",
@@ -126,6 +135,11 @@ const HoverOrTapAffordance = ({
   const [active, setActive] = useState(false);
   const [visited, setVisited] = useState(false);
 
+  const id = useId();
+  const { registerAffordance, markVisited } = useAffordanceVisits();
+  // `registerAffordance()` returns the cleanup that unregisters `id`
+  useEffect(() => registerAffordance(id), [registerAffordance, id]);
+
   const dwellTimeout = useRef<ReturnType<typeof setTimeout>>(undefined);
   const clearDwellTimeout = () => clearTimeout(dwellTimeout.current);
   // Ensures that an active `dwellTimeout` does not
@@ -133,6 +147,12 @@ const HoverOrTapAffordance = ({
   useEffect(() => clearDwellTimeout, []);
 
   useTapOutside(rootRef, fadeInOnTapOutside && active, () => setActive(false));
+
+  // Only ever invoked while `visited` is still `false` (in this render)
+  const handleVisit = () => {
+    setVisited(true);
+    markVisited(id);
+  };
 
   const isTouchEvent = (e: PointerEvent) => e.pointerType === "touch";
 
@@ -146,10 +166,7 @@ const HoverOrTapAffordance = ({
         if (isTouchEvent(e)) return;
         setActive(true);
         if (!visited) {
-          dwellTimeout.current = setTimeout(
-            () => setVisited(true),
-            VISIT_DWELL_TIME,
-          );
+          dwellTimeout.current = setTimeout(handleVisit, VISIT_DWELL_TIME);
         }
       }}
       onPointerLeave={(e) => {
@@ -160,7 +177,7 @@ const HoverOrTapAffordance = ({
       onPointerUp={(e) => {
         if (!isTouchEvent(e)) return;
         setActive(fadeInOnTapInside ? !active : true);
-        setVisited(true);
+        if (!visited) handleVisit();
       }}
     >
       {/* Raised above the underline so that text descenders cross over it.
