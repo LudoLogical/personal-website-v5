@@ -32,7 +32,7 @@ export const SUBTITLE =
 export const VIDEOS = {
   senderPremiumRendezvous: {
     src: "/work/rendezvous-and-meet-cute/demos/sender-premium-rendezvous.webm",
-    alt: "Ask a match to meet up right from your chat",
+    alt: "A screen recording in which a Premium user opens their chat with a nearby match, asks them to swap locations, and then cancels the request from the Chats page, after which the chat logs that the request was cancelled.",
     width: 616,
     height: 1336,
     device: "phone",
@@ -40,7 +40,7 @@ export const VIDEOS = {
   },
   receiverRendezvous: {
     src: "/work/rendezvous-and-meet-cute/demos/receiver-rendezvous.webm",
-    alt: "Agree to see each other on a map for 30 minutes",
+    alt: "A screen recording in which a user follows a nearby match's request to swap locations from the People page to their chat, accepts the request, sees both of their own and their match's locations on a map, and later stops the swap early, after which the chat logs how it ended.",
     width: 616,
     height: 1336,
     device: "phone",
@@ -48,7 +48,7 @@ export const VIDEOS = {
   },
   senderPremiumMeetCute: {
     src: "/work/rendezvous-and-meet-cute/demos/sender-premium-meet-cute.webm",
-    alt: "Swipe right on someone nearby and ask to meet up",
+    alt: "A screen recording in which a Premium user taps a new button on a nearby potential match's profile. The user then confrims that they want to both swipe right on the potential match and ask to meet up, after which the next profile appears.",
     width: 616,
     height: 1336,
     device: "phone",
@@ -56,7 +56,7 @@ export const VIDEOS = {
   },
   receiverMeetCute: {
     src: "/work/rendezvous-and-meet-cute/demos/receiver-meet-cute.webm",
-    alt: "See who wants to meet you IRL, even without Premium",
+    alt: "A screen recording in which a non-Premium user sees on their Liked You page that a potential match wants to arrange a Meet-Cute, opens a modal dialog explaining what that means, and accepts the Meet-Cute request, which opens a map showing where they both are.",
     width: 616,
     height: 1336,
     device: "phone",
@@ -64,7 +64,7 @@ export const VIDEOS = {
   },
   config: {
     src: "/work/rendezvous-and-meet-cute/demos/config.webm",
-    alt: "Stay in control with opt-in location permissions",
+    alt: 'A screen recording in which a user grants the Bumble app access to their precise location during onboarding. Later, on the Settings page, the user turns off "Let others know when I\'m nearby". They then briefly turn off "Use precise location," which hides the first option.',
     width: 616,
     height: 1336,
     device: "phone",
@@ -72,14 +72,14 @@ export const VIDEOS = {
   },
   senderFree: {
     src: "/work/rendezvous-and-meet-cute/demos/sender-free.webm",
-    alt: "Upsell in Context",
+    alt: "A screen recording in which a non-Premium user taps the Meet-Cute button on a nearby potential match's profile and the Rendezvous button in a chat with a nearby existing match; both actions open an invitation to get Premium instead.",
     width: 616,
     height: 1336,
     device: "phone",
   },
   watchSenderRendezvous: {
     src: "/work/rendezvous-and-meet-cute/demos/watch-sender-rendezvous.webm",
-    alt: "Sending a Rendezvous request",
+    alt: "A recording of a smartwatch screen in which a user opens their chat with a nearby match, sends them a Rendezvous request, and later returns to the chat to cancel it.",
     width: 1098,
     height: 1598,
     device: "watch",
@@ -87,7 +87,7 @@ export const VIDEOS = {
   },
   watchReceiverRendezvous: {
     src: "/work/rendezvous-and-meet-cute/demos/watch-receiver-rendezvous.webm",
-    alt: "Responding to a Rendezvous request",
+    alt: "A recording of a smartwatch screen in which a user opens their chat with a nearby match, notices a Rendezvous request from that match, and accepts it, after which the location swap icon on the match's chat turns green.",
     width: 1098,
     height: 1598,
     device: "watch",
@@ -95,7 +95,7 @@ export const VIDEOS = {
   },
   watchReceiverHelpMeFind: {
     src: "/work/rendezvous-and-meet-cute/demos/watch-receiver-help-me-find.webm",
-    alt: "Close the Distance",
+    alt: 'A recording of a smartwatch screen in which a user taps on a "Help me find" button during a location swap, follows arrows toward their match that appear on the watch face until a celebratory "You made it!" screen appears, and then ends the swap early.',
     width: 1098,
     height: 1598,
     device: "watch",

@@ -35,7 +35,7 @@ export const SUBTITLE =
 export const VIDEOS = {
   search: {
     src: "/work/vibrant-grants/demos/search.webm",
-    alt: "Find the perfect grant opportunity",
+    alt: "A screen recording of Vibrant Grants in which a user searches for food-related grants from the dashboard, sees results sorted by relevance, and clicks on one of them to show its details.",
     width: 1920,
     height: 1200,
     device: "window",
@@ -43,7 +43,7 @@ export const VIDEOS = {
   },
   collaboration: {
     src: "/work/vibrant-grants/demos/collaboration.webm",
-    alt: "Team up with other like-minded organizations",
+    alt: 'A screen recording of Vibrant Grants in which a user lists their organization as open to collaborating on a grant, sees that two other organizations have done the same, and sends one of them a prefilled "warm introduction".',
     width: 1920,
     height: 1200,
     device: "window",
@@ -51,7 +51,7 @@ export const VIDEOS = {
   },
   sources: {
     src: "/work/vibrant-grants/demos/sources.webm",
-    alt: "Draw from curated and familiar data sources",
+    alt: "A screen recording of Vibrant Grants in which a user starts gathering data for a grant application, reviews which sources the application can access, and then selects three of the four relevant data points that were found for analysis.",
     width: 1920,
     height: 1200,
     device: "window",
@@ -59,7 +59,7 @@ export const VIDEOS = {
   },
   conversation: {
     src: "/work/vibrant-grants/demos/conversation.webm",
-    alt: "Convert simple conversations into usable impact data",
+    alt: "A screen recording of Vibrant Grants in which a user gathers data about a report question in conversation with an AI assistant by approving suggestions sourced from their original grant application, mentioning blood pressure screenings to the assistant, and supplying a webpage from which the assistant extracts a workshop count.",
     width: 1920,
     height: 1200,
     device: "window",
@@ -67,7 +67,7 @@ export const VIDEOS = {
   },
   analysis: {
     src: "/work/vibrant-grants/demos/analysis.webm",
-    alt: "Understand relevant data and use it to strengthen grant applications",
+    alt: "A screen recording of Vibrant Grants in which a user submits three data points for analysis and expands one of the cards they get back, which explains a local health statistic in plain language, compares it to county figures, and suggests how to cite it in a grant application.",
     width: 1920,
     height: 1200,
     device: "window",
@@ -76,7 +76,7 @@ export const VIDEOS = {
   },
   tracking: {
     src: "/work/vibrant-grants/demos/tracking.webm",
-    alt: "Stay on top of every grant from start to finish",
+    alt: "A screen recording of Vibrant Grants in which a user responds to a dashboard alert about an overdue report by confirming that they submitted it, which moves the grant on to its next report deadline in the interface.",
     width: 1920,
     height: 1200,
     device: "window",
@@ -84,7 +84,7 @@ export const VIDEOS = {
   },
   noWriting: {
     src: "/work/vibrant-grants/demos/no-writing.webm",
-    alt: "Leave the Writing to the Experts",
+    alt: "A screen recording of Vibrant Grants in which a user reaches the end of a data analysis workflow, downloads every card in that analysis as a PDF for use in writing the application, and saves and exits to the dashboard.",
     width: 1920,
     height: 1200,
     device: "window",
@@ -281,8 +281,7 @@ export const PICTURES = {
     ),
     expanded: {
       src: "/work/vibrant-grants/diagrams/dendrogram-full.png",
-      // TODO: Review this alt text, which Claude drafted
-      alt: "A diagram in which twenty labeled concepts merge into six color-coded clusters at levels of consensus that range from 100% to 50%. Yellow: Capacity Assessment, Financial Tracking, Virtual Support Center, and Manage Organizational Data. Red: About the Portal and Public Data Explorer. Blue, each unmerged until 50%: Creative Advocacy Playbook, Ecosystem Mapping, and Sustainable Development Goals. Green: Impact Tracking and Data Story Reports. Orange: Explore Community Data, Neighborhood Stories, Community Voices, Environmental Justice Tracks, and Sustainability Sub-Index. Pink, which merges into orange: The Vibrancy Index, Interactive Analysis, Opportunity Sub-Index, and Culture Sub-Index.",
+      alt: 'A diagram in which twenty labeled concepts merge into six color-coded clusters at levels of consensus that range from 100% to 50%. The yellow cluster contains "Capacity Assessment," "Financial Tracking," "Virtual Support Center," and "Manage Organizational Data." The orange one contains "Explore Community Data," "Neighborhood Stories," "Community Voices," "Environmental Justice Tracks," and "Sustainability Sub-Index." Pink, which is a sub-cluster of orange, contains "The Vibrancy Index," "Interactive Analysis," "Opportunity Sub-Index," and "Culture Sub-Index." Red contains "About the Portal" and "Public Data Explorer." Green contains "Impact Tracking" and "Data Story Reports." Finally, three blue concepts remain completely isolated until the universal merge at 50% concensus: "Creative Advocacy Playbook," "Ecosystem Mapping," and "Sustainable Development Goals."',
       width: 2279,
       height: 1481,
     },

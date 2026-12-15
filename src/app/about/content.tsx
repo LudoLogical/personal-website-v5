@@ -6,11 +6,10 @@ import type { SectionHeading } from "@/components/sections/TableOfContents";
 import type { Organization } from "@/components/text/OrgName";
 import Mark from "@/components/ui/Mark";
 
-// TODO: Review the alt text that Claude drafted for each picture
 export const PICTURES = {
   portrait: {
     src: "/about/portrait.jpg",
-    alt: 'Daniel "Ludo" DeAnda smiling in a dark suit, a white shirt, and a plaid tie in front of a beige wall.',
+    alt: 'Daniel "Ludo" DeAnda smiling in a white shirt, plaid tie, and black suit with a Triforce pin fixed to the lappel.',
     width: 3456,
     height: 4608,
   },
@@ -19,7 +18,6 @@ export const PICTURES = {
     alt: "Ludo smiling beside a table set up for a tabletop roleplaying game, with open rulebooks, a game master's screen, and a bag of dice.",
     width: 3456,
     height: 3456,
-    // TODO: Replace placeholder caption
     caption: "Preparing to run a new D&D campaign in my old apartment",
   },
   novis: {
@@ -27,19 +25,15 @@ export const PICTURES = {
     alt: 'Nine people, most wearing matching blue "Novis" T-shirts and face masks, posing for a group selfie in an arena.',
     width: 1737,
     height: 1737,
-    // TODO: Replace placeholder caption
     caption:
       "Novis, the a cappella group I was in at UTD, gathering to perform at convocation.",
   },
 } satisfies Record<string, Picture>;
 
-// TODO: Review the alt text that Claude drafted for each screenshot
-// TODO: Replace placeholder captions
-// General order: most -> least interesting
 export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
   {
     src: "/about/video-games/putt-putt-saves-the-zoo.jpg",
-    alt: "A purple cartoon car driving along a dirt path past a watering hole with zebras and antelope, seen over a dashboard that holds a dog and other collected items.",
+    alt: 'A gameplay screenshot from "Putt Putt Saves the Zoo." Putt-Putt is looking down from a dirt path on a small cliff at a watering hole from which animals are drinking.',
     width: 640,
     height: 480,
     caption: (
@@ -50,7 +44,7 @@ export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
   },
   {
     src: "/about/video-games/bookworm-adventures-deluxe.png",
-    alt: 'A green bookworm wearing glasses facing a ghostly Shade in an underworld lair after spelling "GAME" from a grid of letter tiles.',
+    alt: 'A gameplay screenshot from "Bookworm Adventures Deluxe." Lex, the protagonist, faces a ghostly Shade in an underworld lair. The player has spelled the word "GAME" from a grid of letter tiles.',
     width: 1450,
     height: 1079,
     caption: (
@@ -61,7 +55,7 @@ export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
   },
   {
     src: "/about/video-games/freddi-fish-and-the-case-of-the-missing-kelp-seeds.png",
-    alt: "A yellow cartoon fish holding a seashell, swimming through a dark underwater cave beside a small green fish, above a row of bubbles that hold collected items.",
+    alt: 'A gameplay screenshot from "Freddi Fish and the Case of the Missing Kelp Seeds." Freddi fish is holding a glowing, golden seashell and swimming through a dark underwater cave beside his best friend Luther.',
     width: 640,
     height: 480,
     caption: (
@@ -73,7 +67,7 @@ export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
 
   {
     src: "/about/video-games/treasure-galaxy.jpg",
-    alt: 'A cartoon astronaut seated at a control console on a floating rock in outer space, with a satellite, a comet, and a ringed planet nearby, above a control panel with gauges labeled "Sunbeams," "Digits," and "Crystals."',
+    alt: 'A gameplay screenshot from "Treasure Galaxy!" The player character, a cartoon astronaut, is piloting a space buggy near a satellite and a floating island labeled "Measure Mill" while capturing an anthropomorphic asteroid in a laser cage.',
     width: 640,
     height: 442,
     caption: (
@@ -84,7 +78,7 @@ export const EDUTAINMENT_SCREENSHOTS: Picture[] = [
   },
   {
     src: "/about/video-games/reader-rabbit-first-grade-capers-on-cloud-nine.jpg",
-    alt: 'A rabbit and a lion standing beside a pinball-like word game, in which a ball drops through pegs toward the answers "four," "six," and "five" to complete the sentence "An ant has ___ legs."',
+    alt: 'A gameplay screenshot from "Reader Rabbit 1st Grade: Capers on Cloud Nine!" Reader Rabbit and Sam the Lion are standing beside a pachinko-like word game, in which a ball drops through pegs toward slots labeled with answeres to a question. The current labels are "four," "six," and "five," one of which will complete the sentence "An ant has ___ legs."',
     width: 559,
     height: 419,
     caption: (
