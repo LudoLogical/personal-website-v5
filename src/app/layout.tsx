@@ -21,7 +21,7 @@ const RootLayout = ({ children }: LayoutProps<"/">) => (
     data-scroll-behavior="smooth"
     className={`${mulish.variable} h-full font-sans antialiased motion-safe:scroll-smooth`}
   >
-    <body className="flex min-h-full min-w-93.75 flex-col bg-base-300">
+    <body className="flex min-h-full min-w-84 flex-col bg-base-300">
       <PrimaryNav />
       <div className="relative z-10 flex flex-1 flex-col rounded-b-page bg-base-100 shadow-page">
         {children}
