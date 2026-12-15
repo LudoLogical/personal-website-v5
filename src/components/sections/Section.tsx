@@ -39,10 +39,8 @@ const Section = ({
     id={id}
     aria-labelledby={`${id}-heading`}
     className={twMerge(
-      "border-base-content/10 py-12 not-first:border-t",
-      sidebar
-        ? "scroll-mt-32 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10"
-        : "scroll-mt-28",
+      "scroll-mt-28 border-base-content/10 py-12 not-first:border-t",
+      sidebar && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10",
     )}
   >
     <h2
