@@ -19,6 +19,14 @@ export type SectionProps = {
   sidebar?: boolean;
 
   /**
+   * `true` if, on wide viewports, the baseline of the `heading` of this
+   * {@link Section} should align with that of the first line of its content
+   * (rather than their tops aligning), `false` otherwise (and by default).
+   * Has no effect unless `sidebar` is `true`.
+   */
+  baselineAligned?: boolean;
+
+  /**
    * The content of this {@link Section},
    * which may include one or more {@link Subsection}s.
    */
@@ -33,6 +41,7 @@ export type SectionProps = {
 const Section = ({
   heading: { id, label, icon: Icon },
   sidebar = false,
+  baselineAligned = false,
   children,
 }: SectionProps) => (
   <section
@@ -41,6 +50,7 @@ const Section = ({
     className={twMerge(
       "scroll-mt-28 border-base-content/10 py-12 not-first:border-t",
       sidebar && "lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-10",
+      sidebar && baselineAligned && "lg:items-baseline",
     )}
   >
     <h2
@@ -51,10 +61,13 @@ const Section = ({
         Icon ? "flex items-center gap-3" : "text-primary",
         sidebar &&
           "motion-reduce:transition-none lg:sticky lg:top-[calc(var(--primary-nav-inset,0px)+(--spacing(12)))] lg:mb-0 lg:self-start lg:transition-[top] lg:duration-300 lg:ease-out",
+        sidebar && baselineAligned && "lg:self-baseline",
       )}
     >
       {Icon && <Icon aria-hidden className="size-6 shrink-0 text-secondary" />}
-      {label}
+      {/* `self-baseline` so that the heading takes its baseline from
+          its label rather than from the bottom edge of its icon */}
+      <span className="self-baseline">{label}</span>
     </h2>
     {sidebar ? <div className="min-w-0">{children}</div> : children}
   </section>
