@@ -61,14 +61,10 @@ import type { Skill } from "@/components/career/SkillChip";
 import type { Education, Experience } from "@/components/career/Timeline";
 import type { SectionHeading } from "@/components/sections/TableOfContents";
 import ExternalLink from "@/components/text/ExternalLink";
-import HyphenSafe from "@/components/text/HyphenSafe";
 
-export const TAGLINE = (
-  <>
-    <strong>Software Engineer</strong>, Systems Thinker,{" "}
-    <HyphenSafe>Sense-Maker</HyphenSafe>
-  </>
-);
+export const LABELS = {
+  downloadCTA: "Download PDF",
+};
 
 // Not annotated as `Record<string, Skill>`, which would let a mistyped key
 // in `EXPERIENCES` (e.g., `ENGINEERING.recat`) compile

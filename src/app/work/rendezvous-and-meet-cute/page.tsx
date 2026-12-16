@@ -13,6 +13,7 @@ import HyphenSafe from "@/components/text/HyphenSafe";
 import Paragraph from "@/components/text/Paragraph";
 import {
   ADDITIONAL_ACTIVITIES,
+  ADDITIONAL_ACTIVITIES_HEADING,
   ARTIFACTS,
   ARTIFACTS_HEADING,
   CLIENT,
@@ -29,6 +30,7 @@ import {
   INSTRUCTOR_TESTIMONIALS,
   PICTURES,
   PLATFORMS,
+  PROSE,
   RETENTION_CAPTION,
   ROLE,
   SECTION_HEADINGS,
@@ -47,7 +49,7 @@ import {
 } from "./illustrations";
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Daniel "Ludo" DeAnda`,
+  title: TITLE,
   description: SUBTITLE,
 };
 
@@ -90,30 +92,11 @@ const RendezvousAndMeetCute = () => (
       <div className="min-w-0">
         <Section heading={SECTION_HEADINGS.opportunity}>
           <div className="flex flex-col gap-10">
-            <Paragraph>
-              Bumble&apos;s Customer Acquisition Team wanted to convert more
-              free users into paying subscribers by{" "}
-              <strong>
-                using their precise location data to notify them of nearby
-                matches
-              </strong>
-              .
-            </Paragraph>
+            <Paragraph>{PROSE.opportunity.intro}</Paragraph>
             <Figure>
               <NearbyIllustration />
             </Figure>
-            <Paragraph>
-              Location-aware notifications could definitely make meeting up feel
-              more effortless and spontaneous, but I saw an opportunity to make
-              this idea even better by{" "}
-              <strong>
-                focusing on the matches with whom users would actually be open
-                to meeting in person
-              </strong>
-              . That simple change would both make the alerts more relevant and
-              help protect the trust that Bumble has built in the safety of its
-              platform.
-            </Paragraph>
+            <Paragraph>{PROSE.opportunity.reframing}</Paragraph>
             <Figure kind="callout" callout={GUIDING_QUESTION} />
           </div>
         </Section>
@@ -166,7 +149,7 @@ const RendezvousAndMeetCute = () => (
 
             <AdditionalActivities
               activities={ADDITIONAL_ACTIVITIES}
-              heading="Other Design Activities"
+              heading={ADDITIONAL_ACTIVITIES_HEADING}
             />
           </div>
         </Section>
@@ -198,15 +181,7 @@ const RendezvousAndMeetCute = () => (
 
         <Section heading={SECTION_HEADINGS.solution}>
           <div className="flex flex-col gap-10">
-            <Paragraph>
-              <strong>Bumble Rendezvous</strong> and{" "}
-              <strong>Bumble Meet-Cute</strong> allow Premium and Premium+
-              subscribers to ask current matches (Rendezvous) and nearby
-              potential matches (Meet-Cute) to{" "}
-              <strong>swap precise locations for 30 minutes</strong>. Nobody
-              sees anything unless both people agree, and either person can stop
-              the swap at any time.
-            </Paragraph>
+            <Paragraph>{PROSE.solution.intro}</Paragraph>
 
             <div className="flex flex-col gap-12">
               {FEATURE_GROUPS.map((group) => (
@@ -219,11 +194,7 @@ const RendezvousAndMeetCute = () => (
         <Section heading={SECTION_HEADINGS.reception}>
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-6">
-              <Paragraph>
-                Rendezvous and Meet-Cute were praised for both the{" "}
-                <strong>depth of thinking</strong> behind them and the{" "}
-                <strong>craftsmanship</strong> with which they were implemented.
-              </Paragraph>
+              <Paragraph>{PROSE.reception.intro}</Paragraph>
               <Figure
                 kind="testimonials"
                 quotes={[FEATURED_INSTRUCTOR_TESTIMONIAL]}
@@ -231,18 +202,7 @@ const RendezvousAndMeetCute = () => (
               <Figure kind="testimonials" quotes={INSTRUCTOR_TESTIMONIALS} />
             </div>
 
-            <Paragraph>
-              Rendezvous and Meet-Cute recreate the thrill of chance encounters
-              with someone special. Making those moments safe meant designing
-              for every way they could unfold so that the rare person with
-              unpleasant intentions can&apos;t spoil the magic for everyone
-              else.{" "}
-              <strong>
-                The result is a delightful little nudge that helps future
-                couples convert &ldquo;we should meet up sometime&rdquo; into
-                &ldquo;I&apos;m on my way.&rdquo;
-              </strong>
-            </Paragraph>
+            <Paragraph>{PROSE.reception.conclusion}</Paragraph>
 
             <ArtifactStrip artifacts={ARTIFACTS} heading={ARTIFACTS_HEADING} />
           </div>

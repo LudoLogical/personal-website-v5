@@ -1,6 +1,6 @@
-import { Boxes, Mail, Route, Signpost, Sparkles } from "lucide-react";
+import { Boxes, Route, Signpost, Sparkles } from "lucide-react";
 import type { ComponentType } from "react";
-import { FaDiscord, FaLinkedin } from "react-icons/fa6";
+import { ACCOUNTS } from "@/app/content";
 import type { CardItem, Picture, Quote } from "@/components/media/Figure";
 import type { SectionHeading } from "@/components/sections/TableOfContents";
 import type { Organization } from "@/components/text/OrgName";
@@ -96,6 +96,114 @@ export const SECTION_HEADINGS = {
   testimonials: { id: "testimonials", label: "Testimonials" },
   chat: { id: "lets-chat", label: "Let's chat!" },
 } satisfies Record<string, SectionHeading>;
+
+// Keyed like `SECTION_HEADINGS`, then by each paragraph's role
+export const PROSE = {
+  header: {
+    bio: (
+      <>
+        I&apos;m a UX engineer (that&apos;s software engineering + user
+        experience design) and tech educator currently based in Dallas-Fort
+        Worth. I have a natural knack for designing with entire systems in mind
+        and for helping cross-functional teams align on the &ldquo;why&rdquo;
+        behind every decision.
+      </>
+    ),
+    status: (
+      <>
+        Right now, I&apos;m the Director of Student Experience at CodeDay, the
+        same nonprofit whose hackathons got me hooked in high school.{" "}
+        <strong>
+          I&apos;m currently looking for my next place in the software space
+        </strong>
+        , so if you&apos;re hiring,{" "}
+        <a
+          href={`#${SECTION_HEADINGS.chat.id}`}
+          className="link decoration-current/40 underline-offset-2 transition-colors hover:decoration-current motion-reduce:transition-none"
+        >
+          I&apos;d love to chat
+        </a>
+        !
+      </>
+    ),
+  },
+  origin: {
+    play: (
+      <>
+        If you&apos;re like most people, you&apos;re probably curious about my
+        nickname. &ldquo;Ludo&rdquo; is Latin for &ldquo;I play,&rdquo; and
+        I&apos;ve loved games of all kinds for my entire life. In fact, some of
+        my earliest memories are of playing edutainment games like{" "}
+        <em>Putt-Putt</em> and <em>Freddi Fish</em> on my parents&apos; ancient
+        Windows 98 computer and being delighted by how they responded to my
+        touch.{" "}
+        <strong>
+          Inspired by play, I not only learned how to use computers, but also
+          how powerful they are
+        </strong>
+        .
+      </>
+    ),
+    teaching: (
+      <>
+        For many others in my life, though, computers were more like a minefield
+        than a playground.{" "}
+        <strong>
+          By the time I was 14, I&apos;d taught enough apprehensive people how
+          to use their computers to understand why so many of them preferred pen
+          and paper
+        </strong>
+        . Technology was intimidating, and nobody wanted to break the expensive,
+        confusing box by making one wrong click. That&apos;s a big part of why I
+        taught myself to code. I wanted to help turn more of those minefields
+        into playgrounds.
+      </>
+    ),
+  },
+  approach: {
+    definitions: (
+      <>
+        Being both an engineer and an educator has taught me that definitions
+        should always come first, so here are mine:{" "}
+        <strong>interaction is information in motion</strong>, and interaction
+        design is deciding how that information moves. If interaction is a game
+        of Uno, then interaction design is deciding which of the many
+        conflicting house rules that inevitably come up beforehand will actually
+        be in play.
+      </>
+    ),
+    mission: (
+      <>
+        For the past twelve years,{" "}
+        <strong>my personal mission has been to enable interaction</strong>,
+        whether it&apos;s between people and software, between one program and
+        another, or between people and ideas. Here&apos;s how:
+      </>
+    ),
+  },
+  life: {
+    intro: (
+      <>
+        When I&apos;m not working or playing games, you&apos;ll probably find me{" "}
+        <strong>making music</strong> (I love to sing, arrange video game music
+        for a cappella chorus, and even compose my own pieces on occasion),{" "}
+        <strong>binging educational YouTube videos</strong> (the plethora of
+        random facts I know have to come from somewhere!), or{" "}
+        <strong>fiddling with productivity software</strong> (yes, really -
+        I&apos;ve spent what I can only describe as an unreasonable amount of
+        time customizing keyboard shortcuts).
+      </>
+    ),
+  },
+  testimonials: {
+    intro: (
+      <>
+        I&apos;ve been honored to have some very nice things said about me and
+        my work recently. Here are a few of them.
+      </>
+    ),
+  },
+};
 
 export const FEATURED_PRINCIPLE: CardItem = {
   icon: Route,
@@ -225,22 +333,7 @@ type ContactMethod = {
 };
 
 export const CONTACT_METHODS: ContactMethod[] = [
-  {
-    label: "Email",
-    handle: "hello@danieldeanda.com",
-    href: "mailto:hello@danieldeanda.com",
-    icon: Mail,
-  },
-  {
-    label: "LinkedIn",
-    handle: "danielchristiandeanda",
-    href: "https://www.linkedin.com/in/danielchristiandeanda/",
-    icon: FaLinkedin,
-  },
-  {
-    label: "Discord",
-    handle: "@ludological",
-    href: "https://discord.com/users/355536854176497668",
-    icon: FaDiscord,
-  },
+  ACCOUNTS.email,
+  ACCOUNTS.linkedIn,
+  ACCOUNTS.discord,
 ];

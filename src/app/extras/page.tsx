@@ -11,7 +11,7 @@ import {
 } from "./content";
 
 export const metadata: Metadata = {
-  title: 'Extras | Daniel "Ludo" DeAnda',
+  title: "Extras",
   // description: '', TODO
 };
 

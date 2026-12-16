@@ -14,10 +14,10 @@ import Paragraph from "@/components/text/Paragraph";
 import {
   ACCEPTANCE_TESTING_TESTIMONIALS,
   ADDITIONAL_RESEARCH_METHODS,
+  ADDITIONAL_RESEARCH_METHODS_HEADING,
   ARTIFACTS,
   ARTIFACTS_HEADING,
   CLIENT,
-  CLIENT_INTRO,
   CLIENT_NON_PROFIT_PHOTOS,
   EXECUTIVE_DIRECTOR_TESTIMONIAL,
   FEATURE_GROUPS,
@@ -28,6 +28,7 @@ import {
   OUTCOME,
   PARTIAL_FUNDING_CALLOUT,
   PICTURES,
+  PROSE,
   SECTION_HEADINGS,
   SERVICES,
   SUBTITLE,
@@ -42,7 +43,7 @@ import {
 } from "./illustrations";
 
 export const metadata: Metadata = {
-  title: `${TITLE} | Daniel "Ludo" DeAnda`,
+  title: TITLE,
   description: SUBTITLE,
 };
 
@@ -85,13 +86,10 @@ const VibrantGrants = () => (
       <div className="min-w-0">
         <Section heading={SECTION_HEADINGS.client}>
           <div className="flex flex-col gap-8">
-            <Paragraph>{CLIENT_INTRO}</Paragraph>
+            <Paragraph>{PROSE.client.intro}</Paragraph>
             <Figure kind="picture" picture={PICTURES.nsrTeam} />
             <div className="flex flex-col gap-4">
-              <Paragraph>
-                NSR delivers on its mission of inspiring community-driven
-                development in three key ways:
-              </Paragraph>
+              <Paragraph>{PROSE.client.services}</Paragraph>
               <Figure kind="cards" cards={SERVICES} columns={3} />
             </div>
           </div>
@@ -99,14 +97,7 @@ const VibrantGrants = () => (
 
         <Section heading={SECTION_HEADINGS.opportunity}>
           <div className="flex flex-col gap-8">
-            <Paragraph>
-              NSR and its clients were{" "}
-              <strong>struggling to secure grant funding</strong>. Its digital
-              service ecosystem had the potential to help with that, but it had
-              grown into a fragmented and unwieldy set of tools that were each
-              built to address a specific, emergent need. We were challenged to
-              tackle this problem.
-            </Paragraph>
+            <Paragraph>{PROSE.opportunity.intro}</Paragraph>
             <Figure
               kind="picture"
               picture={PICTURES.dataFlowModel}
@@ -117,13 +108,7 @@ const VibrantGrants = () => (
 
         <Section heading={SECTION_HEADINGS.strategy}>
           <div className="flex flex-col gap-10">
-            <Paragraph>
-              <strong>
-                This design challenge involved many different stakeholders
-              </strong>
-              . We took care to ensure that our work would benefit them all by
-              routinely seeking input from each one throughout the project.
-            </Paragraph>
+            <Paragraph>{PROSE.strategy.intro}</Paragraph>
             <Figure width="small">
               <StakeholderDiagram />
             </Figure>
@@ -186,7 +171,7 @@ const VibrantGrants = () => (
 
             <AdditionalActivities
               activities={ADDITIONAL_RESEARCH_METHODS}
-              heading="Additional Research Activities"
+              heading={ADDITIONAL_RESEARCH_METHODS_HEADING}
             />
           </div>
         </Section>
@@ -220,11 +205,7 @@ const VibrantGrants = () => (
 
         <Section heading={SECTION_HEADINGS.solution}>
           <div className="flex flex-col gap-10">
-            <Paragraph>
-              <strong>Vibrant Grants</strong> empowers non-profit leaders at
-              every step of the grant lifecycle, from finding and applying for
-              grants to reporting on their outcomes.
-            </Paragraph>
+            <Paragraph>{PROSE.solution.intro}</Paragraph>
 
             <div className="flex flex-col gap-12">
               {FEATURE_GROUPS.map((group) => (
@@ -237,10 +218,7 @@ const VibrantGrants = () => (
         <Section heading={SECTION_HEADINGS.impact}>
           <div className="flex flex-col gap-10">
             <div className="flex flex-col gap-6">
-              <Paragraph>
-                NSR and its clients <strong>overwhelmingly endorsed</strong>{" "}
-                Vibrant Grants as useful, usable, and a powerful time saver.
-              </Paragraph>
+              <Paragraph>{PROSE.impact.intro}</Paragraph>
               <Figure
                 kind="testimonials"
                 quotes={ACCEPTANCE_TESTING_TESTIMONIALS}
@@ -248,15 +226,7 @@ const VibrantGrants = () => (
             </div>
 
             <div className="flex flex-col gap-6">
-              <Paragraph>
-                NSR staff also praised our design work as setting a new standard
-                for their organization and have since made plans to{" "}
-                <strong>
-                  fully integrate Vibrant Grants into their digital service
-                  ecosystem
-                </strong>
-                .
-              </Paragraph>
+              <Paragraph>{PROSE.impact.integration}</Paragraph>
               <Figure
                 kind="testimonials"
                 quotes={[EXECUTIVE_DIRECTOR_TESTIMONIAL]}
@@ -264,16 +234,7 @@ const VibrantGrants = () => (
               <Figure kind="callout" callout={PARTIAL_FUNDING_CALLOUT} />
             </div>
 
-            <Paragraph>
-              Thanks to Vibrant Grants, NSR and its clients will soon be able to
-              spend significantly less time on grant work and submit stronger,
-              data-rich applications. Instead of being slowed and drained by a
-              never-ending struggle for funding,{" "}
-              <strong>
-                non-profit leaders can focus on doing what they do best:
-                actually supporting and improving their communities.
-              </strong>
-            </Paragraph>
+            <Paragraph>{PROSE.impact.conclusion}</Paragraph>
 
             <ArtifactStrip artifacts={ARTIFACTS} heading={ARTIFACTS_HEADING} />
           </div>

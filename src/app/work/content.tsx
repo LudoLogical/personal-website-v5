@@ -15,6 +15,11 @@ export const INTRO = (
   </>
 );
 
+export const LABELS = {
+  demoVideos: "Demo videos",
+  contactCTA: "Get in touch",
+};
+
 export const CASE_STUDIES: CaseStudyTeaser[] = [
   VIBRANT_GRANTS_TEASER,
   RENDEZVOUS_AND_MEET_CUTE_TEASER,

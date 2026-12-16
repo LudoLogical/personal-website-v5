@@ -1,3 +1,12 @@
+import { Mail } from "lucide-react";
+import type { ComponentType } from "react";
+import {
+  FaCodepen,
+  FaDiscord,
+  FaGithub,
+  FaLinkedin,
+  FaReddit,
+} from "react-icons/fa6";
 import { TEASER as RENDEZVOUS_AND_MEET_CUTE_TEASER } from "@/app/work/rendezvous-and-meet-cute/content";
 import { TEASER as VIBRANT_GRANTS_TEASER } from "@/app/work/vibrant-grants/content";
 import {
@@ -10,6 +19,82 @@ import {
 } from "@/components/flourishes/DiagramAnimation";
 import type { Levels } from "@/components/flourishes/IcebergExplainerText";
 import type { CaseStudyTeaser } from "@/components/projects/CaseStudyCard";
+
+/**
+ * One of the site owner's accounts (or addresses), linked
+ * from the site's chrome and from the routes that list it.
+ */
+type Account = {
+  /**
+   * The name of the service that hosts this {@link Account} (e.g., "Email").
+   */
+  label: string;
+
+  /**
+   * The address or username of this {@link Account}.
+   * Omitted if no route displays it.
+   */
+  handle?: string;
+
+  /**
+   * The target URL of links to this {@link Account}.
+   */
+  href: string;
+
+  /**
+   * The icon that represents this {@link Account}.
+   */
+  icon: ComponentType<{ className?: string; "aria-hidden"?: boolean }>;
+};
+
+// Site-wide content, imported by other routes and
+// passed to the site's chrome by `layout.tsx`
+export const ACCOUNTS = {
+  email: {
+    label: "Email",
+    handle: "hello@danieldeanda.com",
+    href: "mailto:hello@danieldeanda.com",
+    icon: Mail,
+  },
+  linkedIn: {
+    label: "LinkedIn",
+    handle: "danielchristiandeanda",
+    href: "https://www.linkedin.com/in/danielchristiandeanda/",
+    icon: FaLinkedin,
+  },
+  gitHub: {
+    label: "GitHub",
+    href: "https://github.com/LudoLogical",
+    icon: FaGithub,
+  },
+  codePen: {
+    label: "CodePen",
+    href: "https://codepen.io/LudoLogical",
+    icon: FaCodepen,
+  },
+  discord: {
+    label: "Discord",
+    handle: "@ludological",
+    href: "https://discord.com/users/355536854176497668",
+    icon: FaDiscord,
+  },
+  reddit: {
+    label: "Reddit",
+    href: "https://www.reddit.com/user/ludoislogical/",
+    icon: FaReddit,
+  },
+} satisfies Record<string, Account>;
+
+export const SITE_LABELS = {
+  caseStudies: "Case studies",
+};
+
+// The home page's own content starts here
+export const LABELS = {
+  avatarAlt: 'Illustrated portrait of Daniel "Ludo" DeAnda',
+  wonderfulCTA: "Show me something wonderful",
+  moreWorkCTA: "See more of my work",
+};
 
 // TODO: Replace AI-generated tips with hand-written ones
 export const TIPS = [

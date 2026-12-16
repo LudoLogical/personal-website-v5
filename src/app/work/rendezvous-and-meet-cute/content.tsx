@@ -355,6 +355,8 @@ export const PICTURES = {
   },
 } satisfies Record<string, Picture>;
 
+export const ADDITIONAL_ACTIVITIES_HEADING = "Other Design Activities";
+
 export const ADDITIONAL_ACTIVITIES: AdditionalActivity[] = [
   { name: "Data analytics" },
   { name: "Micro-interaction design" },
@@ -632,6 +634,69 @@ export const SECTION_HEADINGS = {
   },
   reception: { id: "reception", label: "Reception" },
 } satisfies Record<string, SectionHeading>;
+
+// Keyed like `SECTION_HEADINGS`, then by each paragraph's role
+export const PROSE = {
+  opportunity: {
+    intro: (
+      <>
+        Bumble&apos;s Customer Acquisition Team wanted to convert more free
+        users into paying subscribers by{" "}
+        <strong>
+          using their precise location data to notify them of nearby matches
+        </strong>
+        .
+      </>
+    ),
+    reframing: (
+      <>
+        Location-aware notifications could definitely make meeting up feel more
+        effortless and spontaneous, but I saw an opportunity to make this idea
+        even better by{" "}
+        <strong>
+          focusing on the matches with whom users would actually be open to
+          meeting in person
+        </strong>
+        . That simple change would both make the alerts more relevant and help
+        protect the trust that Bumble has built in the safety of its platform.
+      </>
+    ),
+  },
+  solution: {
+    intro: (
+      <>
+        <strong>Bumble Rendezvous</strong> and <strong>Bumble Meet-Cute</strong>{" "}
+        allow Premium and Premium+ subscribers to ask current matches
+        (Rendezvous) and nearby potential matches (Meet-Cute) to{" "}
+        <strong>swap precise locations for 30 minutes</strong>. Nobody sees
+        anything unless both people agree, and either person can stop the swap
+        at any time.
+      </>
+    ),
+  },
+  reception: {
+    intro: (
+      <>
+        Rendezvous and Meet-Cute were praised for both the{" "}
+        <strong>depth of thinking</strong> behind them and the{" "}
+        <strong>craftsmanship</strong> with which they were implemented.
+      </>
+    ),
+    conclusion: (
+      <>
+        Rendezvous and Meet-Cute recreate the thrill of chance encounters with
+        someone special. Making those moments safe meant designing for every way
+        they could unfold so that the rare person with unpleasant intentions
+        can&apos;t spoil the magic for everyone else.{" "}
+        <strong>
+          The result is a delightful little nudge that helps future couples
+          convert &ldquo;we should meet up sometime&rdquo; into &ldquo;I&apos;m
+          on my way.&rdquo;
+        </strong>
+      </>
+    ),
+  },
+};
 
 export const FEATURED_INSTRUCTOR_TESTIMONIAL: Quote = {
   text: "This project demonstrates a high-quality, highly consistent body of work with unusually deep end-to-end systems thinking.",

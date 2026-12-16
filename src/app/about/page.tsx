@@ -14,12 +14,13 @@ import {
   FEATURED_TESTIMONIAL,
   PICTURES,
   PRINCIPLES,
+  PROSE,
   SECTION_HEADINGS,
   TESTIMONIALS,
 } from "./content";
 
 export const metadata: Metadata = {
-  title: 'About | Daniel "Ludo" DeAnda',
+  title: "About",
   // description: '', TODO
 };
 
@@ -42,28 +43,8 @@ const About = () => (
           </h1>
         </div>
         <div className="flex flex-col gap-4">
-          <Paragraph>
-            I&apos;m a UX engineer (that&apos;s software engineering + user
-            experience design) and tech educator currently based in Dallas-Fort
-            Worth. I have a natural knack for designing with entire systems in
-            mind and for helping cross-functional teams align on the
-            &ldquo;why&rdquo; behind every decision.
-          </Paragraph>
-          <Paragraph>
-            Right now, I&apos;m the Director of Student Experience at CodeDay,
-            the same nonprofit whose hackathons got me hooked in high school.{" "}
-            <strong>
-              I&apos;m currently looking for my next place in the software space
-            </strong>
-            , so if you&apos;re hiring,{" "}
-            <a
-              href={`#${SECTION_HEADINGS.chat.id}`}
-              className="link decoration-current/40 underline-offset-2 transition-colors hover:decoration-current motion-reduce:transition-none"
-            >
-              I&apos;d love to chat
-            </a>
-            !
-          </Paragraph>
+          <Paragraph>{PROSE.header.bio}</Paragraph>
+          <Paragraph>{PROSE.header.status}</Paragraph>
         </div>
       </div>
       {/* Clips the zoomed-in portrait below to a circle until `sm` */}
@@ -84,60 +65,22 @@ const About = () => (
 
     <Section heading={SECTION_HEADINGS.origin}>
       <div className="flex flex-col gap-8">
-        <Paragraph>
-          If you&apos;re like most people, you&apos;re probably curious about my
-          nickname. &ldquo;Ludo&rdquo; is Latin for &ldquo;I play,&rdquo; and
-          I&apos;ve loved games of all kinds for my entire life. In fact, some
-          of my earliest memories are of playing edutainment games like{" "}
-          <em>Putt-Putt</em> and <em>Freddi Fish</em> on my parents&apos;
-          ancient Windows 98 computer and being delighted by how they responded
-          to my touch.{" "}
-          <strong>
-            Inspired by play, I not only learned how to use computers, but also
-            how powerful they are
-          </strong>
-          .
-        </Paragraph>
+        <Paragraph>{PROSE.origin.play}</Paragraph>
         <Figure
           kind="carousel"
           pictures={EDUTAINMENT_SCREENSHOTS}
           aspectRatio={4 / 3}
           itemName="screenshot"
         />
-        <Paragraph>
-          For many others in my life, though, computers were more like a
-          minefield than a playground.{" "}
-          <strong>
-            By the time I was 14, I&apos;d taught enough apprehensive people how
-            to use their computers to understand why so many of them preferred
-            pen and paper
-          </strong>
-          . Technology was intimidating, and nobody wanted to break the
-          expensive, confusing box by making one wrong click. That&apos;s a big
-          part of why I taught myself to code. I wanted to help turn more of
-          those minefields into playgrounds.
-        </Paragraph>
+        <Paragraph>{PROSE.origin.teaching}</Paragraph>
       </div>
     </Section>
 
     <Section heading={SECTION_HEADINGS.approach}>
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-4">
-          <Paragraph>
-            Being both an engineer and an educator has taught me that
-            definitions should always come first, so here are mine:{" "}
-            <strong>interaction is information in motion</strong>, and{" "}
-            interaction design is deciding how that information moves. If
-            interaction is a game of Uno, then interaction design is deciding
-            which of the many conflicting house rules that inevitably come up
-            beforehand will actually be in play.
-          </Paragraph>
-          <Paragraph>
-            For the past twelve years,{" "}
-            <strong>my personal mission has been to enable interaction</strong>,
-            whether it&apos;s between people and software, between one program
-            and another, or between people and ideas. Here&apos;s how:
-          </Paragraph>
+          <Paragraph>{PROSE.approach.definitions}</Paragraph>
+          <Paragraph>{PROSE.approach.mission}</Paragraph>
         </div>
         <div className="flex flex-col gap-4">
           <Figure kind="cards" cards={[FEATURED_PRINCIPLE]} columns={1} />
@@ -148,16 +91,7 @@ const About = () => (
 
     <Section heading={SECTION_HEADINGS.life}>
       <div className="flex flex-col gap-8">
-        <Paragraph>
-          When I&apos;m not working or playing games, you&apos;ll probably find
-          me <strong>making music</strong> (I love to sing, arrange video game
-          music for a cappella chorus, and even compose my own pieces on
-          occasion), <strong>binging educational YouTube videos</strong> (the
-          plethora of random facts I know have to come from somewhere!), or{" "}
-          <strong>fiddling with productivity software</strong> (yes, really -
-          I&apos;ve spent what I can only describe as an unreasonable amount of
-          time customizing keyboard shortcuts).
-        </Paragraph>
+        <Paragraph>{PROSE.life.intro}</Paragraph>
         <Figure
           kind="group"
           captionStyle="caption"
@@ -171,10 +105,7 @@ const About = () => (
 
     <Section heading={SECTION_HEADINGS.testimonials}>
       <div className="flex flex-col gap-6">
-        <Paragraph>
-          I&apos;ve been honored to have some very nice things said about me and
-          my work recently. Here are a few of them.
-        </Paragraph>
+        <Paragraph>{PROSE.testimonials.intro}</Paragraph>
         <Figure kind="testimonials" quotes={[FEATURED_TESTIMONIAL]} />
         <Figure kind="testimonials" quotes={TESTIMONIALS} />
       </div>

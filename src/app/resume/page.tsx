@@ -9,19 +9,20 @@ import Timeline, {
 } from "@/components/career/Timeline";
 import Section from "@/components/sections/Section";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import LabeledExpandable from "@/components/ui/LabeledExpandable";
 import {
   CERTIFICATIONS,
   EDUCATIONS,
   EXPERIENCES,
   HONORS,
+  LABELS,
   SECTION_HEADINGS,
   SKILL_GROUPS,
-  TAGLINE,
 } from "./content";
 
 export const metadata: Metadata = {
-  title: 'Resume | Daniel "Ludo" DeAnda',
+  title: "Resume",
   // description: '', TODO
 };
 
@@ -51,7 +52,8 @@ const Resume = () => {
             DeAnda
           </h1>
           <p className="mt-3 text-lg text-base-content/70 sm:text-xl [&_strong]:text-base-content">
-            {TAGLINE}
+            <strong>Software Engineer</strong>, Systems Thinker,{" "}
+            <HyphenSafe>Sense-Maker</HyphenSafe>
           </p>
         </div>
         <a
@@ -60,7 +62,7 @@ const Resume = () => {
           className="btn shrink-0 gap-2 rounded-lg btn-soft"
         >
           <Download aria-hidden className="size-4" />
-          Download PDF
+          {LABELS.downloadCTA}
         </a>
       </header>
 

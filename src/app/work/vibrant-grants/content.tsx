@@ -174,17 +174,6 @@ export const TEASER: CaseStudyTeaser = {
   stageColor: "#f2e2cf",
 };
 
-export const CLIENT_INTRO = (
-  <>
-    Meet <strong>New Sun Rising (NSR), a non-profit incubator</strong> serving
-    Greater Pittsburgh. Think of it as a{" "}
-    <ExternalLink kind="inline" href="https://www.ycombinator.com">
-      Y&nbsp;Combinator
-    </ExternalLink>{" "}
-    for public benefit initiatives.
-  </>
-);
-
 export const SERVICES: CardItem[] = [
   {
     icon: Sprout,
@@ -401,6 +390,9 @@ export const CLIENT_NON_PROFIT_PHOTOS: Picture[] = [
     ),
   },
 ];
+
+export const ADDITIONAL_RESEARCH_METHODS_HEADING =
+  "Additional Research Activities";
 
 export const ADDITIONAL_RESEARCH_METHODS: AdditionalActivity[] = [
   {
@@ -619,6 +611,89 @@ export const SECTION_HEADINGS = {
   },
   impact: { id: "impact", label: "Our Impact" },
 } satisfies Record<string, SectionHeading>;
+
+// Keyed like `SECTION_HEADINGS`, then by each paragraph's role
+export const PROSE = {
+  client: {
+    intro: (
+      <>
+        Meet <strong>New Sun Rising (NSR), a non-profit incubator</strong>{" "}
+        serving Greater Pittsburgh. Think of it as a{" "}
+        <ExternalLink kind="inline" href="https://www.ycombinator.com">
+          Y&nbsp;Combinator
+        </ExternalLink>{" "}
+        for public benefit initiatives.
+      </>
+    ),
+    services: (
+      <>
+        NSR delivers on its mission of inspiring community-driven development in
+        three key ways:
+      </>
+    ),
+  },
+  opportunity: {
+    intro: (
+      <>
+        NSR and its clients were{" "}
+        <strong>struggling to secure grant funding</strong>. Its digital service
+        ecosystem had the potential to help with that, but it had grown into a
+        fragmented and unwieldy set of tools that were each built to address a
+        specific, emergent need. We were challenged to tackle this problem.
+      </>
+    ),
+  },
+  strategy: {
+    intro: (
+      <>
+        <strong>
+          This design challenge involved many different stakeholders
+        </strong>
+        . We took care to ensure that our work would benefit them all by
+        routinely seeking input from each one throughout the project.
+      </>
+    ),
+  },
+  solution: {
+    intro: (
+      <>
+        <strong>Vibrant Grants</strong> empowers non-profit leaders at every
+        step of the grant lifecycle, from finding and applying for grants to
+        reporting on their outcomes.
+      </>
+    ),
+  },
+  impact: {
+    intro: (
+      <>
+        NSR and its clients <strong>overwhelmingly endorsed</strong> Vibrant
+        Grants as useful, usable, and a powerful time saver.
+      </>
+    ),
+    integration: (
+      <>
+        NSR staff also praised our design work as setting a new standard for
+        their organization and have since made plans to{" "}
+        <strong>
+          fully integrate Vibrant Grants into their digital service ecosystem
+        </strong>
+        .
+      </>
+    ),
+    conclusion: (
+      <>
+        Thanks to Vibrant Grants, NSR and its clients will soon be able to spend
+        significantly less time on grant work and submit stronger, data-rich
+        applications. Instead of being slowed and drained by a never-ending
+        struggle for funding,{" "}
+        <strong>
+          non-profit leaders can focus on doing what they do best: actually
+          supporting and improving their communities.
+        </strong>
+      </>
+    ),
+  },
+};
 
 export const ACCEPTANCE_TESTING_TESTIMONIALS: Quote[] = [
   {

@@ -13,7 +13,15 @@ import SpokenTips from "@/components/flourishes/SpokenTips";
 import WaveText from "@/components/flourishes/WaveText";
 import CaseStudyCard from "@/components/projects/CaseStudyCard";
 import { twMerge } from "@/lib/twMerge";
-import { ARROWS, CASE_STUDIES, DOT_POSITIONS, LEVELS, TIPS } from "./content";
+import {
+  ARROWS,
+  CASE_STUDIES,
+  DOT_POSITIONS,
+  LABELS,
+  LEVELS,
+  SITE_LABELS,
+  TIPS,
+} from "./content";
 
 const Home = () => {
   // Applied to everything in the hero section except `DiagramAnimation`
@@ -43,7 +51,7 @@ const Home = () => {
                 >
                   <Image
                     src="/avatar.png"
-                    alt='Illustrated portrait of Daniel "Ludo" DeAnda'
+                    alt={LABELS.avatarAlt}
                     width={288}
                     height={288}
                     sizes="(min-width: 1152px) 320px, (min-width: 896px) 272px, (min-width: 768px) 240px, (min-width: 640px) 96px, (min-width: 512px) 80px, 64px"
@@ -143,7 +151,7 @@ const Home = () => {
                   href="#wonderful"
                   className="btn gap-2 rounded-lg glow-primary btn-primary btn-sm [--glow-strength:1] xs:btn-md xl:gap-3 xl:btn-lg"
                 >
-                  Show me something wonderful
+                  {LABELS.wonderfulCTA}
                   <ArrowDown
                     aria-hidden
                     className="size-3 motion-safe:animate-bob xs:ml-0.5 xs:size-4 xl:size-5"
@@ -169,7 +177,10 @@ const Home = () => {
         id="wonderful"
         className="mx-auto flex w-full max-w-5xl flex-col gap-8 border-t border-base-content/10 px-6 pt-8 pb-24"
       >
-        <ul aria-label="Case studies" className="flex flex-col gap-8">
+        <ul
+          aria-label={SITE_LABELS.caseStudies}
+          className="flex flex-col gap-8"
+        >
           {CASE_STUDIES.map((teaser, i) => (
             <li key={teaser.href}>
               <CaseStudyCard teaser={teaser} reversed={i % 2 === 1} />
@@ -177,7 +188,7 @@ const Home = () => {
           ))}
         </ul>
         <Link href="/work" className="btn gap-2 self-end rounded-lg btn-soft">
-          See more of my work
+          {LABELS.moreWorkCTA}
           <ArrowRight aria-hidden className="size-4" />
         </Link>
       </section>

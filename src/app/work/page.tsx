@@ -1,5 +1,6 @@
 import { ArrowRight, PencilLine } from "lucide-react";
 import type { Metadata } from "next";
+import { ACCOUNTS, SITE_LABELS } from "@/app/content";
 import CaseStudyCard from "@/components/projects/CaseStudyCard";
 import DemoVideoCard from "@/components/projects/DemoVideoCard";
 import Card from "@/components/ui/Card";
@@ -7,11 +8,12 @@ import {
   CASE_STUDIES,
   DEMO_VIDEOS,
   INTRO,
+  LABELS,
   UPCOMING_CASE_STUDIES_NOTE,
 } from "./content";
 
 export const metadata: Metadata = {
-  title: 'Work | Daniel "Ludo" DeAnda',
+  title: "Work",
   // description: '', TODO
 };
 
@@ -27,7 +29,7 @@ const Work = () => (
       </p>
     </header>
     <div className="flex flex-col gap-8">
-      <ul aria-label="Case studies" className="flex flex-col gap-8">
+      <ul aria-label={SITE_LABELS.caseStudies} className="flex flex-col gap-8">
         {CASE_STUDIES.map((teaser, i) => (
           <li key={teaser.href}>
             <CaseStudyCard teaser={teaser} reversed={i % 2 === 1} />
@@ -35,7 +37,7 @@ const Work = () => (
         ))}
       </ul>
       <ul
-        aria-label="Demo videos"
+        aria-label={LABELS.demoVideos}
         className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
       >
         {DEMO_VIDEOS.map((teaser) => (
@@ -54,10 +56,10 @@ const Work = () => (
           </div>
         </div>
         <a
-          href="mailto:hello@danieldeanda.com"
+          href={ACCOUNTS.email.href}
           className="btn shrink-0 gap-2 self-auto rounded-lg btn-soft"
         >
-          Get in touch
+          {LABELS.contactCTA}
           <ArrowRight aria-hidden className="size-4" />
         </a>
       </Card>
