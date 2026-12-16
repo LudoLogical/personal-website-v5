@@ -392,7 +392,9 @@ export const ConnectionStaircase = () => (
     <div className="col-span-full grid h-16 grid-cols-subgrid items-center rounded-box bg-white text-neutral-900">
       <div className="flex items-center gap-6 ps-2">
         <MdArrowBackIosNew className="box-content size-5 shrink-0 p-3.5" />
-        <span className="truncate text-lg font-bold">Jasmine</span>
+        <span className="truncate text-lg font-bold max-xxs:hidden">
+          Jasmine
+        </span>
       </div>
       {CONNECTION_STEPS.map(({ label, icon: Icon }) => (
         <Icon key={label} className="size-6 justify-self-center" />
