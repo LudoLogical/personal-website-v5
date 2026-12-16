@@ -1,5 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import Card, { type Tone } from "@/components/ui/Card";
 import { twMerge } from "@/lib/twMerge";
 import type { default as Figure } from "./Figure";
@@ -82,7 +83,7 @@ const CardsBody = ({
           <Card tone={tone} className="h-full gap-2">
             {Icon && <Icon aria-hidden className="mb-1 size-6 text-primary" />}
             <TitleElement className="text-sm leading-snug font-bold">
-              {title}
+              <HyphenSafe>{title}</HyphenSafe>
             </TitleElement>
             <p className="text-sm text-base-content/75">{body}</p>
           </Card>

@@ -3,7 +3,12 @@ import type { Metadata } from "next";
 import CaseStudyCard from "@/components/projects/CaseStudyCard";
 import DemoVideoCard from "@/components/projects/DemoVideoCard";
 import Card from "@/components/ui/Card";
-import { CASE_STUDIES, DEMO_VIDEOS, INTRO } from "./content";
+import {
+  CASE_STUDIES,
+  DEMO_VIDEOS,
+  INTRO,
+  UPCOMING_CASE_STUDIES_NOTE,
+} from "./content";
 
 export const metadata: Metadata = {
   title: 'Work | Daniel "Ludo" DeAnda',
@@ -17,7 +22,7 @@ const Work = () => (
       <h1 className="text-3xl leading-tight font-bold text-primary xs:text-4xl sm:text-5xl">
         Work
       </h1>
-      <p className="mt-6 max-w-180 text-lg text-pretty text-base-content/70 sm:text-xl [&_strong]:text-base-content">
+      <p className="mt-6 max-w-180 text-lg text-base-content/70 sm:text-xl [&_strong]:text-base-content">
         {INTRO}
       </p>
     </header>
@@ -43,11 +48,8 @@ const Work = () => (
         <div className="flex gap-5">
           <PencilLine aria-hidden className="size-6 shrink-0 text-primary" />
           <div className="flex flex-col gap-1">
-            <p className="text-balance text-base-content/70">
-              <strong className="text-base-content">
-                More case studies are in the works.
-              </strong>{" "}
-              Want a sneak peek before they go live?
+            <p className="text-balance text-base-content/70 [&_strong]:text-base-content">
+              {UPCOMING_CASE_STUDIES_NOTE}
             </p>
           </div>
         </div>

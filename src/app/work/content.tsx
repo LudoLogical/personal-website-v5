@@ -8,12 +8,10 @@ import OrgName, { type Organization } from "@/components/text/OrgName";
 export const INTRO = (
   <>
     <strong>
-      Each of these projects began as nothing more than an unmet{" "}
-      <span className="whitespace-nowrap">user need</span>.
+      Each of these projects began as nothing more than an unmet user&nbsp;need.
     </strong>{" "}
-    <span className="whitespace-nowrap">Case studies</span> take you through the
-    full story of how I figured out what to build and then made it real; video
-    demos just show off the final product.
+    Case&nbsp;studies take you through the full story of how I figured out what
+    to build and then made it real; video demos just show off the final product.
   </>
 );
 
@@ -76,9 +74,16 @@ export const DEMO_VIDEOS: DemoVideoTeaser[] = [
     subtitle:
       "Research synthesis and automated prototype auditing for persona-oriented UX designers",
     timeline: { start: "2026-03", end: "2026-04", duration: "4 weeks" },
-    prototypeHref: "https://persona-sync-teal.vercel.app",
+    prototypeURL: "https://persona-sync-teal.vercel.app",
     picture: { src: "/work/personasync-cover.png", width: 2559, height: 1599 },
     // Neutral, like the UI
     stageColor: "#e4e4e7",
   },
 ];
+
+export const UPCOMING_CASE_STUDIES_NOTE = (
+  <>
+    <strong>More case studies are in the works.</strong> Want a sneak peek
+    before they go live?
+  </>
+);

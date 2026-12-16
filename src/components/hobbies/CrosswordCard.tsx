@@ -1,6 +1,7 @@
 import { Grid3x3, KeyRound } from "lucide-react";
 import ExternalLink from "@/components/text/ExternalLink";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import Card from "@/components/ui/Card";
 import { twMerge } from "@/lib/twMerge";
 
@@ -72,7 +73,9 @@ const CrosswordCard = ({
 }: CrosswordCardProps) => (
   <Card flush className="@container px-5 py-3.5">
     <div className="grid items-center gap-x-5 gap-y-3 @lg:grid-cols-[minmax(0,1fr)_auto] @2xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-      <h3 className="text-lg font-bold">{title}</h3>
+      <h3 className="text-lg font-bold">
+        <HyphenSafe>{title}</HyphenSafe>
+      </h3>
       {/* `w-33` so that the squares line up across cards */}
       <p className="flex w-33 items-center gap-2.5 @lg:col-start-1 @lg:row-start-2 @2xl:col-start-2 @2xl:row-start-1">
         <span aria-hidden className="flex gap-0.75">

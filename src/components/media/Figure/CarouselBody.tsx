@@ -86,7 +86,7 @@ const StatusBar = ({
     )}
   >
     {caption && (
-      <div className="grid flex-1 text-center text-sm font-semibold text-balance lg:text-start">
+      <div className="grid flex-1 text-center text-sm font-semibold lg:text-start">
         {caption}
       </div>
     )}
@@ -454,7 +454,9 @@ const CarouselBody = ({
               caption={
                 !noCaption &&
                 currentVideo.caption && (
-                  <p className="text-box-trim">{currentVideo.caption}</p>
+                  <p className="text-balance text-box-trim">
+                    {currentVideo.caption}
+                  </p>
                 )
               }
               trackLabels={trackLabels}
@@ -481,7 +483,10 @@ const CarouselBody = ({
                   caption={videos.map(({ caption }, i) => (
                     // `[grid-area:1/1]` makes the container
                     // `<div>` as tall as the longest caption
-                    <p key={i} className="[grid-area:1/1] text-box-trim">
+                    <p
+                      key={i}
+                      className="text-balance [grid-area:1/1] text-box-trim"
+                    >
                       {caption}
                     </p>
                   ))}
@@ -558,13 +563,13 @@ const CarouselBody = ({
               tallest one sets the height (and switching videos
               never shifts the content beneath this component) */}
           {!noCaption && (
-            <div className="grid text-center text-sm font-semibold text-balance">
+            <div className="grid text-center text-sm font-semibold">
               {videos.map(({ caption }, i) => (
                 <p
                   // The captions are a static sequence
                   key={i}
                   className={twMerge(
-                    "[grid-area:1/1]",
+                    "text-balance [grid-area:1/1]",
                     i !== currentItemIndex && "invisible",
                   )}
                 >

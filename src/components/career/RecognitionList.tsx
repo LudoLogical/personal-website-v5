@@ -1,4 +1,5 @@
 import ExternalLink from "@/components/text/ExternalLink";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import OrgName, { type Organization } from "@/components/text/OrgName";
 import Mark from "@/components/ui/Mark";
 
@@ -58,7 +59,7 @@ const RecognitionList = ({ recognitions }: RecognitionListProps) => (
                 {title}
               </ExternalLink>
             ) : (
-              title
+              <HyphenSafe>{title}</HyphenSafe>
             )}
           </h3>
           <span>

@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import type { default as Section } from "@/components/sections/Section";
 import type { default as Subsection } from "@/components/sections/Subsection";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import useCurrentSectionID from "@/hooks/useCurrentSectionID";
 
 /**
@@ -74,7 +75,7 @@ const renderItem = (
       href={`#${id}`}
       aria-current={id === currentSectionID ? "location" : undefined}
     >
-      {label}
+      <HyphenSafe>{label}</HyphenSafe>
     </a>
     {children}
   </li>

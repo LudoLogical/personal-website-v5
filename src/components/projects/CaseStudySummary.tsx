@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import DateRange from "@/components/text/DateRange";
 import ExternalLink from "@/components/text/ExternalLink";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import OrgName, { type Organization } from "@/components/text/OrgName";
 import type { default as InfoDialog } from "@/components/ui/InfoDialog";
 import Mark from "@/components/ui/Mark";
@@ -220,7 +221,7 @@ const CaseStudySummary = ({
             <li
               key={href}
               className={twMerge(
-                "flex items-center gap-4",
+                "flex items-center gap-4 text-balance",
                 i === 0 && "font-bold",
               )}
             >
@@ -249,7 +250,9 @@ const CaseStudySummary = ({
         </ul>
       </CaseStudySummaryItem>
     ) : (
-      <CaseStudySummaryItem label="Role">{role}</CaseStudySummaryItem>
+      <CaseStudySummaryItem label="Role">
+        <HyphenSafe>{role}</HyphenSafe>
+      </CaseStudySummaryItem>
     )}
     {client && (
       <CaseStudySummaryItem

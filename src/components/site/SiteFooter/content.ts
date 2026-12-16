@@ -7,6 +7,7 @@ import {
   FaLinkedin,
   FaReddit,
 } from "react-icons/fa6";
+import { NO_BREAK_SPACE } from "@/utils/typography";
 import type SiteFooter from "./SiteFooter";
 
 /**
@@ -40,6 +41,11 @@ type FooterLinkGroup = {
    */
   links: FooterLink[];
 };
+
+/**
+ * The name shown beneath the copyright year in the {@link SiteFooter}.
+ */
+export const COPYRIGHT_HOLDER = `Daniel${NO_BREAK_SPACE}"Ludo"${NO_BREAK_SPACE}DeAnda`;
 
 /**
  * The {@link FooterLinkGroup}s that should appear in the {@link SiteFooter}.

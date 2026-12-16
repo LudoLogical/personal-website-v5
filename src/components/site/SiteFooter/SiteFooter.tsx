@@ -1,6 +1,6 @@
 import Logo from "@/components/site/Logo";
 import ExternalLink from "@/components/text/ExternalLink";
-import { LINK_GROUPS } from "./content";
+import { COPYRIGHT_HOLDER, LINK_GROUPS } from "./content";
 
 /**
  * Renders the site-wide footer. Sticks to the bottom of the viewport so that
@@ -18,9 +18,7 @@ const SiteFooter = () => (
       <p>
         &copy; {new Date().getFullYear()}
         <br />
-        <span className="whitespace-nowrap">
-          Daniel &quot;Ludo&quot; DeAnda
-        </span>
+        {COPYRIGHT_HOLDER}
       </p>
     </aside>
     {LINK_GROUPS.map(({ title, links }) => (

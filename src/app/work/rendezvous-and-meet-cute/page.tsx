@@ -9,6 +9,7 @@ import InsightHero from "@/components/projects/InsightHero";
 import Section from "@/components/sections/Section";
 import TableOfContents from "@/components/sections/TableOfContents";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import Paragraph from "@/components/text/Paragraph";
 import {
   ADDITIONAL_ACTIVITIES,
@@ -58,8 +59,8 @@ const RendezvousAndMeetCute = () => (
         <Eyebrow highlighted large>
           Case Study
         </Eyebrow>
-        <h1 className="text-3xl leading-tight font-bold text-balance xs:text-4xl sm:text-5xl">
-          {TITLE}
+        <h1 className="text-3xl leading-tight font-bold xs:text-4xl sm:text-5xl">
+          <HyphenSafe>{TITLE}</HyphenSafe>
         </h1>
         <p className="mt-3 text-lg text-balance text-base-content/70 sm:text-xl">
           {SUBTITLE}

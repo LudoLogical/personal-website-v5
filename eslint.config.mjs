@@ -4,6 +4,52 @@ import nextTs from "eslint-config-next/typescript";
 import prettier from "eslint-config-prettier/flat";
 import jsdoc from "eslint-plugin-jsdoc";
 
+// Works like `import/consistent-type-specifier-style` but
+// allows inline `type` specifiers iff they are mixed with values
+const TYPE_SPECIFIER_RESTRICTIONS = [
+  {
+    selector:
+      'ImportDeclaration[importKind="value"]:has(ImportSpecifier[importKind="type"]):not(:has(ImportSpecifier[importKind="value"], ImportDefaultSpecifier, ImportNamespaceSpecifier))',
+    message: "Use `import type { … }` when every imported name is a type.",
+  },
+  {
+    selector:
+      'ExportNamedDeclaration[exportKind="value"]:has(ExportSpecifier[exportKind="type"]):not(:has(ExportSpecifier[exportKind="value"]))',
+    message: "Use `export type { … }` when every exported name is a type.",
+  },
+];
+
+// Flags no-break spaces, non-breaking hyphens, and word joiners in strings
+// (JSX text is exempt, so `&nbsp;` is allowed there)
+const GLUE_CHARACTER_MESSAGE =
+  "Write a no-break space as `&nbsp;` in JSX or `NO_BREAK_SPACE` (from `@/utils/typography`) in strings, and glue hyphenated words with `<HyphenSafe>`; never use U+2011 or U+2060 (see AGENTS.md -> Text wrapping).";
+const GLUE_CHARACTER_RESTRICTIONS = [
+  {
+    selector: "Literal[value=/[\\u00A0\\u2011\\u2060]/]",
+    message: GLUE_CHARACTER_MESSAGE,
+  },
+  {
+    selector: "TemplateElement[value.cooked=/[\\u00A0\\u2011\\u2060]/]",
+    message: GLUE_CHARACTER_MESSAGE,
+  },
+];
+
+// Flags wrapping utilities in the classes of elements written in content
+const WRAPPING_CLASS_MESSAGE =
+  "Leave `whitespace-nowrap`, `text-balance`, and `text-pretty` to components and the base styles, not content (see AGENTS.md -> Text wrapping).";
+const WRAPPING_CLASS_RESTRICTIONS = [
+  {
+    selector:
+      'JSXAttribute[name.name="className"] Literal[value=/\\b(whitespace-nowrap|text-balance|text-pretty)\\b/]',
+    message: WRAPPING_CLASS_MESSAGE,
+  },
+  {
+    selector:
+      'JSXAttribute[name.name="className"] TemplateElement[value.raw=/\\b(whitespace-nowrap|text-balance|text-pretty)\\b/]',
+    message: WRAPPING_CLASS_MESSAGE,
+  },
+];
+
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
@@ -29,22 +75,23 @@ const eslintConfig = defineConfig([
           named: { enabled: true, types: "types-last" },
         },
       ],
-      // Works like `import/consistent-type-specifier-style` but
-      // allows inline `type` specifiers iff they are mixed with values
       "no-restricted-syntax": [
         "warn",
-        {
-          selector:
-            'ImportDeclaration[importKind="value"]:has(ImportSpecifier[importKind="type"]):not(:has(ImportSpecifier[importKind="value"], ImportDefaultSpecifier, ImportNamespaceSpecifier))',
-          message:
-            "Use `import type { … }` when every imported name is a type.",
-        },
-        {
-          selector:
-            'ExportNamedDeclaration[exportKind="value"]:has(ExportSpecifier[exportKind="type"]):not(:has(ExportSpecifier[exportKind="value"]))',
-          message:
-            "Use `export type { … }` when every exported name is a type.",
-        },
+        ...TYPE_SPECIFIER_RESTRICTIONS,
+        ...GLUE_CHARACTER_RESTRICTIONS,
+      ],
+    },
+  },
+  {
+    // Keep wrapping decisions out of content (see AGENTS.md -> Text wrapping);
+    // repeats the other restrictions b/c a scoped rule replaces their options
+    files: ["src/app/**/content.tsx", "src/components/**/content.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "warn",
+        ...TYPE_SPECIFIER_RESTRICTIONS,
+        ...GLUE_CHARACTER_RESTRICTIONS,
+        ...WRAPPING_CLASS_RESTRICTIONS,
       ],
     },
   },

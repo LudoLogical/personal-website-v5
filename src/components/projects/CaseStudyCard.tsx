@@ -8,6 +8,7 @@ import type {
 } from "@/components/projects/CaseStudySummary";
 import DateRange from "@/components/text/DateRange";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import Mark from "@/components/ui/Mark";
 import { twMerge } from "@/lib/twMerge";
 
@@ -166,8 +167,8 @@ const CaseStudyCard = ({
         </div>
       </div>
       <div className="flex flex-col gap-3">
-        <h2 className="text-2xl leading-tight font-bold text-balance sm:text-3xl">
-          {title}
+        <h2 className="text-2xl leading-tight font-bold sm:text-3xl">
+          <HyphenSafe>{title}</HyphenSafe>
         </h2>
         <p className="text-balance text-base-content/70">{subtitle}</p>
       </div>

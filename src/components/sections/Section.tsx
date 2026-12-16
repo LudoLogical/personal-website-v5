@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { default as Subsection } from "@/components/sections/Subsection";
 import type { SectionHeading } from "@/components/sections/TableOfContents";
 import type { default as PrimaryNav } from "@/components/site/PrimaryNav";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import { twMerge } from "@/lib/twMerge";
 
 export type SectionProps = {
@@ -67,7 +68,9 @@ const Section = ({
       {Icon && <Icon aria-hidden className="size-6 shrink-0 text-secondary" />}
       {/* `self-baseline` so that the heading takes its baseline from
           its label rather than from the bottom edge of its icon */}
-      <span className="self-baseline">{label}</span>
+      <span className="self-baseline">
+        <HyphenSafe>{label}</HyphenSafe>
+      </span>
     </h2>
     {sidebar ? <div className="min-w-0">{children}</div> : children}
   </section>

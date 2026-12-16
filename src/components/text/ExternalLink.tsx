@@ -51,14 +51,6 @@ export type ExternalLinkProps = Omit<
         description?: never;
 
         /**
-         * `true` if `content` is a string and should be prevented from
-         * wrapping entirely, `false` if `content` is a `ReactNode` or
-         * should be permitted to wrap (with the sole constraint that the
-         * `ArrowUpRight` icon will never wrap separately from the last word)
-         */
-        nowrap?: boolean;
-
-        /**
          * The content of the link. Must be plain text
          * iff using the `"underline"` or `"inline"` `kind`.
          */
@@ -69,7 +61,6 @@ export type ExternalLinkProps = Omit<
         kind: "highlight" | "button";
         icon?: never;
         description?: never;
-        nowrap?: false;
         children: ReactNode;
       }
     | {
@@ -77,7 +68,6 @@ export type ExternalLinkProps = Omit<
         kind: "icon-button";
         icon: LucideIcon;
         description?: never;
-        nowrap?: false;
         children: ReactNode;
       }
     | {
@@ -85,7 +75,6 @@ export type ExternalLinkProps = Omit<
         kind: "tile";
         icon: LucideIcon;
         description: ReactNode;
-        nowrap?: false;
         children: ReactNode;
       }
   );
@@ -94,12 +83,15 @@ export type ExternalLinkProps = Omit<
  * Renders a link to a page outside of this website that opens in a new tab.
  * The link is annotated with an `ArrowUpRight` icon and an explanatory note
  * for screen readers.
+ *
+ * Note: For the `"underline"` and `"inline"` `kind`s, the icon never wraps
+ * apart from the last word of the `children`, so words joined to that word
+ * by `&nbsp;` stay on its line too.
  */
 const ExternalLink = ({
   kind,
   icon: Icon,
   description,
-  nowrap = false,
   className,
   children,
   ...props
@@ -139,16 +131,12 @@ const ExternalLink = ({
         <>
           {icon}
           {isText ? (
-            nowrap ? (
-              <span className="whitespace-nowrap">{children}</span>
-            ) : (
-              <>
-                <span className="whitespace-normal">
-                  {children.slice(0, lastWordStart)}
-                </span>
-                {children.slice(lastWordStart)}
-              </>
-            )
+            <>
+              <span className="whitespace-normal">
+                {children.slice(0, lastWordStart)}
+              </span>
+              {children.slice(lastWordStart)}
+            </>
           ) : (
             children
           )}

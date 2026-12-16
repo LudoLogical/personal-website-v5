@@ -8,6 +8,7 @@ import type { CaseStudySummaryProps } from "@/components/projects/CaseStudySumma
 import DateRange from "@/components/text/DateRange";
 import ExternalLink from "@/components/text/ExternalLink";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import type { default as OrgName } from "@/components/text/OrgName";
 import YouTubeLightboxTrigger from "./YouTubeLightboxTrigger";
 
@@ -42,7 +43,7 @@ export type DemoVideoTeaser = {
    * A link to a live prototype of the project.
    * Omitted if there is none.
    */
-  prototypeHref?: string;
+  prototypeURL?: string;
 
   /**
    * A screenshot of the project, which is framed as the screen of a window
@@ -98,7 +99,7 @@ const DemoVideoCard = ({
     title,
     subtitle,
     timeline: { start, end, duration },
-    prototypeHref,
+    prototypeURL,
     picture: { src, width, height },
     stageColor,
   },
@@ -135,7 +136,7 @@ const DemoVideoCard = ({
     <div className="flex flex-1 flex-col gap-4 p-5">
       <div className="flex flex-col gap-2">
         <Eyebrow highlighted>Demo Video</Eyebrow>
-        <h2 className="text-lg leading-tight font-bold text-balance">
+        <h2 className="text-lg leading-tight font-bold">
           {/* Its hit area is stretched over the whole card, whose
               outline shows when it has focus */}
           <YouTubeLightboxTrigger
@@ -143,7 +144,7 @@ const DemoVideoCard = ({
             title={title}
             className="cursor-pointer text-start after:absolute after:inset-0 focus-visible:outline-none"
           >
-            {title}
+            <HyphenSafe>{title}</HyphenSafe>
           </YouTubeLightboxTrigger>
         </h2>
         {/* A `<div>` b/c an `OrgName` renders a `<dialog>`, which can't be
@@ -153,11 +154,11 @@ const DemoVideoCard = ({
         </div>
       </div>
       <div className="mt-auto flex flex-col items-start gap-4">
-        {prototypeHref && (
+        {prototypeURL && (
           <ExternalLink
             kind="icon-button"
             icon={MousePointerClick}
-            href={prototypeHref}
+            href={prototypeURL}
             className="relative z-1"
           >
             Try the prototype

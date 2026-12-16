@@ -1,4 +1,5 @@
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import LinkTiles from "./LinkTiles";
 import TrackList from "./TrackList";
 
@@ -119,7 +120,9 @@ const MusicAccordionItem = ({
       {/* `<hgroup>`, not `<div>`, since `<summary>` only
           permits phrasing and heading content */}
       <hgroup className="min-w-0 flex-1">
-        <h3 className="text-lg font-bold">{work.title}</h3>
+        <h3 className="text-lg font-bold">
+          <HyphenSafe>{work.title}</HyphenSafe>
+        </h3>
         <p className="text-sm text-base-content/60">{work.byLine}</p>
       </hgroup>
       {/* Wraps onto a row of its own below `sm`
@@ -132,7 +135,7 @@ const MusicAccordionItem = ({
           {work.parts.map((part) => (
             <span
               key={part}
-              className="badge badge-outline border-base-content/20 whitespace-nowrap text-base-content/70"
+              className="badge badge-outline border-base-content/20 text-base-content/70"
             >
               {part}
             </span>

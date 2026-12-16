@@ -17,6 +17,7 @@ import {
   HONORS,
   SECTION_HEADINGS,
   SKILL_GROUPS,
+  TAGLINE,
 } from "./content";
 
 export const metadata: Metadata = {
@@ -49,10 +50,8 @@ const Resume = () => {
             Daniel <span className="text-primary">&ldquo;Ludo&rdquo;</span>{" "}
             DeAnda
           </h1>
-          <p className="mt-3 text-lg text-base-content/70 sm:text-xl">
-            <strong className="text-base-content">Software Engineer</strong>,
-            Systems Thinker,{" "}
-            <span className="whitespace-nowrap">Sense-Maker</span>
+          <p className="mt-3 text-lg text-base-content/70 sm:text-xl [&_strong]:text-base-content">
+            {TAGLINE}
           </p>
         </div>
         <a

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import Paragraph from "@/components/text/Paragraph";
 
 /**
@@ -59,7 +60,9 @@ const ActivityAccordionItem = ({
     className="collapse-arrow collapse join-item border border-base-content/10 bg-base-200"
   >
     <summary className="collapse-title">
-      <h3 className="text-lg leading-snug font-semibold">{name}</h3>
+      <h3 className="text-lg leading-snug font-semibold">
+        <HyphenSafe>{name}</HyphenSafe>
+      </h3>
     </summary>
     <div className="collapse-content pb-6">
       <div className="flex flex-col gap-6">

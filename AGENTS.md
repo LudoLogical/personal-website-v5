@@ -134,11 +134,20 @@ Follow these in new and edited code, even where an older line still deviates fro
 
 ## Styling
 
-- Ordinary styling stays in Tailwind utilities, and `globals.css` holds only shared tokens (the daisyUI theme, breakpoints, font) and generic utilities meant to be shared. Component-specific custom CSS (keyframes, descendant/parent-state selectors, effects that only one component uses) goes in a CSS module colocated with its component. Before adding or editing a CSS module, read and follow `agents/css-modules.md`, which covers its layout, rules, caller-tunable variables, an import-order pitfall, naming, and comments.
+- Ordinary styling stays in Tailwind utilities, and `globals.css` holds only shared tokens (the daisyUI theme, breakpoints, font), generic utilities meant to be shared, and the base-layer rules for text wrapping (see "Text wrapping"). Component-specific custom CSS (keyframes, descendant/parent-state selectors, effects that only one component uses) goes in a CSS module colocated with its component. Before adding or editing a CSS module, read and follow `agents/css-modules.md`, which covers its layout, rules, caller-tunable variables, an import-order pitfall, naming, and comments.
 - Style with Tailwind and daisyUI components (`btn`, `badge`, `menu`, `timeline`, `tooltip`), the theme's tokens (`bg-base-100`, `text-base-content/60`, `text-primary`), and the custom breakpoints `xxs` through `xl`.
 - Write class lists as plain string attributes. Use `twMerge()` (from `@/lib/twMerge`, which knows the custom utilities in `globals.css`) whenever classes are conditional or come from a caller, and a template literal only to interpolate a generated class (a module class, `mulish.variable`) into static utilities.
 - Pass values that vary at runtime through `style`, either directly or as CSS variables that classes read (`duration-(--lift-duration)`), and keep static styling in classes. Promote repeated or meaningful arbitrary values to `@theme` tokens in `globals.css`, each with a comment saying what it does (`--shadow-page`).
 - Gate motion. Put `motion-reduce:transition-none` on transitioned elements (with `!` to beat inline `transition` styles), use `motion-safe:` for decorative animation, and check `matchMedia("(prefers-reduced-motion: reduce)")` before animating in JS.
+
+## Text wrapping
+
+- Wrapping is set by role, not per call site. A `@layer base` block in `globals.css` balances `h1`–`h6`, applies `text-wrap: pretty` to `p`, `li`, `dd`, and `figcaption`, and keeps `.badge` on one line, so don't repeat those classes on such elements. Add `text-balance` only to short display text that isn't a heading (subtitles, captions, labels, summary values).
+- Glue words together with a no-break space: `&nbsp;` in JSX text, or `NO_BREAK_SPACE` from `@/utils/typography` interpolated into strings (`` `Listen on Google${NO_BREAK_SPACE}Drive` ``). Browsers copy it as an ordinary space.
+- Keep hyphenated words whole with `<HyphenSafe>`, which wraps each one in a `whitespace-nowrap` span. Components apply it to string headings and short display text (`Section` labels, card titles, case-study titles and subtitles); body text and `ReactNode` values may break at hyphens unless wrapped by hand.
+- Never use the non-breaking hyphen (U+2011), for which Mulish has no glyph, or the word joiner (U+2060), which apps keep when it is pasted.
+- `whitespace-nowrap` belongs inside components, for atomic labels (dates, amounts, chart labels) and display flourishes, never in content. `ExternalLink` and `InfoDialog` keep their icon on the line of the last word, and daisyUI's nowrap on `<thead>` and nested `menu`s is overridden locally where it would overflow.
+- `pnpm lint` flags these characters in strings anywhere, and `whitespace-nowrap`, `text-balance`, and `text-pretty` in the classes of a route's `content.tsx` or a component's `content.ts`.
 
 ## Interaction and accessibility
 

@@ -1,4 +1,5 @@
 import { AudioLines, Download, Music } from "lucide-react";
+import { NO_BREAK_SPACE } from "@/utils/typography";
 import type { LinkTile } from "./LinkTiles";
 
 export const LINK_TILES: LinkTile[] = [
@@ -6,7 +7,7 @@ export const LINK_TILES: LinkTile[] = [
     urlKey: "audioURL",
     icon: AudioLines,
     label: "Audio",
-    description: <>Listen on Google&nbsp;Drive</>,
+    description: `Listen on Google${NO_BREAK_SPACE}Drive`,
   },
   {
     urlKey: "scoreURL",

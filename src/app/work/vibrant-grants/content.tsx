@@ -174,6 +174,17 @@ export const TEASER: CaseStudyTeaser = {
   stageColor: "#f2e2cf",
 };
 
+export const CLIENT_INTRO = (
+  <>
+    Meet <strong>New Sun Rising (NSR), a non-profit incubator</strong> serving
+    Greater Pittsburgh. Think of it as a{" "}
+    <ExternalLink kind="inline" href="https://www.ycombinator.com">
+      Y&nbsp;Combinator
+    </ExternalLink>{" "}
+    for public benefit initiatives.
+  </>
+);
+
 export const SERVICES: CardItem[] = [
   {
     icon: Sprout,

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { default as Section } from "@/components/sections/Section";
 import type { Heading } from "@/components/sections/TableOfContents";
 import Logo from "@/components/site/Logo";
+import HyphenSafe from "@/components/text/HyphenSafe";
 
 export type SubsectionProps = {
   /**
@@ -45,7 +46,9 @@ const Subsection = ({ heading: { id, label }, children }: SubsectionProps) => (
       />
       {/* `text-box-trim` to clamp the top of the bounding
           box to the cap height of the first line of text */}
-      <span className="text-box-trim">{label}</span>
+      <span className="text-box-trim">
+        <HyphenSafe>{label}</HyphenSafe>
+      </span>
     </h3>
     {children}
   </section>

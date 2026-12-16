@@ -22,7 +22,7 @@ const Extras = () => (
       <h1 className="text-3xl leading-tight font-bold text-primary xs:text-4xl sm:text-5xl">
         Extras
       </h1>
-      <p className="mt-6 max-w-180 text-lg text-pretty text-base-content/70 sm:text-xl">
+      <p className="mt-6 max-w-180 text-lg text-base-content/70 sm:text-xl">
         {INTRO}
       </p>
     </header>

@@ -8,8 +8,8 @@ import FeatureGroupShowcase from "@/components/projects/FeatureGroupShowcase";
 import InsightHero from "@/components/projects/InsightHero";
 import Section from "@/components/sections/Section";
 import TableOfContents from "@/components/sections/TableOfContents";
-import ExternalLink from "@/components/text/ExternalLink";
 import Eyebrow from "@/components/text/Eyebrow";
+import HyphenSafe from "@/components/text/HyphenSafe";
 import Paragraph from "@/components/text/Paragraph";
 import {
   ACCEPTANCE_TESTING_TESTIMONIALS,
@@ -17,6 +17,7 @@ import {
   ARTIFACTS,
   ARTIFACTS_HEADING,
   CLIENT,
+  CLIENT_INTRO,
   CLIENT_NON_PROFIT_PHOTOS,
   EXECUTIVE_DIRECTOR_TESTIMONIAL,
   FEATURE_GROUPS,
@@ -54,7 +55,7 @@ const VibrantGrants = () => (
           Case Study
         </Eyebrow>
         <h1 className="text-3xl leading-tight font-bold xs:text-4xl sm:text-5xl">
-          {TITLE}
+          <HyphenSafe>{TITLE}</HyphenSafe>
         </h1>
         <p className="mt-3 text-lg text-balance text-base-content/70 sm:text-xl">
           {SUBTITLE}
@@ -84,18 +85,7 @@ const VibrantGrants = () => (
       <div className="min-w-0">
         <Section heading={SECTION_HEADINGS.client}>
           <div className="flex flex-col gap-8">
-            <Paragraph>
-              Meet <strong>New Sun Rising (NSR), a non-profit incubator</strong>{" "}
-              serving Greater Pittsburgh. Think of it as a{" "}
-              <ExternalLink
-                kind="inline"
-                href="https://www.ycombinator.com"
-                nowrap
-              >
-                Y Combinator
-              </ExternalLink>{" "}
-              for public benefit initiatives.
-            </Paragraph>
+            <Paragraph>{CLIENT_INTRO}</Paragraph>
             <Figure kind="picture" picture={PICTURES.nsrTeam} />
             <div className="flex flex-col gap-4">
               <Paragraph>

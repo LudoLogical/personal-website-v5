@@ -52,6 +52,35 @@
 }
 
 /*
+ * Sets how text wraps according to its role so that call sites needn't.
+ * Utilities (among which daisyUI's components live) take precedence.
+ */
+@layer base {
+  /* Evens out the lengths of the lines of headings */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  /* Keeps the last line of running text from holding a lone word */
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  /* Keeps badges, whose height is fixed, on a single line */
+  .badge {
+    white-space: nowrap;
+  }
+}
+
+/*
  * On touch screens, an element stays `:hover`ed after it's tapped until the
  * user taps elsewhere, but Tailwind's `hover:` requires the browser device to
  * support hovering, so this behavior isn't captured. `base-hover:` captures
