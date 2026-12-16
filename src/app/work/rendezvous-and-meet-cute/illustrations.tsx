@@ -10,7 +10,7 @@ import {
   Radar,
   User,
 } from "lucide-react";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useId, type ReactNode } from "react";
 import type { IconType } from "react-icons";
 import {
   MdArrowBackIosNew,
@@ -463,47 +463,55 @@ const NUM_TIMELINE_SLOTS = Math.max(
  * follows a helpful nudge. Both space their steps evenly, so the latter is
  * visibly shorter, and mark each step with an icon that depicts it.
  */
-export const FirstDateTimelines = () => (
-  <div className="flex flex-col gap-8">
-    {FIRST_DATE_TIMELINES.map(
-      ({ label, steps, highlighted, markClassName, iconClassName }) => (
-        <div key={label} className="flex flex-col gap-3">
-          <Eyebrow highlighted={highlighted}>{label}</Eyebrow>
-          {/* `timeline-compact` collapses the empty start row, which would
-              otherwise grow with the step labels as they wrap */}
-          <ol aria-label={label} className="timeline timeline-compact">
-            {steps.map(({ label: stepLabel, icon: Icon }, i) => (
-              <li
-                key={stepLabel}
-                style={{ width: `${100 / NUM_TIMELINE_SLOTS}%` }}
-              >
-                {i > 0 && <hr aria-hidden className={markClassName} />}
-                <div className="timeline-middle">
-                  <span
-                    aria-hidden
-                    className={twMerge(
-                      "grid size-8 place-items-center rounded-full",
-                      markClassName,
-                      iconClassName,
-                    )}
-                  >
-                    <Icon className="size-4" />
-                  </span>
-                </div>
-                <div className="timeline-end text-center text-xs text-balance text-base-content/75 sm:text-sm">
-                  {stepLabel}
-                </div>
-                {i < steps.length - 1 && (
-                  <hr aria-hidden className={markClassName} />
-                )}
-              </li>
-            ))}
-          </ol>
-        </div>
-      ),
-    )}
-  </div>
-);
+export const FirstDateTimelines = () => {
+  const id = useId();
+  return (
+    <div className="flex flex-col gap-8">
+      {FIRST_DATE_TIMELINES.map(
+        ({ label, steps, highlighted, markClassName, iconClassName }, i) => (
+          <div key={label} className="flex flex-col gap-3">
+            <Eyebrow id={`${id}-${i}`} highlighted={highlighted}>
+              {label}
+            </Eyebrow>
+            {/* `timeline-compact` collapses the empty start row, which would
+                otherwise grow with the step labels as they wrap */}
+            <ol
+              aria-labelledby={`${id}-${i}`}
+              className="timeline timeline-compact"
+            >
+              {steps.map(({ label: stepLabel, icon: Icon }, j) => (
+                <li
+                  key={stepLabel}
+                  style={{ width: `${100 / NUM_TIMELINE_SLOTS}%` }}
+                >
+                  {j > 0 && <hr aria-hidden className={markClassName} />}
+                  <div className="timeline-middle">
+                    <span
+                      aria-hidden
+                      className={twMerge(
+                        "grid size-8 place-items-center rounded-full",
+                        markClassName,
+                        iconClassName,
+                      )}
+                    >
+                      <Icon className="size-4" />
+                    </span>
+                  </div>
+                  <div className="timeline-end text-center text-xs text-balance text-base-content/75 sm:text-sm">
+                    {stepLabel}
+                  </div>
+                  {j < steps.length - 1 && (
+                    <hr aria-hidden className={markClassName} />
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ),
+      )}
+    </div>
+  );
+};
 
 /**
  * The capabilities compared by the {@link CapabilityTable}, in order from top

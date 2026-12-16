@@ -5,6 +5,12 @@ import { twMerge } from "@/lib/twMerge";
 
 export type EyebrowProps = {
   /**
+   * The `id` of the root element of this {@link Eyebrow} (e.g., for
+   * `aria-labelledby`). Omitted if no `id` is necessary.
+   */
+  id?: string;
+
+  /**
    * The icon to be displayed before the `children`.
    * Omitted if no icon should be displayed.
    */
@@ -16,7 +22,7 @@ export type EyebrowProps = {
    * it and is thus centered and trimmed like a {@link Caption}.
    * Defaults to `"p"`.
    */
-  as?: "dt" | "figcaption" | "h3" | "p" | "span";
+  as?: "dt" | "figcaption" | "h2" | "h3" | "h4" | "p" | "span";
 
   /**
    * `true` if the text of this {@link Eyebrow} should be rendered in
@@ -49,6 +55,7 @@ export type EyebrowProps = {
  * preceded by the specified `icon` (if any) in the primary color.
  */
 const Eyebrow = ({
+  id,
   icon: Icon,
   as: RootElement = "p",
   highlighted = false,
@@ -57,6 +64,7 @@ const Eyebrow = ({
   children,
 }: EyebrowProps) => (
   <RootElement
+    id={id}
     className={twMerge(
       "text-xs font-bold tracking-widest text-base-content/50 uppercase",
       large && "mb-3 text-sm",

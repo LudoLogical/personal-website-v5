@@ -86,13 +86,12 @@ const ArtifactStrip = ({
   artifacts,
   heading: { id, label },
 }: ArtifactStripProps) => (
-  // `aria-label` b/c `Eyebrow` takes no `id` for `aria-labelledby`
   <section
     id={id}
-    aria-label={label}
+    aria-labelledby={`${id}-heading`}
     className="flex scroll-mt-28 flex-col gap-3 rounded-box border border-primary/20 bg-linear-to-r from-primary/10 to-base-200 p-4"
   >
-    <Eyebrow as="h3" icon={Library} highlighted>
+    <Eyebrow id={`${id}-heading`} icon={Library} as="h3" highlighted>
       {label}
     </Eyebrow>
     <ul className="flex flex-wrap gap-2">

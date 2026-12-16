@@ -2,30 +2,38 @@
 
 import { Info, X } from "lucide-react";
 import { useRef, type ReactNode } from "react";
+import type { default as InfoDialog } from "./InfoDialog";
 
-export type InfoDialogProps = {
+export type DialogShellProps = {
   /**
-   * The text of the button that opens this {@link InfoDialog}.
-   * Also used as the accessible name of the dialog itself.
+   * The text of the button that opens this {@link DialogShell}.
    */
   label: string;
 
   /**
-   * The content of the dialog, including its heading (if any).
+   * The `id` of the heading among the `children`,
+   * which is used as the accessible name of the dialog.
+   */
+  headingID: string;
+
+  /**
+   * The content of the dialog, including its heading.
    */
   children: ReactNode;
 };
 
 /**
- * Renders the specified `label` as a text-styled button that is underlined on
- * hover and annotated with an `Info` icon, which never wraps separately from
- * the last word of the `label`.
+ * Renders the interactive parts of an {@link InfoDialog}: the specified
+ * `label` as a text-styled button that is underlined on hover and annotated
+ * with an `Info` icon, which never wraps separately from the last word of
+ * the `label`, and a modal dialog containing the specified `children`.
  *
- * Clicking (or tapping) on the button opens a modal dialog containing the
- * specified `children`. The dialog closes when the user clicks (or taps) on
- * its "X" button, presses Escape, or clicks (or taps) anywhere outside of it.
+ * Exists so that {@link InfoDialog} can stay a server component. Its `icon`
+ * is a component, i.e., a function, which React can't pass from a server
+ * component to a client component, so the client-only state lives here,
+ * and the heading is rendered on the server and passed in as `children`.
  */
-const InfoDialog = ({ label, children }: InfoDialogProps) => {
+const DialogShell = ({ label, headingID, children }: DialogShellProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   const lastWordStart = label.lastIndexOf(" ") + 1;
@@ -51,7 +59,7 @@ const InfoDialog = ({ label, children }: InfoDialogProps) => {
 
       <dialog
         ref={dialogRef}
-        aria-label={label}
+        aria-labelledby={headingID}
         className="modal motion-reduce:transition-none"
       >
         <div className="modal-box flex flex-col gap-3 motion-reduce:transition-none">
@@ -74,4 +82,4 @@ const InfoDialog = ({ label, children }: InfoDialogProps) => {
   );
 };
 
-export default InfoDialog;
+export default DialogShell;

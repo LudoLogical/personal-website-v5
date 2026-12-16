@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import ExternalLink from "@/components/text/ExternalLink";
-import Eyebrow from "@/components/text/Eyebrow";
 import Paragraph from "@/components/text/Paragraph";
 import InfoDialog from "@/components/ui/InfoDialog";
 import type { default as Mark } from "@/components/ui/Mark";
@@ -46,7 +45,8 @@ export type Organization =
        */
       note: {
         /**
-         * The label that introduces this note (e.g., "Disclaimer").
+         * The heading of the {@link InfoDialog} in
+         * which this note is shown (e.g., "Disclaimer").
          */
         heading: string;
 
@@ -78,8 +78,7 @@ export type OrgNameProps = {
  */
 const OrgName = ({ organization: { name, href, note } }: OrgNameProps) =>
   note ? (
-    <InfoDialog label={name}>
-      <Eyebrow icon={note.icon}>{note.heading}</Eyebrow>
+    <InfoDialog label={name} heading={note.heading} icon={note.icon}>
       <Paragraph>{note.body}</Paragraph>
     </InfoDialog>
   ) : href ? (

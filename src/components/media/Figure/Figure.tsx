@@ -224,8 +224,14 @@ const FigureFrame = ({
       break;
     }
     case "callout": {
-      const { callout, tone } = visual;
-      body = <CalloutBody callout={callout} tone={tone} />;
+      const { callout, headingLevel, tone } = visual;
+      body = (
+        <CalloutBody
+          callout={callout}
+          headingLevel={headingLevel}
+          tone={tone}
+        />
+      );
       break;
     }
     case "testimonials": {

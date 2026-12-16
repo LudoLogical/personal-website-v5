@@ -53,6 +53,14 @@ export type CalloutBodyProps = {
   callout: Callout;
 
   /**
+   * The level of the heading (`<h3>` or `<h4>`) that holds the `heading` of
+   * the `callout`, which should be one below that of the heading of the
+   * section that contains this {@link CalloutBody}. Ignored for a `"mark"`
+   * {@link Callout}, which has no `heading`. Defaults to 3.
+   */
+  headingLevel?: 3 | 4;
+
+  /**
    * The {@link Tone} of the {@link Card} on which
    * the `callout` sits. Defaults to `"normal"`.
    */
@@ -62,10 +70,14 @@ export type CalloutBodyProps = {
 /**
  * Renders the specified {@link Callout} on a {@link Card}, laid out by its
  * `kind`: for `"eyebrow"`, its `heading` (preceded by its `icon`, if any) as
- * an {@link Eyebrow} above its `body`; for `"mark"`, its `icon`, enlarged,
- * beside its `body`, which is set as a {@link Paragraph}.
+ * an {@link Eyebrow} heading above its `body`; for `"mark"`, its `icon`,
+ * enlarged, beside its `body`, which is set as a {@link Paragraph}.
  */
-const CalloutBody = ({ callout, tone = "normal" }: CalloutBodyProps) => {
+const CalloutBody = ({
+  callout,
+  headingLevel = 3,
+  tone = "normal",
+}: CalloutBodyProps) => {
   if (callout.kind === "mark") {
     const { icon: Icon, body } = callout;
     return (
@@ -79,7 +91,9 @@ const CalloutBody = ({ callout, tone = "normal" }: CalloutBodyProps) => {
   const { heading, icon, body } = callout;
   return (
     <Card tone={tone} className="gap-3">
-      <Eyebrow icon={icon}>{heading}</Eyebrow>
+      <Eyebrow icon={icon} as={`h${headingLevel}`}>
+        {heading}
+      </Eyebrow>
       <p>{body}</p>
     </Card>
   );
