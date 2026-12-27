@@ -29,7 +29,7 @@ A plug-and-play approach to Q&A that keeps students out of the spotlight
 **City of Bridges High School (CoBHS)** brings a community-focused and project-based approach to secondary education in Pittsburgh, PA. Its intentionally small student body makes for close teacher-student relationships and a **highly interactive classroom culture**.
 
 > **Visual**: `public/work/support-squared/photos/cobhs-building.jpg`
-> **Caption**: (None)
+> **Caption**: CoBHS recently moved into a new building that used to house a [travel agency](https://www.yellowpages.com/pittsburgh-pa/mip/gullivers-travels-inc-2631852). They haven't replaced the sign, but "Gulliver's Travels" is a fitting declaration in front of a school that treats the whole city as a classroom.
 
 ## The Opportunity
 

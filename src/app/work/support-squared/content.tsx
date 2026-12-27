@@ -22,6 +22,7 @@ import type {
   Heading,
   SectionHeading,
 } from "@/components/sections/TableOfContents";
+import ExternalLink from "@/components/text/ExternalLink";
 import Mark from "@/components/ui/Mark";
 import { SchedulingCalendars } from "./illustrations";
 
@@ -109,9 +110,23 @@ export const FEATURED_RESEARCH_METHODS = {
 export const PICTURES = {
   cobhsBuilding: {
     src: "/work/support-squared/photos/cobhs-building.jpg",
-    alt: "A red-brick building with a white-trimmed porch at the top of a long flight of concrete steps, beneath a clear blue sky.",
+    alt: 'A red-brick building with a white-trimmed porch at the top of a long flight of concrete steps, beneath a clear blue sky. A white sign on the lawn reads "460 Gulliver\'s Travels."',
     width: 4000,
     height: 3008,
+    caption: (
+      <>
+        CoBHS recently moved into a new building that used to house a{" "}
+        <ExternalLink
+          kind="inline"
+          href="https://www.yellowpages.com/pittsburgh-pa/mip/gullivers-travels-inc-2631852"
+        >
+          travel&nbsp;agency.
+        </ExternalLink>
+        They haven&apos;t replaced the sign, but &ldquo;Gulliver&apos;s
+        Travels&rdquo; is a fitting declaration in front of a school that treats
+        the whole city as a classroom.
+      </>
+    ),
   },
   collaborationModel: {
     src: "/work/support-squared/collaboration-model.png",
