@@ -47,7 +47,9 @@ const WORKSHEET_HEIGHT = 195;
  * in the {@link WorksheetAggregation}, of the center of every comment marker
  * in its margin.
  */
-const MARGIN_MARKER_X = 147;
+// Insets markers from the right edge by as much as
+// highlights are from the left one (10 units)
+const MARGIN_MARKER_X = 144;
 
 /**
  * The x-coordinate, in SVG units from the left edge of a full-size
@@ -112,8 +114,8 @@ const AGGREGATION_TOPICS = [
 /**
  * The indices (in {@link AGGREGATION_TOPICS}) of the topics that each
  * student flags in their copy of the worksheet in the
- * {@link WorksheetAggregation}, in order from the leftmost copy to the
- * rightmost one. Each student highlights one line per topic.
+ * {@link WorksheetAggregation}, in the order in which its layouts list
+ * said copies. Each student highlights one line per topic.
  */
 // Tuned so that the topics' student counts are 3, 2, 2, and 1
 const COPY_TOPIC_INDICES = [
@@ -160,10 +162,10 @@ const MARKER_SLOT_GAP = 18;
 
 /**
  * The delay, in seconds, between the arrivals of the comment markers of
- * adjacent topics in the {@link WorksheetAggregation}. Must stay below the
- * span of `illustrations.module.css`'s loop during which it's hidden.
+ * adjacent topics in the {@link WorksheetAggregation}. See `--stagger`
+ * in `illustrations.module.css` for its upper limit.
  */
-const TOPIC_STAGGER = 0.25;
+const TOPIC_STAGGER = 0.2;
 
 /**
  * The geometry, in SVG units, of one of the
@@ -182,7 +184,8 @@ type AggregationLayout = {
 
   /**
    * The top-left corner and scale (relative to a full-size worksheet) of
-   * each copy of the worksheet while fanned out, in order from left to right.
+   * each copy of the worksheet while fanned out, in order from left to
+   * right (and, if they span multiple rows, from top to bottom).
    */
   fannedWorksheets: { x: number; y: number; scale: number }[];
 
@@ -212,19 +215,24 @@ type AggregationLayout = {
  * which lays the panel of topics beside the merged worksheet.
  */
 const WIDE_AGGREGATION_LAYOUT: AggregationLayout = {
-  width: 800,
-  height: 236,
-  fannedWorksheets: [20, 220, 420, 620].map((x) => ({ x, y: 24, scale: 1 })),
+  width: 608,
+  height: 207,
+  fannedWorksheets: [1, 154.5, 308, 461.5].map((x) => ({
+    x,
+    y: 23.5,
+    scale: 0.86,
+  })),
   // Centers the worksheet and the panel as a pair
-  mergedWorksheet: { x: 110, y: 24 },
+  mergedWorksheet: { x: 32, y: 6 },
+  // Exactly as tall as the worksheet
   panel: {
-    x: 310,
-    y: 25.5,
-    width: 380,
-    rowHeight: 42,
-    rowGap: 8,
-    nameSize: 15,
-    themeSize: 13,
+    x: 218,
+    y: 6,
+    width: 358,
+    rowHeight: 45,
+    rowGap: 5,
+    nameSize: 12.5,
+    themeSize: 10.75,
   },
 };
 
@@ -234,20 +242,18 @@ const WIDE_AGGREGATION_LAYOUT: AggregationLayout = {
  */
 const NARROW_AGGREGATION_LAYOUT: AggregationLayout = {
   width: 360,
-  height: 464,
-  // Half-size copies, vertically centered on the merged worksheet
-  fannedWorksheets: [8, 96, 184, 272].map((x) => ({
-    x,
-    y: 16 + WORKSHEET_HEIGHT / 4,
-    scale: 0.5,
-  })),
-  mergedWorksheet: { x: 100, y: 16 },
+  height: 450,
+  // A 2x2 grid that fills the space that the final state will occupy
+  fannedWorksheets: [12, 238].flatMap((y) =>
+    [2, 185].map((x) => ({ x, y, scale: 1.03 })),
+  ),
+  mergedWorksheet: { x: 100, y: 8 },
   panel: {
-    x: 8,
-    y: 232,
-    width: 344,
-    rowHeight: 50,
-    rowGap: 8,
+    x: 2,
+    y: 216,
+    width: 356,
+    rowHeight: 53,
+    rowGap: 7,
     nameSize: 15,
     themeSize: 13,
   },
@@ -339,130 +345,126 @@ const AggregationScene = ({
       viewBox={`0 0 ${width} ${height}`}
       className={twMerge("w-full", className)}
     >
-      <g className={styles.root}>
-        {/* Topic cards */}
-        {AGGREGATION_TOPICS.map(({ name }, i) => (
-          <rect
-            key={name}
-            x={panel.x}
-            y={getRowTop(i)}
-            width={panel.width}
-            height={panel.rowHeight}
-            rx={8}
-            className={`${styles.card} fill-base-200 stroke-base-content/10`}
-          />
-        ))}
+      {/* Topic cards */}
+      {AGGREGATION_TOPICS.map(({ name }, i) => (
+        <rect
+          key={name}
+          x={panel.x}
+          y={getRowTop(i)}
+          width={panel.width}
+          height={panel.rowHeight}
+          rx={8}
+          className={`${styles.card} fill-base-200 stroke-base-content/10`}
+        />
+      ))}
 
-        {/* Copies of the worksheet, each tagged with its student */}
-        {COPY_TOPIC_INDICES.map((_, i) => (
-          <g key={i} className={styles.converge} style={fanStyles[i]}>
-            <g
-              transform={`translate(${mergedWorksheet.x} ${mergedWorksheet.y})`}
-            >
-              {/* Only one copy's paper remains once they've merged */}
-              <g className={i > 0 ? styles.extraPaper : undefined}>
-                <Worksheet />
-              </g>
-              <g className={styles.avatar}>
-                <AvatarGlyph
-                  cx={WORKSHEET_WIDTH - 4}
-                  cy={4}
-                  radius={12}
-                  className="fill-base-300 stroke-base-100 stroke-2"
-                  glyphClassName="fill-base-content/50"
-                />
-              </g>
+      {/* Copies of the worksheet, each tagged with its student */}
+      {COPY_TOPIC_INDICES.map((_, i) => (
+        <g key={i} className={styles.converge} style={fanStyles[i]}>
+          <g transform={`translate(${mergedWorksheet.x} ${mergedWorksheet.y})`}>
+            {/* Only one copy's paper remains once they've merged */}
+            <g className={i > 0 ? styles.extraPaper : undefined}>
+              <Worksheet />
             </g>
-          </g>
-        ))}
-
-        {/* Highlights, layered above every copy's paper so that
-            they compound wherever they overlap after merging */}
-        {COPY_TOPIC_INDICES.map((topicIndices, i) => (
-          <g key={i} className={styles.converge} style={fanStyles[i]}>
-            {topicIndices.map((topicIndex) => (
-              <rect
-                key={topicIndex}
-                x={mergedWorksheet.x + LINE_INSET - 4}
-                y={
-                  mergedWorksheet.y +
-                  WORKSHEET_LINES[AGGREGATION_TOPICS[topicIndex].lineIndex].y -
-                  7
-                }
-                width={EQUATION_WIDTH + 8}
-                height={14}
-                rx={3}
-                className="fill-primary/35"
+            <g className={styles.avatar}>
+              <AvatarGlyph
+                cx={WORKSHEET_WIDTH - 4}
+                cy={4}
+                radius={12}
+                className="fill-base-300 stroke-base-100 stroke-2"
+                glyphClassName="fill-base-content/50"
               />
-            ))}
+            </g>
           </g>
-        ))}
+        </g>
+      ))}
 
-        {/* Topic labels */}
-        {AGGREGATION_TOPICS.map(({ name, theme }, i) => {
-          const rowMiddle = getRowTop(i) + panel.rowHeight / 2;
-          const count = TOPIC_STUDENT_COUNTS[i];
-          return (
-            <g
-              key={name}
-              className={styles.topic}
-              style={{ "--stagger": `${i * TOPIC_STAGGER}s` } as CSSProperties}
+      {/* Highlights, layered above every copy's paper so that
+            they compound wherever they overlap after merging */}
+      {COPY_TOPIC_INDICES.map((topicIndices, i) => (
+        <g key={i} className={styles.converge} style={fanStyles[i]}>
+          {topicIndices.map((topicIndex) => (
+            <rect
+              key={topicIndex}
+              x={mergedWorksheet.x + LINE_INSET - 4}
+              y={
+                mergedWorksheet.y +
+                WORKSHEET_LINES[AGGREGATION_TOPICS[topicIndex].lineIndex].y -
+                7
+              }
+              width={EQUATION_WIDTH + 8}
+              height={14}
+              rx={3}
+              className="fill-primary/35"
+            />
+          ))}
+        </g>
+      ))}
+
+      {/* Topic labels */}
+      {AGGREGATION_TOPICS.map(({ name, theme }, i) => {
+        const rowMiddle = getRowTop(i) + panel.rowHeight / 2;
+        const count = TOPIC_STUDENT_COUNTS[i];
+        return (
+          <g
+            key={name}
+            className={styles.topic}
+            style={{ "--stagger": `${i * TOPIC_STAGGER}s` } as CSSProperties}
+          >
+            <text
+              x={textX}
+              y={rowMiddle - 3}
+              fontSize={panel.nameSize}
+              className="fill-base-content/60"
             >
-              <text
-                x={textX}
-                y={rowMiddle - 3}
-                fontSize={panel.nameSize}
-                className="fill-base-content/60"
-              >
-                <tspan className="fill-base-content font-bold">{name}</tspan>
-                {` · ${count} student${count === 1 ? "" : "s"}`}
-              </text>
-              <text
-                x={textX}
-                y={rowMiddle + panel.themeSize + 1}
-                fontSize={panel.themeSize}
-                className="fill-base-content/60"
-              >
-                {theme}
-              </text>
-            </g>
-          );
-        })}
+              <tspan className="fill-base-content font-bold">{name}</tspan>
+              {` · ${count} student${count === 1 ? "" : "s"}`}
+            </text>
+            <text
+              x={textX}
+              y={rowMiddle + panel.themeSize + 1}
+              fontSize={panel.themeSize}
+              className="fill-base-content/60"
+            >
+              {theme}
+            </text>
+          </g>
+        );
+      })}
 
-        {/* Comment markers, which travel with their copies until they fly
+      {/* Comment markers, which travel with their copies until they fly
             from the merged worksheet's margin to their topics' rows */}
-        {AGGREGATION_MARKERS.map(({ copyIndex, topicIndex, slotIndex }) => {
-          const slotX = panel.x + (slotIndex + 1) * MARKER_SLOT_GAP;
-          const slotY = getRowTop(topicIndex) + panel.rowHeight / 2;
-          const marginY =
-            mergedWorksheet.y +
-            WORKSHEET_LINES[AGGREGATION_TOPICS[topicIndex].lineIndex].y;
-          return (
+      {AGGREGATION_MARKERS.map(({ copyIndex, topicIndex, slotIndex }) => {
+        const slotX = panel.x + (slotIndex + 1) * MARKER_SLOT_GAP;
+        const slotY = getRowTop(topicIndex) + panel.rowHeight / 2;
+        const marginY =
+          mergedWorksheet.y +
+          WORKSHEET_LINES[AGGREGATION_TOPICS[topicIndex].lineIndex].y;
+        return (
+          <g
+            key={`${copyIndex} ${topicIndex}`}
+            className={styles.converge}
+            style={fanStyles[copyIndex]}
+          >
             <g
-              key={`${copyIndex} ${topicIndex}`}
-              className={styles.converge}
-              style={fanStyles[copyIndex]}
+              className={styles.fly}
+              style={
+                {
+                  "--fly-x": `${mergedWorksheet.x + MARGIN_MARKER_X - slotX}px`,
+                  "--fly-y": `${marginY - slotY}px`,
+                  "--stagger": `${topicIndex * TOPIC_STAGGER}s`,
+                } as CSSProperties
+              }
             >
-              <g
-                className={styles.fly}
-                style={
-                  {
-                    "--fly-x": `${mergedWorksheet.x + MARGIN_MARKER_X - slotX}px`,
-                    "--fly-y": `${marginY - slotY}px`,
-                    "--stagger": `${topicIndex * TOPIC_STAGGER}s`,
-                  } as CSSProperties
-                }
-              >
-                <path
-                  d={COMMENT_MARKER_PATH}
-                  transform={`translate(${slotX} ${slotY})`}
-                  className="fill-secondary"
-                />
-              </g>
+              <path
+                d={COMMENT_MARKER_PATH}
+                transform={`translate(${slotX} ${slotY})`}
+                className="fill-secondary"
+              />
             </g>
-          );
-        })}
-      </g>
+          </g>
+        );
+      })}
     </svg>
   );
 };
@@ -474,8 +476,12 @@ const AggregationScene = ({
  * and bearing highlights and comment markers, slide together into a single
  * worksheet whose overlapping highlights compound into a heatmap. The
  * comment markers then fly into a panel of topics, each of which states its
- * name, its student count, and a one-line theme. The panel sits beside the
- * worksheet in wide containers and below it in narrow ones.
+ * name, its student count, and a one-line theme. The copies are then dealt
+ * back out to start the next loop.
+ *
+ * In wide containers, the copies start in a row, and the panel sits beside
+ * the merged worksheet. In narrow ones, they start in a 2x2 grid, and the
+ * panel sits below it.
  *
  * Motionless (i.e., showing only the final state) if the user
  * `prefers-reduced-motion`. Animated using CSS alone and thus

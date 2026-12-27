@@ -7,21 +7,27 @@
  *   fans out the copy of the worksheet to which the element belongs
  * - `--fly-x`, `--fly-y` (`.fly`): the offset of a comment marker in the
  *   merged worksheet's margin from its slot in its topic's row
- * - `--stagger` (`.fly`, `.topic`): the delay of a topic's arrival, which
- *   must stay below the 6% (0.84s) of the loop during which it's hidden
+ * - `--stagger` (`.fly`, `.topic`): the delay of a topic's arrival (and
+ *   departure), which must stay below the last 9% (1.26s) of the loop so
+ *   that every marker is back in its copy by the time the loop restarts
  *
  * Staggered animations start `--stagger` before the end of a loop so that
  * they're in phase with the rest from the first frame.
  *
- *   %      | Stage     | Copies    | Avatars | Extra papers | Cards   | Markers  | Topic labels
- *   0–6    | hidden    | fanned    | shown   | shown        | hidden  | in copy  | hidden
- *   6–10   | fade in   |           |         |              |         |          |
- *   24–30  |           | converge  | fade    |              |         |          |
- *   30–36  |           | converge  | hidden  | fade         |         |          |
- *   36–40  |           | merged    |         | hidden       | fade in |          |
- *   46–54  |           |           |         |              | shown   | fly      |
- *   52–56  |           |           |         |              |         | in rows  | fade in
- *   90–94  | fade out  |           |         |              |         |          |
+ * Cards appear beneath the copies as soon as they start to converge (and
+ * vice versa) so that the stage is never empty.
+ *
+ *   %      | Copies    | Avatars  | Extra papers | Cards    | Markers  | Topic labels
+ *   0–22   | fanned    | shown    | shown        | hidden   | in copy  | hidden
+ *   22–28  | converge  | fade out |              |          |          |
+ *   23–29  | converge  |          |              | fade in  |          |
+ *   35–37  | merged    | hidden   | fade out     | shown    |          |
+ *   41–48  |           |          | hidden       |          | fly      |
+ *   47–50  |           |          |              |          | in rows  | fade in
+ *   86–88  |           |          |              |          | fly back | fade out
+ *   88–90  |           |          | fade in      |          | fly back | hidden
+ *   93–99  | fan out   |          | shown        | fade out | in copy  |
+ *   96–99  | fan out   | fade in  |              |          |          |
  *   (marker and topic label times are offset by `--stagger`)
  */
 
@@ -38,12 +44,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .root {
-    animation: fade-stage 14s infinite;
-  }
-
   .converge {
-    animation: converge 14s ease-in-out infinite;
+    animation: converge 14s cubic-bezier(0.5, 0, 0.2, 1) infinite;
   }
 
   .avatar {
@@ -59,7 +61,8 @@
   }
 
   .fly {
-    animation: fly 14s ease-in-out calc(var(--stagger) - 14s) infinite;
+    animation: fly 14s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--stagger) - 14s)
+      infinite;
   }
 
   .topic {
@@ -67,85 +70,95 @@
   }
 }
 
-@keyframes fade-stage {
-  0%,
-  6% {
-    opacity: 0;
-  }
-  10%,
-  90% {
-    opacity: 1;
-  }
-  94%,
-  100% {
-    opacity: 0;
-  }
-}
-
 @keyframes converge {
   0%,
-  24% {
+  22% {
     translate: var(--fan-x) var(--fan-y);
     scale: var(--fan-scale);
   }
-  36%,
-  100% {
+  35%,
+  93% {
     translate: 0 0;
     scale: 1;
+  }
+  99%,
+  100% {
+    translate: var(--fan-x) var(--fan-y);
+    scale: var(--fan-scale);
   }
 }
 
 @keyframes dissolve-avatar {
   0%,
-  24% {
+  22% {
     opacity: 1;
   }
-  30%,
-  100% {
+  28%,
+  96% {
     opacity: 0;
+  }
+  99%,
+  100% {
+    opacity: 1;
   }
 }
 
 @keyframes dissolve-paper {
   0%,
-  30% {
+  35% {
     opacity: 1;
   }
-  36%,
-  100% {
+  37%,
+  88% {
     opacity: 0;
+  }
+  90%,
+  100% {
+    opacity: 1;
   }
 }
 
 @keyframes reveal-card {
   0%,
-  36% {
+  23% {
     opacity: 0;
   }
-  40%,
-  100% {
+  29%,
+  93% {
     opacity: 1;
+  }
+  99%,
+  100% {
+    opacity: 0;
   }
 }
 
 @keyframes fly {
   0%,
-  46% {
+  41% {
     translate: var(--fly-x) var(--fly-y);
   }
-  54%,
-  100% {
+  48%,
+  86% {
     translate: 0 0;
+  }
+  91%,
+  100% {
+    translate: var(--fly-x) var(--fly-y);
   }
 }
 
 @keyframes reveal-topic {
   0%,
-  52% {
+  47% {
     opacity: 0;
   }
-  56%,
-  100% {
+  50%,
+  86% {
     opacity: 1;
+  }
+  88%,
+  100% {
+    opacity: 0;
   }
 }
