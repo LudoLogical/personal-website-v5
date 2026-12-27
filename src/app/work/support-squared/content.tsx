@@ -24,7 +24,7 @@ import type {
 } from "@/components/sections/TableOfContents";
 import ExternalLink from "@/components/text/ExternalLink";
 import Mark from "@/components/ui/Mark";
-import { SchedulingCalendars } from "./illustrations";
+import { SchedulingCalendar } from "./illustrations";
 
 export const TITLE = "Support Squared";
 
@@ -379,7 +379,7 @@ export const SOLUTION_STEPS: SolutionStep[] = [
         alone.
       </>
     ),
-    visual: { children: <SchedulingCalendars /> },
+    visual: { children: <SchedulingCalendar /> },
   },
 ];
 

@@ -37,6 +37,8 @@ import {
 import {
   ClassroomParticipation,
   IronTriangle,
+  ProtectorViews,
+  QuestionJourney,
   WorksheetAggregation,
 } from "./illustrations";
 
@@ -152,6 +154,9 @@ const SupportSquared = () => (
                 agreed to publish) about hesitating to speak up in class */}
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.audience} />
+              <Figure width="large">
+                <QuestionJourney />
+              </Figure>
             </article>
 
             <article className="flex flex-col gap-8">
@@ -204,9 +209,14 @@ const SupportSquared = () => (
 
         <Section heading={SECTION_HEADINGS.futureWork}>
           <div className="flex flex-col gap-10">
-            <div className="flex flex-col gap-6">
-              <Paragraph>{PROSE.futureWork.devices}</Paragraph>
-              <Paragraph>{PROSE.futureWork.sheetProtectors}</Paragraph>
+            <div className="flex flex-col gap-8">
+              <div className="flex flex-col gap-6">
+                <Paragraph>{PROSE.futureWork.devices}</Paragraph>
+                <Paragraph>{PROSE.futureWork.sheetProtectors}</Paragraph>
+              </div>
+              <Figure>
+                <ProtectorViews />
+              </Figure>
               <Paragraph>{PROSE.futureWork.conclusion}</Paragraph>
             </div>
 

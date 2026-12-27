@@ -2,6 +2,7 @@ import { Hand, User } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import Eyebrow from "@/components/text/Eyebrow";
 import { twMerge } from "@/lib/twMerge";
+import { NO_BREAK_SPACE } from "@/utils/typography";
 import styles from "./illustrations.module.css";
 
 /**
@@ -945,6 +946,161 @@ export const ClassroomParticipation = () => (
 );
 
 /**
+ * The steps that every student in the {@link QuestionJourney} takes, in order
+ * from first to last, each with the classes that position its label.
+ */
+const JOURNEY_STEPS = [
+  { label: "Get stuck", className: "top-[86.5%] left-[4%]" },
+  { label: "Work out a question", className: "top-[60.5%] left-[32%] w-[22%]" },
+  { label: "Look around", className: "right-[45%] bottom-[64.5%]" },
+];
+
+/**
+ * The endings of the {@link QuestionJourney}, in order from top to bottom, each
+ * with the audience that leads to it, what students do in front of said
+ * audience, and the classes that position the label of each.
+ */
+const JOURNEY_ENDINGS = [
+  {
+    audience: "Alone with Blain",
+    action: "Ask",
+    audienceClassName: "bottom-[92%] w-[34%]",
+    actionClassName: "top-[27%]",
+  },
+  {
+    audience: `In front${NO_BREAK_SPACE}of classmates`,
+    action: "Stay quiet",
+    // Narrow enough to wrap before it reaches the line on small screens
+    audienceClassName: "bottom-[29%] w-[29%]",
+    actionClassName: "top-[88.5%]",
+  },
+];
+
+/**
+ * Renders students' willingness to ask a question as a line that climbs from
+ * left to right through the {@link JOURNEY_STEPS} and then forks into the
+ * {@link JOURNEY_ENDINGS}. One branch keeps climbing (in the primary color)
+ * to an avatar of their teacher, and the other falls (in gray) to a cluster
+ * of avatars of their classmates. A "?" marks the fork, and an arrow along
+ * the left edge states what the line's height stands for.
+ *
+ * Exposed to ATs as a single image.
+ */
+export const QuestionJourney = () => (
+  <div
+    role="img"
+    aria-label="A line that depicts students' willingness to ask. It climbs as they get stuck and work out a question, then forks when they look around. Alone with Blain, it keeps climbing, and they ask. In front of classmates, it falls, and they stay quiet."
+    className="relative aspect-576/356 w-full"
+  >
+    <svg viewBox="0 0 576 356" className="absolute inset-0 size-full">
+      {/* Vertical axis */}
+      <path
+        d="M12 338V26M7 33l5-8l5 8"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="fill-none stroke-base-content/30"
+      />
+
+      {/* The falling branch comes first so that the
+          rest of the line covers the start of it */}
+      <g strokeWidth={3.5} strokeLinecap="round" className="fill-none">
+        <path
+          d="M300 156C368 156 358 288 466 288"
+          className="stroke-base-content/45"
+        />
+        <path
+          d="M52 288C94 288 114 218 172 206S254 156 300 156C368 156 368 62 466 62"
+          className="stroke-primary"
+        />
+      </g>
+
+      {/* Steps */}
+      <g strokeWidth={3.5} className="fill-base-100 stroke-primary">
+        <circle cx={52} cy={288} r={7} />
+        <circle cx={172} cy={206} r={7} />
+      </g>
+      <circle cx={300} cy={156} r={17} className="fill-primary" />
+      <text
+        x={300}
+        y={163.5}
+        fontSize={21.5}
+        textAnchor="middle"
+        className="fill-primary-content font-bold"
+      >
+        ?
+      </text>
+
+      {/* Audiences */}
+      <AvatarGlyph
+        cx={492}
+        cy={62}
+        radius={26}
+        className="fill-base-300 stroke-base-content/40 stroke-[0.8]"
+        glyphClassName="fill-base-content/60"
+      />
+      {[
+        { x: 476, y: 288, radius: 17 },
+        { x: 508, y: 288, radius: 17 },
+        { x: 492, y: 282, radius: 19 },
+      ].map(({ x, y, radius }) => (
+        <g key={x}>
+          {/* Separates the translucent avatar from whatever it overlaps */}
+          <circle cx={x} cy={y} r={radius + 2.5} className="fill-base-100" />
+          <AvatarGlyph
+            cx={x}
+            cy={y}
+            radius={radius}
+            className="fill-base-content/15"
+            glyphClassName="fill-base-content/50"
+          />
+        </g>
+      ))}
+    </svg>
+
+    <span className="absolute top-[5%] left-[4%] text-xs text-base-content/60 sm:text-sm">
+      Willingness to ask
+    </span>
+
+    {JOURNEY_STEPS.map(({ label, className }) => (
+      <span
+        key={label}
+        className={twMerge(
+          "absolute text-xs font-semibold text-balance text-base-content/85 sm:text-sm",
+          className,
+        )}
+      >
+        {label}
+      </span>
+    ))}
+
+    {JOURNEY_ENDINGS.map(
+      ({ audience, action, audienceClassName, actionClassName }) => (
+        // Centered on the avatar(s) of the audience
+        <div key={action} className="text-center">
+          <span
+            className={twMerge(
+              "absolute left-[85.4%] -translate-x-1/2 text-xs text-balance text-base-content/60 sm:text-sm",
+              audienceClassName,
+            )}
+          >
+            {audience}
+          </span>
+          <span
+            className={twMerge(
+              "absolute left-[85.4%] -translate-x-1/2 text-sm font-bold whitespace-nowrap sm:text-base",
+              actionClassName,
+            )}
+          >
+            {action}
+          </span>
+        </div>
+      ),
+    )}
+  </div>
+);
+
+/**
  * The corners of the {@link IronTriangle}, each with its quality, a gloss on
  * said quality, and the classes that position its label.
  */
@@ -1066,7 +1222,7 @@ export const IronTriangle = () => (
 
 /**
  * The classes that color the meetings (and the avatars in them) about
- * each of the four questions in the {@link SchedulingCalendars}.
+ * each of the four questions in the {@link SchedulingCalendar}.
  */
 const QUESTION_CLASS_NAMES: { meeting: string; avatar: string }[] = [
   {
@@ -1088,150 +1244,511 @@ const QUESTION_CLASS_NAMES: { meeting: string; avatar: string }[] = [
 ];
 
 /**
- * The labels of the five time slots in each of the
- * {@link SchedulingCalendars}, in order from left to right.
+ * The labels of the five time slots in the {@link SchedulingCalendar},
+ * in order from left to right.
  */
-const TIME_SLOTS = [
-  "Mon lunch",
-  "Tue lunch",
-  "Wed lunch",
-  "Thu lunch",
-  "Fri flex",
+const TIME_SLOTS = ["Mon", "Tue", "Wed", "Thu", "Fri"];
+
+/**
+ * A way for a teacher to schedule meetings with
+ * students in the {@link SchedulingCalendar}.
+ */
+type CalendarView = {
+  /**
+   * The value of the radio button that selects this {@link CalendarView}.
+   */
+  value: string;
+
+  /**
+   * The label of said radio button.
+   */
+  label: string;
+
+  /**
+   * A text alternative to the drawing of this {@link CalendarView}.
+   */
+  description: string;
+
+  /**
+   * The meetings in each of the {@link TIME_SLOTS} (at most two), in order
+   * from top to bottom, as the indices of the questions that they're about.
+   * Empty for an open slot.
+   */
+  slots: number[][];
+
+  /**
+   * The note beneath the {@link TIME_SLOTS}.
+   */
+  note: string;
+
+  /**
+   * Classes for the drawing of this {@link CalendarView}, which
+   * hide it while the other {@link CalendarView} is selected.
+   */
+  className: string;
+
+  /**
+   * Classes that position the `note`.
+   */
+  noteClassName: string;
+};
+
+/**
+ * The {@link CalendarView} in which each student has a meeting of their own.
+ */
+const SOLO_VIEW: CalendarView = {
+  value: "solo",
+  label: "One at a time",
+  description:
+    "One at a time: ten one-on-one meetings about the same four questions fill every slot from Monday to Friday, and three students are still waiting.",
+  slots: [
+    [0, 1],
+    [2, 3],
+    [0, 1],
+    [2, 0],
+    [3, 1],
+  ],
+  note: "Still waiting",
+  className:
+    "group-has-[[value=grouped]:checked]/calendar:invisible group-has-[[value=grouped]:checked]/calendar:opacity-0",
+  // Ends just before the first of the students who are still waiting
+  noteClassName: "pl-4 sm:w-1/2 sm:pr-14 sm:pl-0 sm:text-right",
+};
+
+/**
+ * The {@link CalendarView} in which students
+ * with the same question share a meeting.
+ */
+const GROUPED_VIEW: CalendarView = {
+  value: "grouped",
+  label: "Grouped by question",
+  description:
+    "Grouped by question: four group meetings, one per question, see all thirteen students on Monday and Tuesday, leaving Wednesday through Friday open.",
+  slots: [[0, 1], [2, 3], [], [], []],
+  note: "No one left waiting",
+  className:
+    "group-has-[[value=solo]:checked]/calendar:invisible group-has-[[value=solo]:checked]/calendar:opacity-0",
+  noteClassName: "w-full text-center",
+};
+
+/**
+ * The indices of the questions of the students who
+ * are still waiting in the {@link SOLO_VIEW}.
+ */
+const WAITING_QUESTION_INDICES = [0, 2, 3];
+
+/**
+ * Computes the center of a meeting in the {@link SchedulingCalendar}.
+ * @param slotIndex the index of the meeting's slot in {@link TIME_SLOTS}
+ * @param rowIndex 0 for the top meeting in said slot, 1 for the bottom one
+ * @returns the center, as CSS lengths from the top left corner of the slots
+ */
+const getMeetingCenter = (
+  slotIndex: number,
+  rowIndex: number,
+): { x: string; y: string } => ({
+  x: `(100cqw + var(--slot-gap)) * ${(slotIndex + 0.5) / TIME_SLOTS.length} - var(--slot-gap) / 2`,
+  // A slot's border and padding (5px) exceed half of the gap
+  // between its meetings (2px), which nudges them inward
+  y:
+    rowIndex === 0
+      ? "var(--slot-height) * 0.25 + 1.5px"
+      : "var(--slot-height) * 0.75 - 1.5px",
+});
+
+/**
+ * The students in the {@link SOLO_VIEW}, each with the index of
+ * their question and their position, as CSS lengths from the top
+ * left corner of the slots.
+ */
+const SOLO_STUDENTS = [
+  ...SOLO_VIEW.slots.flatMap((questionIndices, slotIndex) =>
+    questionIndices.map((questionIndex, rowIndex) => ({
+      questionIndex,
+      ...getMeetingCenter(slotIndex, rowIndex),
+    })),
+  ),
+  ...WAITING_QUESTION_INDICES.map((questionIndex, i) => ({
+    questionIndex,
+    x: `var(--waiting-x) + var(--student-pitch) * ${i}`,
+    // The gap above the note plus half of the note's height
+    y: "var(--slot-height) + 2.625rem",
+  })),
 ];
 
 /**
- * The calendars in the {@link SchedulingCalendars}, in order from top to
- * bottom, each with the meetings in each of its {@link TIME_SLOTS} (as the
- * index of its question and its number of students, or `null` for an open
- * slot) and the note (if any) at its end.
+ * The students in the {@link SchedulingCalendar}, each with the index of their
+ * question and the CSS variables that hold their positions in the
+ * {@link SOLO_VIEW} (`--solo-*`) and in the {@link GROUPED_VIEW}, where a
+ * meeting's students stand in a single row (`--row-*`) or, on narrow
+ * viewports, in rows of two (`--pair-*`).
  */
-// 13 students in all: 4 with the first question and 3 with each other one
-const CALENDARS: {
+const CALENDAR_STUDENTS = GROUPED_VIEW.slots.flatMap(
+  (questionIndices, slotIndex) =>
+    questionIndices.flatMap((questionIndex, rowIndex) => {
+      const center = getMeetingCenter(slotIndex, rowIndex);
+      return SOLO_STUDENTS.filter(
+        (student) => student.questionIndex === questionIndex,
+      ).map(({ x, y }, i, { length: numStudents }) => {
+        const isAloneInPair = i % 2 === 0 && i === numStudents - 1;
+        const pairColumn = isAloneInPair ? 0 : (i % 2) - 0.5;
+        const pairRow =
+          Math.floor(i / 2) - (Math.ceil(numStudents / 2) - 1) / 2;
+        return {
+          questionIndex,
+          style: {
+            "--solo-x": `calc(${x})`,
+            "--solo-y": `calc(${y})`,
+            "--row-x": `calc(${center.x} + var(--student-pitch) * ${i - (numStudents - 1) / 2})`,
+            "--row-y": `calc(${center.y})`,
+            "--pair-x": `calc(${center.x} + var(--student-pitch) * ${pairColumn})`,
+            "--pair-y": `calc(${center.y} + var(--student-pitch) * ${pairRow})`,
+          } as CSSProperties,
+        };
+      });
+    }),
+);
+
+/**
+ * Renders a weekly calendar with five time slots for meetings with students,
+ * color-coded by the students' questions, beneath a pair of radio buttons
+ * that switch between the {@link SOLO_VIEW} and the {@link GROUPED_VIEW}
+ * (selected by default). In the former, one-on-one meetings fill every slot,
+ * the same questions recur, and some students are still waiting. In the
+ * latter, one group meeting per question sees every student in two slots,
+ * leaving the last three open.
+ *
+ * When the view changes, each student moves to their new meeting, unless the
+ * user `prefers-reduced-motion`, in which case the change is instant. Animated
+ * using CSS alone and thus valid as a server component.
+ *
+ * Each view is exposed to ATs as a single image.
+ */
+export const SchedulingCalendar = () => (
+  <div className="group/calendar flex flex-col gap-5 [--slot-gap:--spacing(1.5)] [--slot-height:--spacing(33)] sm:[--slot-gap:--spacing(2)] sm:[--slot-height:--spacing(32)]">
+    <fieldset className="flex w-full gap-1 rounded-box bg-base-300 p-1 sm:w-auto sm:self-center">
+      <legend className="sr-only">How Blain meets with students</legend>
+      {[SOLO_VIEW, GROUPED_VIEW].map(({ value, label }) => (
+        <label
+          key={value}
+          className="relative flex min-h-11 flex-auto cursor-pointer items-center justify-center rounded-field px-1 text-center text-sm font-bold text-balance text-base-content/75 outline-offset-2 outline-primary transition-colors duration-300 not-has-checked:hover:text-base-content has-checked:bg-primary has-checked:text-primary-content has-focus-visible:outline-2 motion-reduce:transition-none sm:px-5"
+        >
+          <input
+            type="radio"
+            name="scheduling-calendar-view"
+            value={value}
+            defaultChecked={value === GROUPED_VIEW.value}
+            className="sr-only"
+          />
+          {label}
+        </label>
+      ))}
+    </fieldset>
+
+    <div className="flex flex-col gap-1.5">
+      <div aria-hidden className="grid grid-cols-5 gap-x-(--slot-gap)">
+        {TIME_SLOTS.map((slotLabel) => (
+          <span
+            key={slotLabel}
+            className="text-center text-xs text-base-content/60"
+          >
+            {slotLabel}
+          </span>
+        ))}
+      </div>
+
+      {/* The views share one grid cell so that they cross-fade in place */}
+      <div className="@container relative grid *:[grid-area:1/1]">
+        {[SOLO_VIEW, GROUPED_VIEW].map(
+          ({ value, description, slots, note, className, noteClassName }) => (
+            <div
+              key={value}
+              role="img"
+              aria-label={description}
+              className={twMerge(
+                "flex flex-col gap-4 transition-[opacity,visibility] duration-300 motion-reduce:transition-none",
+                className,
+              )}
+            >
+              <div className="grid grid-cols-5 gap-x-(--slot-gap)">
+                {slots.map((questionIndices, i) => (
+                  <div
+                    key={TIME_SLOTS[i]}
+                    className={twMerge(
+                      "grid h-(--slot-height) grid-rows-2 gap-1 rounded-field border border-base-content/10 bg-base-200 p-1",
+                      questionIndices.length === 0 &&
+                        "place-items-center border-dashed border-base-content/20 bg-transparent",
+                    )}
+                  >
+                    {questionIndices.length > 0 ? (
+                      questionIndices.map((questionIndex) => (
+                        <div
+                          key={questionIndex}
+                          className={twMerge(
+                            "rounded-sm border",
+                            QUESTION_CLASS_NAMES[questionIndex].meeting,
+                          )}
+                        />
+                      ))
+                    ) : (
+                      <span className="row-span-2 text-xs text-base-content/60">
+                        Open
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+              <div className="flex h-13 items-center rounded-field border border-dashed border-base-content/20 text-sm text-base-content/70">
+                <span className={noteClassName}>{note}</span>
+              </div>
+            </div>
+          ),
+        )}
+
+        {/* Sized so that four students in a row (or two, on narrow
+            viewports) fit in a meeting, however narrow the calendar is */}
+        <div
+          aria-hidden
+          className="pointer-events-none [--student-pitch:calc(var(--student-size)*1.15)] [--student-size:min(6cqw,1.25rem)] [--waiting-x:calc(100cqw-5rem)] sm:[--student-size:min(3.6cqw,1.625rem)] sm:[--waiting-x:calc(50cqw-1.5rem)]"
+        >
+          {CALENDAR_STUDENTS.map(({ questionIndex, style }, i) => (
+            <span
+              // The students are a static sequence
+              key={i}
+              className={twMerge(
+                "absolute top-[calc(var(--student-size)/-2)] left-[calc(var(--student-size)/-2)] grid size-(--student-size) translate-x-(--solo-x) translate-y-(--solo-y) place-items-center rounded-full transition-[translate] duration-600 ease-[cubic-bezier(0.5,0,0.2,1)] group-has-[[value=grouped]:checked]/calendar:translate-x-(--pair-x) group-has-[[value=grouped]:checked]/calendar:translate-y-(--pair-y) motion-reduce:transition-none sm:group-has-[[value=grouped]:checked]/calendar:translate-x-(--row-x) sm:group-has-[[value=grouped]:checked]/calendar:translate-y-(--row-y)",
+                QUESTION_CLASS_NAMES[questionIndex].avatar,
+              )}
+              style={style}
+            >
+              <User className="size-3/5" />
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+/**
+ * The paths of the marks that a student draws on the {@link SheetProtector},
+ * in SVG units from the top left corner of the {@link Worksheet} inside it.
+ */
+// Drawn to land on specific `WORKSHEET_LINES`
+const PROTECTOR_MARK_PATHS = [
+  // Circle around an equation
+  "M30 94C52 88 92 89 102 98C110 108 84 117 54 117C24 118 2 112 7 102C11 94 28 91 46 90",
+  // Question mark
+  "M121 98C120 86 138 85 137 96C136 103 128 103 128 111M128 119v.6",
+  // Arrow from the equation above
+  "M101 71C120 70 126 77 112 86M120 86.5L111.5 86.5L112.5 78",
+  // Squiggly underline
+  "M14 163q5.5 -5 11 0t11 0t11 0t11 0t11 0t11 0t11 0t11 0",
+];
+
+/**
+ * Renders a clear, hole-punched sheet protector that bears the
+ * {@link PROTECTOR_MARK_PATHS} and holds the specified `children` (if any),
+ * which are drawn as a full-size {@link Worksheet} with its top-left corner
+ * at (0, 0).
+ */
+const SheetProtector = ({ children }: { children?: ReactNode }) => (
+  <>
+    {/* Back */}
+    <rect
+      x={-20}
+      y={-7}
+      width={188}
+      height={210}
+      rx={7}
+      className="fill-base-content/10"
+    />
+
+    {children}
+
+    {/* Front, with a thumb notch in its open top edge */}
+    <path
+      d="M-13 203a7 7 0 0 1-7-7V0a7 7 0 0 1 7-7H52q4 0 6 4q6 9 16 9t16-9q2-4 6-4H161a7 7 0 0 1 7 7V196a7 7 0 0 1-7 7z"
+      strokeWidth={1.75}
+      className="fill-base-content/7 stroke-base-content/40"
+    />
+    <path
+      d="M-5 -6V202"
+      strokeWidth={1.25}
+      className="stroke-base-content/20"
+    />
+    {[24, 97, 170].map((y) => (
+      <circle
+        key={y}
+        cx={-12.5}
+        cy={y}
+        r={3.6}
+        strokeWidth={1.25}
+        className="fill-base-100 stroke-base-content/40"
+      />
+    ))}
+
+    {/* Glare */}
+    <path
+      d="M112 -6h22L30 202H8zM143 -6h8L47 202h-8z"
+      className="fill-base-content/5"
+    />
+
+    <g
+      strokeWidth={3.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="fill-none stroke-primary"
+    >
+      {PROTECTOR_MARK_PATHS.map((path) => (
+        <path key={path} d={path} />
+      ))}
+    </g>
+  </>
+);
+
+/**
+ * Renders the avatar of a student at the specified x-coordinate along the
+ * top edge of a {@link SheetProtector}, ringed in the page's color.
+ */
+const ProtectorStudent = ({
+  x,
+  radius,
+  className,
+  glyphClassName,
+}: {
+  x: number;
+  radius: number;
+  className: string;
+  glyphClassName: string;
+}) => (
+  <>
+    {/* Separates the translucent avatar from whatever it overlaps */}
+    <circle cx={x} r={radius + 2} className="fill-base-100" />
+    <AvatarGlyph
+      cx={x}
+      cy={0}
+      radius={radius}
+      className={className}
+      glyphClassName={glyphClassName}
+    />
+  </>
+);
+
+/**
+ * The views of a student's marks in the {@link ProtectorViews}, in order
+ * from left to right (or top to bottom), each with a label that names its
+ * viewer, a caption for what said viewer gets out of the marks, whether the
+ * marks make sense to them, the drawing of whatever lies beneath the marks
+ * (if anything), and the avatar(s) of the viewer(s).
+ */
+const PROTECTOR_VIEWS: {
   label: string;
-  highlighted?: boolean;
-  slots: ({ questionIndex: number; numStudents: number }[] | null)[];
-  note?: string;
+  caption: string;
+  meaningful?: boolean;
+  contents?: ReactNode;
+  viewers: ReactNode;
 }[] = [
   {
-    label: "One at a time",
-    slots: [
-      [0, 1],
-      [2, 3],
-      [0, 1],
-      [2, 0],
-      [3, 1],
-    ].map((questionIndices) =>
-      questionIndices.map((questionIndex) => ({
-        questionIndex,
-        numStudents: 1,
-      })),
+    label: "The student sees",
+    caption: "Specific questions",
+    meaningful: true,
+    contents: <Worksheet />,
+    viewers: (
+      <ProtectorStudent
+        x={156}
+        radius={15.5}
+        className="fill-base-content/30"
+        glyphClassName="fill-base-content/80"
+      />
     ),
-    note: "+3 still waiting",
   },
   {
-    label: "Grouped by question",
-    highlighted: true,
-    slots: [
-      [{ questionIndex: 0, numStudents: 4 }],
-      [{ questionIndex: 1, numStudents: 3 }],
-      [
-        { questionIndex: 2, numStudents: 3 },
-        { questionIndex: 3, numStudents: 3 },
-      ],
-      null,
-      null,
-    ],
+    label: "Classmates see",
+    caption: "Marks without meaning",
+    viewers: [142, 162].map((x) => (
+      <ProtectorStudent
+        key={x}
+        x={x}
+        radius={13.5}
+        className="fill-base-content/20"
+        glyphClassName="fill-base-content/40"
+      />
+    )),
+  },
+  {
+    label: "Blain sees",
+    caption: "Actionable feedback",
+    meaningful: true,
+    contents: (
+      <>
+        <Worksheet />
+        {/* The word "KEY" and two answers, all handwritten */}
+        <path
+          d="M94 12v13M103 12l-8 7l9 6M111 19h7M118 13h-7v12h8M124 12l4 6l4-6M128 18v7M106 138q5-7 9 0t9 0t9-1M106 172q5-7 9 0t9 0"
+          strokeWidth={2.6}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="fill-none stroke-sky-400"
+        />
+      </>
+    ),
+    viewers: (
+      <AvatarGlyph
+        cx={156}
+        cy={0}
+        radius={17}
+        className="fill-base-300 stroke-base-content/50 stroke-1"
+        glyphClassName="fill-base-content/70"
+      />
+    ),
   },
 ];
 
 /**
- * Renders two weekly calendars, one above the other, each with five time
- * slots for meetings with students, color-coded by the students' questions.
- * In the first, one-on-one meetings fill every slot, the same questions
- * recur, and some students are still waiting. In the second (highlighted),
- * one group meeting per question sees every student in three slots, leaving
- * the last two open. A legend explains the colors.
+ * Renders the same marked-up sheet protector as seen by a student, their
+ * classmates, and their teacher, each view with a label and a caption. The
+ * marks line up with a worksheet for the student and with an answer key for
+ * the teacher, but have nothing beneath them for the classmates.
+ *
+ * On wide viewports, the views sit side by side, each between its label and
+ * its caption. On narrow ones, they're stacked in rows, each to the left of
+ * its label and its caption.
  *
  * Exposed to ATs as a single image.
  */
-export const SchedulingCalendars = () => (
+export const ProtectorViews = () => (
   <div
     role="img"
-    aria-label="Two weekly calendars, each with five time slots from Monday lunch to Friday flex time. One at a time: ten one-on-one meetings about the same four questions fill every slot, and three students are still waiting. Grouped by question: four group meetings, one per question, see all thirteen students in three slots, leaving Thursday lunch and Friday flex time open."
-    className="flex flex-col gap-8"
+    aria-label={`Three views of a clear sheet protector on which a student has circled an equation and drawn a question mark, an arrow, and a squiggly underline. ${PROTECTOR_VIEWS.map(({ label, caption }) => `${label}: ${caption.toLowerCase()}`).join(". ")}. The marks sit on top of a worksheet for the student and an answer key for Blain, but the protector is empty for classmates.`}
+    className="mx-auto grid w-full max-w-xs gap-6 sm:max-w-none sm:grid-cols-3 sm:gap-3"
   >
-    {CALENDARS.map(({ label, highlighted, slots, note }) => (
-      <div key={label} className="flex flex-col gap-3">
-        <div className="flex items-center justify-between gap-4">
-          <Eyebrow highlighted={highlighted}>{label}</Eyebrow>
-          {note && <span className="badge badge-soft badge-sm">{note}</span>}
+    {PROTECTOR_VIEWS.map(
+      ({ label, caption, meaningful, contents, viewers }) => (
+        <div
+          key={label}
+          className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 gap-y-1.5 sm:flex sm:flex-col sm:items-center sm:gap-4 sm:text-center"
+        >
+          <Eyebrow
+            highlighted={meaningful}
+            className="col-start-2 self-end sm:self-auto"
+          >
+            {label}
+          </Eyebrow>
+          {/* `overflow-visible` so that the protector, not the avatars
+              that stick out of its corner, is what gets centered */}
+          <svg
+            viewBox="-21 -19 190 223"
+            className="col-start-1 row-span-2 row-start-1 w-full overflow-visible sm:w-11/12 sm:max-w-48"
+          >
+            <SheetProtector>{contents}</SheetProtector>
+            {viewers}
+          </svg>
+          <p className="col-start-2 leading-snug font-bold text-balance">
+            {caption}
+          </p>
         </div>
-        <div className="grid grid-cols-5 grid-rows-[auto_auto] gap-x-1.5 gap-y-1.5 sm:gap-x-2">
-          {TIME_SLOTS.map((slotLabel, i) => {
-            const meetings = slots[i];
-            return (
-              // `grid-rows-subgrid` so that every slot starts at the same
-              // height, however many lines its label wraps onto
-              <div
-                key={slotLabel}
-                className="row-span-2 grid grid-rows-subgrid gap-y-1.5"
-              >
-                <span className="self-end text-center text-xs text-balance text-base-content/60">
-                  {slotLabel}
-                </span>
-                <div
-                  className={twMerge(
-                    "grid h-24 grid-rows-2 gap-1 rounded-field border border-base-content/10 bg-base-200 p-1 sm:h-28",
-                    !meetings &&
-                      "place-items-center border-dashed bg-transparent",
-                  )}
-                >
-                  {meetings ? (
-                    meetings.map(({ questionIndex, numStudents }, j) => (
-                      <div
-                        // The meetings are a static sequence
-                        key={j}
-                        className={twMerge(
-                          "flex flex-wrap content-center items-center justify-center gap-0.5 rounded-sm border",
-                          QUESTION_CLASS_NAMES[questionIndex].meeting,
-                        )}
-                      >
-                        {Array.from({ length: numStudents }, (_, k) => (
-                          <span
-                            key={k}
-                            className={twMerge(
-                              "grid size-4 place-items-center rounded-full sm:size-5",
-                              QUESTION_CLASS_NAMES[questionIndex].avatar,
-                            )}
-                          >
-                            <User className="size-3/5" />
-                          </span>
-                        ))}
-                      </div>
-                    ))
-                  ) : (
-                    <span className="row-span-2 text-xs text-base-content/40">
-                      Open
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    ))}
-
-    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-base-content/60">
-      <span className="flex gap-1">
-        {QUESTION_CLASS_NAMES.map(({ avatar }) => (
-          <span
-            key={avatar}
-            className={twMerge("size-2.5 rounded-full", avatar)}
-          />
-        ))}
-      </span>
-      Each color is a different question
-    </div>
+      ),
+    )}
   </div>
 );
