@@ -74,7 +74,7 @@ Purpose: Get students' gut reactions to many **provocative design ideas** at onc
 > - `online-exit-ticket.png`: Online Exit Ticket: The earliest version of Support Squared
 > - `ninja-toss.png`: Ninja Toss: A particularly provocative idea that broke anonymity
 > - `pair-and-share.png`: Pair & Share: Students help each other out through on-task sidebar conversations
-> - `ask-without-judgment.png`: Ask Without Judgment: Students submit anonymous questions online and from home
+> - `ask-without-judgement.png`: Ask Without Judgement: Students submit anonymous questions online and from home
 > - `ventriloquism.jpg`: Ventriloquism: Students write questions on sticky notes, then Blain reads them aloud
 > - `i-get-it-now.jpg`: 1 G3T 1T N0W: An online portal aggregates answers to in-class questions
 > - `light-show.jpg`: Light Show: Students wear light-up arm bands that signal their level of understanding
@@ -137,7 +137,7 @@ Support Squared overlays every student's highlights on a separate copy of the wo
 
 ### Answer in Aggregate
 
-Instead of addressing the same source of confusion in multiple one-on-one meetings, Blain can **invite every student with that question to the same support session**, stretching his limited lunch and Friday time further. What's more, because everyone in attendance is stuck on the same question, the fear of judgment ends up getting replaced with the relief of not being alone.
+Instead of addressing the same source of confusion in multiple one-on-one meetings, Blain can **invite every student with that question to the same support session**, stretching his limited lunch and Friday time further. What's more, because everyone in attendance is stuck on the same question, the fear of judgement ends up getting replaced with the relief of not being alone.
 
 > **Visual**: Illustrate the scheduling payoff as two simplified weekly calendars, one above the other, each with five slots ("Mon lunch" through "Thu lunch" and "Fri flex"). Fill each calendar with small meeting blocks containing faceless student avatars, color-coded by question (four colors, with a small legend reading "Each color is a different question"):
 > 

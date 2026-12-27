@@ -1,0 +1,151 @@
+/*
+ * Animates the `WorksheetAggregation` in a 14s loop. Its static styles depict
+ * the loop's final state, which is all that's shown if the user
+ * `prefers-reduced-motion`. Reads these variables, set inline per element:
+ *
+ * - `--fan-x`, `--fan-y`, `--fan-scale` (`.converge`): the transform that
+ *   fans out the copy of the worksheet to which the element belongs
+ * - `--fly-x`, `--fly-y` (`.fly`): the offset of a comment marker in the
+ *   merged worksheet's margin from its slot in its topic's row
+ * - `--stagger` (`.fly`, `.topic`): the delay of a topic's arrival, which
+ *   must stay below the 6% (0.84s) of the loop during which it's hidden
+ *
+ * Staggered animations start `--stagger` before the end of a loop so that
+ * they're in phase with the rest from the first frame.
+ *
+ *   %      | Stage     | Copies    | Avatars | Extra papers | Cards   | Markers  | Topic labels
+ *   0–6    | hidden    | fanned    | shown   | shown        | hidden  | in copy  | hidden
+ *   6–10   | fade in   |           |         |              |         |          |
+ *   24–30  |           | converge  | fade    |              |         |          |
+ *   30–36  |           | converge  | hidden  | fade         |         |          |
+ *   36–40  |           | merged    |         | hidden       | fade in |          |
+ *   46–54  |           |           |         |              | shown   | fly      |
+ *   52–56  |           |           |         |              |         | in rows  | fade in
+ *   90–94  | fade out  |           |         |              |         |          |
+ *   (marker and topic label times are offset by `--stagger`)
+ */
+
+/* Transforms are relative to the `<svg>`'s origin, in its own units */
+.converge,
+.fly {
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.avatar,
+.extraPaper {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root {
+    animation: fade-stage 14s infinite;
+  }
+
+  .converge {
+    animation: converge 14s ease-in-out infinite;
+  }
+
+  .avatar {
+    animation: dissolve-avatar 14s infinite;
+  }
+
+  .extraPaper {
+    animation: dissolve-paper 14s infinite;
+  }
+
+  .card {
+    animation: reveal-card 14s infinite;
+  }
+
+  .fly {
+    animation: fly 14s ease-in-out calc(var(--stagger) - 14s) infinite;
+  }
+
+  .topic {
+    animation: reveal-topic 14s calc(var(--stagger) - 14s) infinite;
+  }
+}
+
+@keyframes fade-stage {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  94%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes converge {
+  0%,
+  24% {
+    translate: var(--fan-x) var(--fan-y);
+    scale: var(--fan-scale);
+  }
+  36%,
+  100% {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes dissolve-avatar {
+  0%,
+  24% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes dissolve-paper {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  36%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes reveal-card {
+  0%,
+  36% {
+    opacity: 0;
+  }
+  40%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes fly {
+  0%,
+  46% {
+    translate: var(--fly-x) var(--fly-y);
+  }
+  54%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes reveal-topic {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  56%,
+  100% {
+    opacity: 1;
+  }
+}

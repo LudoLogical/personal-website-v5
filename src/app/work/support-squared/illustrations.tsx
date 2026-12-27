@@ -1,0 +1,960 @@
+import { User } from "lucide-react";
+import type { CSSProperties } from "react";
+import Eyebrow from "@/components/text/Eyebrow";
+import { twMerge } from "@/lib/twMerge";
+import styles from "./illustrations.module.css";
+
+/**
+ * Renders a faceless avatar (a head and shoulders inside a circle) of the
+ * specified `radius`, in SVG units, centered on the specified point.
+ */
+const AvatarGlyph = ({
+  cx,
+  cy,
+  radius,
+  className,
+  glyphClassName,
+}: {
+  cx: number;
+  cy: number;
+  radius: number;
+  className?: string;
+  glyphClassName?: string;
+}) => (
+  <g transform={`translate(${cx} ${cy}) scale(${radius / 12})`}>
+    <circle r={12} className={className} />
+    <g className={glyphClassName}>
+      <circle cy={-3} r={4} />
+      <path d="M-7 9a7 6 0 0 1 14 0z" />
+    </g>
+  </g>
+);
+
+/**
+ * The width, in SVG units, of a full-size worksheet
+ * in the {@link WorksheetAggregation}.
+ */
+const WORKSHEET_WIDTH = 160;
+
+/**
+ * The height, in SVG units, of a full-size worksheet
+ * in the {@link WorksheetAggregation}.
+ */
+const WORKSHEET_HEIGHT = 195;
+
+/**
+ * The x-coordinate, in SVG units from the left edge of a full-size worksheet
+ * in the {@link WorksheetAggregation}, of the center of every comment marker
+ * in its margin.
+ */
+const MARGIN_MARKER_X = 147;
+
+/**
+ * The x-coordinate, in SVG units from the left edge of a full-size
+ * worksheet in the {@link WorksheetAggregation}, at which its lines start.
+ */
+const LINE_INSET = 14;
+
+/**
+ * The width, in SVG units, of an equation-like line of a
+ * full-size worksheet in the {@link WorksheetAggregation}.
+ */
+const EQUATION_WIDTH = 81;
+
+/**
+ * The lines of placeholder "text" on each worksheet in the
+ * {@link WorksheetAggregation}, in order from top to bottom, each with
+ * the y-coordinate of its center, in SVG units from the top edge of a
+ * full-size worksheet (and, for lines of text, its width).
+ */
+const WORKSHEET_LINES: (
+  { kind: "text"; y: number; width: number } | { kind: "equation"; y: number }
+)[] = [
+  { kind: "text", y: 40, width: 118 },
+  { kind: "text", y: 54, width: 96 },
+  { kind: "equation", y: 70 },
+  { kind: "text", y: 88, width: 112 },
+  { kind: "equation", y: 104 },
+  { kind: "text", y: 122, width: 104 },
+  { kind: "equation", y: 138 },
+  { kind: "text", y: 156, width: 88 },
+  { kind: "equation", y: 172 },
+];
+
+/**
+ * The topics into which the {@link WorksheetAggregation} groups students'
+ * comments, in order from top to bottom, each with the index of the line in
+ * {@link WORKSHEET_LINES} that its students highlight.
+ */
+const AGGREGATION_TOPICS = [
+  {
+    name: "Forming equations",
+    theme: "Unsure where coefficients come from",
+    lineIndex: 4,
+  },
+  {
+    name: "Reading relationships",
+    theme: "Unsure what each variable counts",
+    lineIndex: 2,
+  },
+  {
+    name: "Substitution",
+    theme: "Unsure why substituting is allowed",
+    lineIndex: 6,
+  },
+  {
+    name: "Connecting equations",
+    theme: "Unsure how the equations work together",
+    lineIndex: 8,
+  },
+];
+
+/**
+ * The indices (in {@link AGGREGATION_TOPICS}) of the topics that each
+ * student flags in their copy of the worksheet in the
+ * {@link WorksheetAggregation}, in order from the leftmost copy to the
+ * rightmost one. Each student highlights one line per topic.
+ */
+// Tuned so that the topics' student counts are 3, 2, 2, and 1
+const COPY_TOPIC_INDICES = [
+  [0, 2],
+  [0, 1],
+  [0, 3],
+  [1, 2],
+];
+
+/**
+ * The comment markers in the {@link WorksheetAggregation}, each with the
+ * index of the copy of the worksheet in which it starts out, the index of
+ * its topic (in {@link AGGREGATION_TOPICS}), and the index of its slot in
+ * the row of said topic.
+ */
+const AGGREGATION_MARKERS = (() => {
+  const numFilledSlots = AGGREGATION_TOPICS.map(() => 0);
+  return COPY_TOPIC_INDICES.flatMap((topicIndices, copyIndex) =>
+    topicIndices.map((topicIndex) => ({
+      copyIndex,
+      topicIndex,
+      slotIndex: numFilledSlots[topicIndex]++,
+    })),
+  );
+})();
+
+/**
+ * The number of students who flag each of the {@link AGGREGATION_TOPICS},
+ * in the same order.
+ */
+const TOPIC_STUDENT_COUNTS = AGGREGATION_TOPICS.map(
+  (_, topicIndex) =>
+    COPY_TOPIC_INDICES.filter((topicIndices) =>
+      topicIndices.includes(topicIndex),
+    ).length,
+);
+
+/**
+ * The horizontal distance, in SVG units, between the centers
+ * of adjacent comment markers in a topic's row in the
+ * {@link WorksheetAggregation} (and between its edge and the first).
+ */
+const MARKER_SLOT_GAP = 18;
+
+/**
+ * The delay, in seconds, between the arrivals of the comment markers of
+ * adjacent topics in the {@link WorksheetAggregation}. Must stay below the
+ * span of `illustrations.module.css`'s loop during which it's hidden.
+ */
+const TOPIC_STAGGER = 0.25;
+
+/**
+ * The geometry, in SVG units, of one of the
+ * {@link WorksheetAggregation}'s layouts.
+ */
+type AggregationLayout = {
+  /**
+   * The width of the `viewBox` of this {@link AggregationLayout}.
+   */
+  width: number;
+
+  /**
+   * The height of the `viewBox` of this {@link AggregationLayout}.
+   */
+  height: number;
+
+  /**
+   * The top-left corner and scale (relative to a full-size worksheet) of
+   * each copy of the worksheet while fanned out, in order from left to right.
+   */
+  fannedWorksheets: { x: number; y: number; scale: number }[];
+
+  /**
+   * The top-left corner of the (full-size) merged worksheet.
+   */
+  mergedWorksheet: { x: number; y: number };
+
+  /**
+   * The top-left corner and width of the panel of topics, the height
+   * of and gap between its rows, and the font sizes of each topic's
+   * name (and student count) and theme.
+   */
+  panel: {
+    x: number;
+    y: number;
+    width: number;
+    rowHeight: number;
+    rowGap: number;
+    nameSize: number;
+    themeSize: number;
+  };
+};
+
+/**
+ * The layout of the {@link WorksheetAggregation} in wide containers,
+ * which lays the panel of topics beside the merged worksheet.
+ */
+const WIDE_AGGREGATION_LAYOUT: AggregationLayout = {
+  width: 800,
+  height: 236,
+  fannedWorksheets: [20, 220, 420, 620].map((x) => ({ x, y: 24, scale: 1 })),
+  // Centers the worksheet and the panel as a pair
+  mergedWorksheet: { x: 110, y: 24 },
+  panel: {
+    x: 310,
+    y: 25.5,
+    width: 380,
+    rowHeight: 42,
+    rowGap: 8,
+    nameSize: 15,
+    themeSize: 13,
+  },
+};
+
+/**
+ * The layout of the {@link WorksheetAggregation} in narrow containers,
+ * which stacks the panel of topics below the merged worksheet.
+ */
+const NARROW_AGGREGATION_LAYOUT: AggregationLayout = {
+  width: 360,
+  height: 464,
+  // Half-size copies, vertically centered on the merged worksheet
+  fannedWorksheets: [8, 96, 184, 272].map((x) => ({
+    x,
+    y: 16 + WORKSHEET_HEIGHT / 4,
+    scale: 0.5,
+  })),
+  mergedWorksheet: { x: 100, y: 16 },
+  panel: {
+    x: 8,
+    y: 232,
+    width: 344,
+    rowHeight: 50,
+    rowGap: 8,
+    nameSize: 15,
+    themeSize: 13,
+  },
+};
+
+/**
+ * The path of a comment marker in the {@link WorksheetAggregation}: a
+ * speech bubble about 12 SVG units wide whose body is centered on (0, 0).
+ */
+const COMMENT_MARKER_PATH =
+  "M-4 -5h8a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-3.5l-3 3v-3h-1.5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2z";
+
+/**
+ * Renders a full-size worksheet, with its top-left corner at (0, 0): a sheet
+ * of paper, a short title bar, and the {@link WORKSHEET_LINES}.
+ */
+const Worksheet = () => (
+  <>
+    <rect
+      width={WORKSHEET_WIDTH}
+      height={WORKSHEET_HEIGHT}
+      rx={6}
+      strokeWidth={1.5}
+      className="fill-base-200 stroke-base-content/15"
+    />
+    <rect
+      x={LINE_INSET}
+      y={14}
+      width={70}
+      height={9}
+      rx={2}
+      className="fill-base-content/45"
+    />
+    <g className="fill-base-content/25">
+      {WORKSHEET_LINES.map((line) =>
+        line.kind === "text" ? (
+          <rect
+            key={line.y}
+            x={LINE_INSET}
+            y={line.y - 2.5}
+            width={line.width}
+            height={5}
+            rx={2.5}
+          />
+        ) : (
+          // A term on either side of an equals sign
+          <g key={line.y} transform={`translate(${LINE_INSET} ${line.y})`}>
+            <rect y={-3} width={24} height={6} rx={2} />
+            <rect x={30} y={-3.5} width={9} height={2} rx={1} />
+            <rect x={30} y={1.5} width={9} height={2} rx={1} />
+            <rect x={45} y={-3} width={EQUATION_WIDTH - 45} height={6} rx={2} />
+          </g>
+        ),
+      )}
+    </g>
+  </>
+);
+
+/**
+ * Renders the {@link WorksheetAggregation} in the specified layout as
+ * an `<svg>`, whose static styles depict its final state and whose
+ * animations are defined in `illustrations.module.css`.
+ */
+const AggregationScene = ({
+  layout: { width, height, fannedWorksheets, mergedWorksheet, panel },
+  className,
+}: {
+  layout: AggregationLayout;
+  className?: string;
+}) => {
+  // Maps each copy from where it's drawn (as the merged
+  // worksheet) to where it's fanned out (see the CSS module)
+  const fanStyles = fannedWorksheets.map(
+    ({ x, y, scale }) =>
+      ({
+        "--fan-x": `${x - scale * mergedWorksheet.x}px`,
+        "--fan-y": `${y - scale * mergedWorksheet.y}px`,
+        "--fan-scale": scale,
+      }) as CSSProperties,
+  );
+  const getRowTop = (topicIndex: number) =>
+    panel.y + topicIndex * (panel.rowHeight + panel.rowGap);
+  const textX =
+    panel.x + (Math.max(...TOPIC_STUDENT_COUNTS) + 1) * MARKER_SLOT_GAP;
+
+  return (
+    <svg
+      aria-hidden
+      viewBox={`0 0 ${width} ${height}`}
+      className={twMerge("w-full", className)}
+    >
+      <g className={styles.root}>
+        {/* Topic cards */}
+        {AGGREGATION_TOPICS.map(({ name }, i) => (
+          <rect
+            key={name}
+            x={panel.x}
+            y={getRowTop(i)}
+            width={panel.width}
+            height={panel.rowHeight}
+            rx={8}
+            className={`${styles.card} fill-base-200 stroke-base-content/10`}
+          />
+        ))}
+
+        {/* Copies of the worksheet, each tagged with its student */}
+        {COPY_TOPIC_INDICES.map((_, i) => (
+          <g key={i} className={styles.converge} style={fanStyles[i]}>
+            <g
+              transform={`translate(${mergedWorksheet.x} ${mergedWorksheet.y})`}
+            >
+              {/* Only one copy's paper remains once they've merged */}
+              <g className={i > 0 ? styles.extraPaper : undefined}>
+                <Worksheet />
+              </g>
+              <g className={styles.avatar}>
+                <AvatarGlyph
+                  cx={WORKSHEET_WIDTH - 4}
+                  cy={4}
+                  radius={12}
+                  className="fill-base-300 stroke-base-100 stroke-2"
+                  glyphClassName="fill-base-content/50"
+                />
+              </g>
+            </g>
+          </g>
+        ))}
+
+        {/* Highlights, layered above every copy's paper so that
+            they compound wherever they overlap after merging */}
+        {COPY_TOPIC_INDICES.map((topicIndices, i) => (
+          <g key={i} className={styles.converge} style={fanStyles[i]}>
+            {topicIndices.map((topicIndex) => (
+              <rect
+                key={topicIndex}
+                x={mergedWorksheet.x + LINE_INSET - 4}
+                y={
+                  mergedWorksheet.y +
+                  WORKSHEET_LINES[AGGREGATION_TOPICS[topicIndex].lineIndex].y -
+                  7
+                }
+                width={EQUATION_WIDTH + 8}
+                height={14}
+                rx={3}
+                className="fill-primary/35"
+              />
+            ))}
+          </g>
+        ))}
+
+        {/* Topic labels */}
+        {AGGREGATION_TOPICS.map(({ name, theme }, i) => {
+          const rowMiddle = getRowTop(i) + panel.rowHeight / 2;
+          const count = TOPIC_STUDENT_COUNTS[i];
+          return (
+            <g
+              key={name}
+              className={styles.topic}
+              style={{ "--stagger": `${i * TOPIC_STAGGER}s` } as CSSProperties}
+            >
+              <text
+                x={textX}
+                y={rowMiddle - 3}
+                fontSize={panel.nameSize}
+                className="fill-base-content/60"
+              >
+                <tspan className="fill-base-content font-bold">{name}</tspan>
+                {` · ${count} student${count === 1 ? "" : "s"}`}
+              </text>
+              <text
+                x={textX}
+                y={rowMiddle + panel.themeSize + 1}
+                fontSize={panel.themeSize}
+                className="fill-base-content/60"
+              >
+                {theme}
+              </text>
+            </g>
+          );
+        })}
+
+        {/* Comment markers, which travel with their copies until they fly
+            from the merged worksheet's margin to their topics' rows */}
+        {AGGREGATION_MARKERS.map(({ copyIndex, topicIndex, slotIndex }) => {
+          const slotX = panel.x + (slotIndex + 1) * MARKER_SLOT_GAP;
+          const slotY = getRowTop(topicIndex) + panel.rowHeight / 2;
+          const marginY =
+            mergedWorksheet.y +
+            WORKSHEET_LINES[AGGREGATION_TOPICS[topicIndex].lineIndex].y;
+          return (
+            <g
+              key={`${copyIndex} ${topicIndex}`}
+              className={styles.converge}
+              style={fanStyles[copyIndex]}
+            >
+              <g
+                className={styles.fly}
+                style={
+                  {
+                    "--fly-x": `${mergedWorksheet.x + MARGIN_MARKER_X - slotX}px`,
+                    "--fly-y": `${marginY - slotY}px`,
+                    "--stagger": `${topicIndex * TOPIC_STAGGER}s`,
+                  } as CSSProperties
+                }
+              >
+                <path
+                  d={COMMENT_MARKER_PATH}
+                  transform={`translate(${slotX} ${slotY})`}
+                  className="fill-secondary"
+                />
+              </g>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * Renders a looping animation of how Support Squared turns students'
+ * private questions into one actionable picture for their teacher. Four
+ * copies of an abstract math worksheet, each tagged with a faceless avatar
+ * and bearing highlights and comment markers, slide together into a single
+ * worksheet whose overlapping highlights compound into a heatmap. The
+ * comment markers then fly into a panel of topics, each of which states its
+ * name, its student count, and a one-line theme. The panel sits beside the
+ * worksheet in wide containers and below it in narrow ones.
+ *
+ * Motionless (i.e., showing only the final state) if the user
+ * `prefers-reduced-motion`. Animated using CSS alone and thus
+ * valid as a server component.
+ *
+ * Exposed to ATs as a single image.
+ */
+export const WorksheetAggregation = () => (
+  <div
+    role="img"
+    aria-label={`Four students' copies of a math worksheet, each with one or two highlighted lines and comments, merge into a single worksheet on which the lines flagged by the most students are highlighted the darkest. The comments then collect into ${AGGREGATION_TOPICS.length} topics: ${AGGREGATION_TOPICS.map(({ name, theme }, i) => `${name} (${TOPIC_STUDENT_COUNTS[i]} student${TOPIC_STUDENT_COUNTS[i] === 1 ? "" : "s"}, ${theme.toLowerCase()})`).join(", ")}.`}
+    className="@container"
+  >
+    <AggregationScene
+      layout={WIDE_AGGREGATION_LAYOUT}
+      className="hidden @2xl:block"
+    />
+    <AggregationScene
+      layout={NARROW_AGGREGATION_LAYOUT}
+      className="mx-auto max-w-sm @2xl:hidden"
+    />
+  </div>
+);
+
+/**
+ * What each student in the {@link ClassroomParticipation} is doing:
+ * asking the teacher something (with or without a raised hand),
+ * silently wondering about something, whispering to the student
+ * beside them, or staying quiet.
+ */
+type Seat =
+  "asking" | "asking-with-hand" | "wondering" | "whispering" | "quiet";
+
+/**
+ * The students in the {@link ClassroomParticipation}, by row
+ * (from front to back) and then by column (from left to right).
+ * Whispering students must sit beside each other in pairs.
+ */
+const CLASSROOM_SEATS: Seat[][] = [
+  ["asking-with-hand", "asking", "asking-with-hand", "wondering"],
+  ["wondering", "whispering", "whispering", "quiet"],
+  ["quiet", "quiet", "wondering", "quiet"],
+];
+
+/**
+ * The x-coordinates, in SVG units, of the
+ * columns of desks in the {@link ClassroomParticipation}.
+ */
+const DESK_COLUMN_XS = [90, 190, 290, 390];
+
+/**
+ * The y-coordinates, in SVG units, of the centers of
+ * the rows of desks in the {@link ClassroomParticipation}.
+ */
+const DESK_ROW_YS = [118, 198, 278];
+
+/**
+ * The distance, in SVG units, that each whispering student in the
+ * {@link ClassroomParticipation} leans toward the other one.
+ */
+const WHISPER_LEAN = 24;
+
+/**
+ * Renders a top-down plan of a classroom in which a teacher stands at the
+ * front, facing twelve students at their desks. A few students near the front
+ * talk to the teacher in neutral gray speech bubbles, some with raised hands,
+ * while the rest stay quiet: a few wonder about something in thought bubbles
+ * that hold a "?" (highlighted in the primary color), and one pair leans
+ * together, whispering in a dotted bubble.
+ *
+ * Exposed to ATs as a single image.
+ */
+export const ClassroomParticipation = () => (
+  <svg
+    role="img"
+    aria-label="A top-down plan of a classroom in which a teacher faces twelve students at their desks. Three students near the front talk to the teacher, two of them with raised hands. Of the rest, three silently wonder about something, two whisper to each other, and four stay quiet."
+    viewBox="0 0 480 336"
+    className="w-full"
+  >
+    {/* Front of the room */}
+    <rect
+      x={150}
+      y={10}
+      width={180}
+      height={7}
+      rx={3.5}
+      className="fill-base-content/20"
+    />
+    <AvatarGlyph
+      cx={240}
+      cy={46}
+      radius={17}
+      className="fill-base-300 stroke-base-content/40 stroke-[1.5]"
+      glyphClassName="fill-base-content/60"
+    />
+
+    {CLASSROOM_SEATS.map((row, i) =>
+      row.map((seat, j) => {
+        const deskX = DESK_COLUMN_XS[j];
+        const deskY = DESK_ROW_YS[i];
+        const isLeftWhisperer = seat === "whispering" && row[j + 1] === seat;
+        const lean =
+          seat === "whispering"
+            ? isLeftWhisperer
+              ? WHISPER_LEAN
+              : -WHISPER_LEAN
+            : 0;
+        const studentX = deskX + lean;
+        const studentY = deskY + 30;
+
+        return (
+          <g key={`${i} ${j}`}>
+            <rect
+              x={deskX - 31}
+              y={deskY - 10}
+              width={62}
+              height={20}
+              rx={3}
+              className="fill-base-200 stroke-base-content/15"
+            />
+            {seat === "asking-with-hand" && (
+              // A raised hand, seen from above
+              <circle
+                cx={studentX + 15}
+                cy={studentY - 11}
+                r={4.5}
+                className="fill-base-content/30"
+              />
+            )}
+            <AvatarGlyph
+              cx={studentX}
+              cy={studentY}
+              radius={13}
+              className="fill-base-content/15"
+              glyphClassName="fill-base-content/40"
+            />
+            {seat.startsWith("asking") && (
+              // Above the desk, pointing back at the student
+              <g transform={`translate(${deskX} ${deskY - 34})`}>
+                <path
+                  d="M-17 -10h34a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-13l-4 6-4-6h-13a4 4 0 0 1-4-4v-12a4 4 0 0 1 4-4z"
+                  className="fill-base-content/15"
+                />
+                <g className="fill-base-content/50">
+                  <circle cx={-7} r={2} />
+                  <circle r={2} />
+                  <circle cx={7} r={2} />
+                </g>
+              </g>
+            )}
+            {seat === "wondering" && (
+              <g transform={`translate(${studentX} ${studentY})`}>
+                <circle cx={14} cy={-6} r={1.75} className="fill-primary" />
+                <circle cx={19} cy={-11} r={2.5} className="fill-primary" />
+                <circle cx={29} cy={-20} r={11} className="fill-primary" />
+                <text
+                  x={29}
+                  y={-15.5}
+                  fontSize={14}
+                  textAnchor="middle"
+                  className="fill-primary-content font-bold"
+                >
+                  ?
+                </text>
+              </g>
+            )}
+            {isLeftWhisperer && (
+              // Centered between the pair's heads
+              <g transform={`translate(${deskX + 50} ${studentY})`}>
+                <ellipse
+                  rx={11}
+                  ry={7}
+                  strokeWidth={1.25}
+                  strokeDasharray="1.5 2.5"
+                  strokeLinecap="round"
+                  className="fill-none stroke-base-content/60"
+                />
+                <g className="fill-base-content/50">
+                  <circle cx={-4} r={1.1} />
+                  <circle r={1.1} />
+                  <circle cx={4} r={1.1} />
+                </g>
+              </g>
+            )}
+          </g>
+        );
+      }),
+    )}
+  </svg>
+);
+
+/**
+ * The corners of the {@link IronTriangle}, each with its quality, a gloss on
+ * said quality, and the classes that position its label.
+ */
+const TRIANGLE_CORNERS = [
+  {
+    quality: "Anonymity",
+    gloss: "Ensures nobody knows who asked",
+    className: "bottom-[79%] left-1/2 w-1/2 -translate-x-1/2",
+  },
+  {
+    quality: "Granularity",
+    gloss: "Identifies exactly what is confusing",
+    className: "top-[73%] left-[20%] w-[36%] -translate-x-1/2",
+  },
+  {
+    quality: "Efficiency",
+    gloss: "Gets from confusion to clarity quickly",
+    className: "top-[73%] left-[80%] w-[36%] -translate-x-1/2",
+  },
+];
+
+/**
+ * The edges of the {@link IronTriangle}, each with the familiar approach that
+ * achieves the qualities at its ends, the quality that it gives up, and the
+ * classes that position its label.
+ */
+const TRIANGLE_EDGES = [
+  {
+    approach: "Ask out loud",
+    sacrifice: "Anonymity",
+    className: "top-[71%] left-1/2 w-[24%] -translate-x-1/2",
+  },
+  {
+    approach: "Heads down, hands up",
+    sacrifice: "Granularity",
+    className: "top-[46.5%] left-[67%] w-[31%] -translate-y-1/2 text-start",
+  },
+  {
+    approach: "Question box",
+    sacrifice: "Efficiency",
+    className: "top-[46.5%] right-[67%] w-[31%] -translate-y-1/2 text-end",
+  },
+];
+
+/**
+ * Renders the trade-offs involved in designing for anonymity as an
+ * equilateral triangle whose corners are labeled with three desirable
+ * qualities (each with a gloss) and whose edges are labeled with familiar
+ * approaches that achieve the qualities at their ends, along with the
+ * quality that each approach gives up (struck through). A dashed circle in
+ * the primary color, labeled "What students want," sits in the middle.
+ *
+ * Exposed to ATs as a single image.
+ */
+export const IronTriangle = () => (
+  <div
+    role="img"
+    aria-label={`A triangle whose corners are labeled ${TRIANGLE_CORNERS.map(({ quality, gloss }) => `${quality} (${gloss.toLowerCase()})`).join(", ")}. Along each edge is an approach that achieves the qualities at its ends but gives up the third: ${TRIANGLE_EDGES.map(({ approach, sacrifice }) => `${approach} gives up ${sacrifice.toLowerCase()}`).join(", ")}. In the middle, a circle marks what students want: all three at once.`}
+    className="relative mx-auto aspect-square w-full max-w-lg"
+  >
+    {/* Square like the container, so its units are percentages that the
+        labels' classes share. Corners: (50, 24), (24, 69), and (76, 69). */}
+    <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
+      <polygon
+        points="50,24 24,69 76,69"
+        strokeWidth={2}
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        className="fill-base-200 stroke-base-content/30"
+      />
+      {/* Inscribed in the triangle, at 85% of its inradius */}
+      <circle
+        cx={50}
+        cy={54}
+        r={12.75}
+        strokeWidth={2}
+        strokeDasharray="5 4"
+        vectorEffect="non-scaling-stroke"
+        className="fill-primary/10 stroke-primary"
+      />
+      <g className="fill-base-content/50">
+        <circle cx={50} cy={24} r={1.25} />
+        <circle cx={24} cy={69} r={1.25} />
+        <circle cx={76} cy={69} r={1.25} />
+      </g>
+    </svg>
+
+    <p className="absolute top-[54%] left-1/2 w-[20%] -translate-1/2 text-center text-xs leading-tight font-bold text-primary sm:text-sm">
+      What students want
+    </p>
+
+    {TRIANGLE_CORNERS.map(({ quality, gloss, className }) => (
+      <div
+        key={quality}
+        className={twMerge("absolute flex flex-col text-center", className)}
+      >
+        <span className="text-sm font-bold sm:text-base">{quality}</span>
+        <span className="text-xs text-balance text-base-content/60 sm:text-sm">
+          {gloss}
+        </span>
+      </div>
+    ))}
+
+    {TRIANGLE_EDGES.map(({ approach, sacrifice, className }) => (
+      <div
+        key={approach}
+        className={twMerge("absolute flex flex-col text-center", className)}
+      >
+        <span className="text-xs leading-tight font-semibold text-balance text-base-content/85 sm:text-sm">
+          {approach}
+        </span>
+        <span className="text-xs text-base-content/40 line-through">
+          {sacrifice}
+        </span>
+      </div>
+    ))}
+  </div>
+);
+
+/**
+ * The classes that color the meetings (and the avatars in them) about
+ * each of the four questions in the {@link SchedulingCalendars}.
+ */
+const QUESTION_CLASS_NAMES: { meeting: string; avatar: string }[] = [
+  {
+    meeting: "border-sky-400/60 bg-sky-400/15",
+    avatar: "bg-sky-400 text-sky-950",
+  },
+  {
+    meeting: "border-rose-400/60 bg-rose-400/15",
+    avatar: "bg-rose-400 text-rose-950",
+  },
+  {
+    meeting: "border-emerald-400/60 bg-emerald-400/15",
+    avatar: "bg-emerald-400 text-emerald-950",
+  },
+  {
+    meeting: "border-violet-400/60 bg-violet-400/15",
+    avatar: "bg-violet-400 text-violet-950",
+  },
+];
+
+/**
+ * The labels of the five time slots in each of the
+ * {@link SchedulingCalendars}, in order from left to right.
+ */
+const TIME_SLOTS = [
+  "Mon lunch",
+  "Tue lunch",
+  "Wed lunch",
+  "Thu lunch",
+  "Fri flex",
+];
+
+/**
+ * The calendars in the {@link SchedulingCalendars}, in order from top to
+ * bottom, each with the meetings in each of its {@link TIME_SLOTS} (as the
+ * index of its question and its number of students, or `null` for an open
+ * slot) and the note (if any) at its end.
+ */
+// 13 students in all: 4 with the first question and 3 with each other one
+const CALENDARS: {
+  label: string;
+  highlighted?: boolean;
+  slots: ({ questionIndex: number; numStudents: number }[] | null)[];
+  note?: string;
+}[] = [
+  {
+    label: "One at a time",
+    slots: [
+      [0, 1],
+      [2, 3],
+      [0, 1],
+      [2, 0],
+      [3, 1],
+    ].map((questionIndices) =>
+      questionIndices.map((questionIndex) => ({
+        questionIndex,
+        numStudents: 1,
+      })),
+    ),
+    note: "+3 still waiting",
+  },
+  {
+    label: "Grouped by question",
+    highlighted: true,
+    slots: [
+      [{ questionIndex: 0, numStudents: 4 }],
+      [{ questionIndex: 1, numStudents: 3 }],
+      [
+        { questionIndex: 2, numStudents: 3 },
+        { questionIndex: 3, numStudents: 3 },
+      ],
+      null,
+      null,
+    ],
+  },
+];
+
+/**
+ * Renders two weekly calendars, one above the other, each with five time
+ * slots for meetings with students, color-coded by the students' questions.
+ * In the first, one-on-one meetings fill every slot, the same questions
+ * recur, and some students are still waiting. In the second (highlighted),
+ * one group meeting per question sees every student in three slots, leaving
+ * the last two open. A legend explains the colors.
+ *
+ * Exposed to ATs as a single image.
+ */
+export const SchedulingCalendars = () => (
+  <div
+    role="img"
+    aria-label="Two weekly calendars, each with five time slots from Monday lunch to Friday flex time. One at a time: ten one-on-one meetings about the same four questions fill every slot, and three students are still waiting. Grouped by question: four group meetings, one per question, see all thirteen students in three slots, leaving Thursday lunch and Friday flex time open."
+    className="flex flex-col gap-8"
+  >
+    {CALENDARS.map(({ label, highlighted, slots, note }) => (
+      <div key={label} className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-4">
+          <Eyebrow highlighted={highlighted}>{label}</Eyebrow>
+          {note && <span className="badge badge-soft badge-sm">{note}</span>}
+        </div>
+        <div className="grid grid-cols-5 grid-rows-[auto_auto] gap-x-1.5 gap-y-1.5 sm:gap-x-2">
+          {TIME_SLOTS.map((slotLabel, i) => {
+            const meetings = slots[i];
+            return (
+              // `grid-rows-subgrid` so that every slot starts at the same
+              // height, however many lines its label wraps onto
+              <div
+                key={slotLabel}
+                className="row-span-2 grid grid-rows-subgrid gap-y-1.5"
+              >
+                <span className="self-end text-center text-xs text-balance text-base-content/60">
+                  {slotLabel}
+                </span>
+                <div
+                  className={twMerge(
+                    "grid h-24 grid-rows-2 gap-1 rounded-field border border-base-content/10 bg-base-200 p-1 sm:h-28",
+                    !meetings &&
+                      "place-items-center border-dashed bg-transparent",
+                  )}
+                >
+                  {meetings ? (
+                    meetings.map(({ questionIndex, numStudents }, j) => (
+                      <div
+                        // The meetings are a static sequence
+                        key={j}
+                        className={twMerge(
+                          "flex flex-wrap content-center items-center justify-center gap-0.5 rounded-sm border",
+                          QUESTION_CLASS_NAMES[questionIndex].meeting,
+                        )}
+                      >
+                        {Array.from({ length: numStudents }, (_, k) => (
+                          <span
+                            key={k}
+                            className={twMerge(
+                              "grid size-4 place-items-center rounded-full sm:size-5",
+                              QUESTION_CLASS_NAMES[questionIndex].avatar,
+                            )}
+                          >
+                            <User className="size-3/5" />
+                          </span>
+                        ))}
+                      </div>
+                    ))
+                  ) : (
+                    <span className="row-span-2 text-xs text-base-content/40">
+                      Open
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+
+    <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-base-content/60">
+      <span className="flex gap-1">
+        {QUESTION_CLASS_NAMES.map(({ avatar }) => (
+          <span
+            key={avatar}
+            className={twMerge("size-2.5 rounded-full", avatar)}
+          />
+        ))}
+      </span>
+      Each color is a different question
+    </div>
+  </div>
+);

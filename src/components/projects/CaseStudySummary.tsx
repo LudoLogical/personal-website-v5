@@ -25,8 +25,9 @@ export type TeamMember = {
 
   /**
    * The role that this {@link TeamMember} held on their team.
+   * Omitted if their role need not be stated.
    */
-  role: string;
+  role?: string;
 
   /**
    * The path (in `public/`) to a (square) portrait of this {@link TeamMember}.
@@ -134,6 +135,13 @@ export type CaseStudySummaryProps = (
   client?: Client;
 
   /**
+   * The course for which the project/product presented in this case study
+   * was conducted/created (e.g., "Learning Media Design, Carnegie Mellon
+   * University"). Omitted if it wasn't part of a course.
+   */
+  course?: string;
+
+  /**
    * The platforms for which the project/product presented in this case
    * study was designed (e.g., "Mobile and Watch"). Omitted if the platforms
    * need not be specified.
@@ -179,8 +187,8 @@ export type CaseStudySummaryProps = (
 
 /**
  * Renders the following basic information about a case study: its `team`
- * (or my `role`), its {@link Client}, its `platforms`, its `timeline`, and its
- * `outcome` (each when specified). The name of the {@link Client} either
+ * (or my `role`), its {@link Client}, its `course`, its `platforms`, its
+ * `timeline`, and its `outcome` (each when specified). The name of the {@link Client} either
  * links to its `href` or opens an {@link InfoDialog} containing its `note`,
  * and its logo appears beside both its label and its name. On wide viewports,
  * a `team` appears in its own column to the left of the other information
@@ -197,6 +205,7 @@ const CaseStudySummary = ({
   team,
   role,
   client,
+  course,
   platforms,
   timeline: { start, end, duration },
   outcome,
@@ -236,14 +245,16 @@ const CaseStudySummary = ({
                     {name}
                   </ExternalLink>
                 </span>
-                <span
-                  className={twMerge(
-                    "text-sm",
-                    i > 0 && "text-base-content/70",
-                  )}
-                >
-                  {memberRole}
-                </span>
+                {memberRole && (
+                  <span
+                    className={twMerge(
+                      "text-sm",
+                      i > 0 && "text-base-content/70",
+                    )}
+                  >
+                    {memberRole}
+                  </span>
+                )}
               </div>
             </li>
           ))}
@@ -269,6 +280,9 @@ const CaseStudySummary = ({
       >
         <OrgName organization={client} />
       </CaseStudySummaryItem>
+    )}
+    {course && (
+      <CaseStudySummaryItem label="Course">{course}</CaseStudySummaryItem>
     )}
     {platforms && (
       <CaseStudySummaryItem label="Platforms">{platforms}</CaseStudySummaryItem>

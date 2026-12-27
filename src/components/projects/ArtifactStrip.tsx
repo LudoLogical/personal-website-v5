@@ -6,6 +6,7 @@ import {
   MousePointerClick,
   PenTool,
   Presentation,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 import type { default as Section } from "@/components/sections/Section";
@@ -18,6 +19,7 @@ import Eyebrow from "@/components/text/Eyebrow";
  */
 export enum ArtifactKind {
   Document = "document",
+  Diagram = "diagram",
   Slides = "slides",
   Video = "video",
   DesignFile = "design-file",
@@ -52,6 +54,7 @@ export type Artifact = {
  */
 const ARTIFACT_KIND_ICONS: Record<ArtifactKind, LucideIcon> = {
   [ArtifactKind.Document]: FileText,
+  [ArtifactKind.Diagram]: Workflow,
   [ArtifactKind.Slides]: Presentation,
   [ArtifactKind.Video]: CirclePlay,
   [ArtifactKind.DesignFile]: PenTool,

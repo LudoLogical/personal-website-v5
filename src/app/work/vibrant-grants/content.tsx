@@ -162,7 +162,7 @@ export const TEASER: CaseStudyTeaser = {
   title: TITLE,
   subtitle: SUBTITLE,
   client: CLIENT,
-  role: TEAM[0].role,
+  role: TEAM[0].role!, // every member of `TEAM` has a role
   timeline: TIMELINE,
   picture: {
     src: "/work/vibrant-grants/cover.png",
