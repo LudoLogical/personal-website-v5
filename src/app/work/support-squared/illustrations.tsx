@@ -1,5 +1,5 @@
-import { User } from "lucide-react";
-import type { CSSProperties } from "react";
+import { Hand, User } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
 import Eyebrow from "@/components/text/Eyebrow";
 import { twMerge } from "@/lib/twMerge";
 import styles from "./illustrations.module.css";
@@ -512,44 +512,299 @@ export const WorksheetAggregation = () => (
  * silently wondering about something, whispering to the student
  * beside them, or staying quiet.
  */
-type Seat =
+type Activity =
   "asking" | "asking-with-hand" | "wondering" | "whispering" | "quiet";
 
 /**
- * The students in the {@link ClassroomParticipation}, by row
- * (from front to back) and then by column (from left to right).
- * Whispering students must sit beside each other in pairs.
+ * The things that students in the {@link ClassroomParticipation}
+ * have on the table in front of them.
  */
-const CLASSROOM_SEATS: Seat[][] = [
-  ["asking-with-hand", "asking", "asking-with-hand", "wondering"],
-  ["wondering", "whispering", "whispering", "quiet"],
-  ["quiet", "quiet", "wondering", "quiet"],
+enum Material {
+  Calculator = "calculator",
+  Laptop = "laptop",
+  Notebook = "notebook",
+  Pencil = "pencil",
+  Worksheet = "worksheet",
+}
+
+/**
+ * The drawing of each {@link Material}, in SVG units, centered on
+ * the origin and oriented for a reader at the bottom of the page.
+ */
+const MATERIAL_GLYPHS: Record<Material, ReactNode> = {
+  [Material.Calculator]: (
+    <>
+      <rect
+        x={-3.5}
+        y={-5.5}
+        width={7}
+        height={11}
+        rx={1.25}
+        className="fill-base-content/20"
+      />
+      <rect
+        x={-2}
+        y={-4}
+        width={4}
+        height={2.5}
+        className="fill-base-content/30"
+      />
+    </>
+  ),
+  [Material.Laptop]: (
+    <>
+      <rect
+        x={-11}
+        y={-8}
+        width={22}
+        height={3}
+        rx={1}
+        className="fill-base-content/35"
+      />
+      <rect
+        x={-11}
+        y={-4.5}
+        width={22}
+        height={13}
+        rx={1.5}
+        className="fill-base-content/15"
+      />
+      <rect
+        x={-8.5}
+        y={-2.5}
+        width={17}
+        height={5}
+        rx={0.5}
+        className="fill-base-content/15"
+      />
+    </>
+  ),
+  [Material.Notebook]: (
+    <>
+      <rect
+        x={-12}
+        y={-8}
+        width={24}
+        height={16}
+        rx={1.5}
+        className="fill-base-content/15"
+      />
+      <path d="M0 -8V8" className="stroke-base-content/35" />
+      <path
+        d="M-9.5 -4h7M-9.5 -1h7M-9.5 2h5M2.5 -4h7M2.5 -1h4"
+        strokeWidth={0.75}
+        className="stroke-base-content/25"
+      />
+    </>
+  ),
+  [Material.Pencil]: (
+    <path
+      d="M0 -5.5V5.5"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      className="stroke-base-content/40"
+    />
+  ),
+  [Material.Worksheet]: (
+    <>
+      {/* Hides whatever the translucent worksheet overlaps */}
+      <rect
+        x={-8.25}
+        y={-10.25}
+        width={16.5}
+        height={20.5}
+        rx={1.75}
+        className="fill-base-200"
+      />
+      <rect
+        x={-7.5}
+        y={-9.5}
+        width={15}
+        height={19}
+        rx={1}
+        className="fill-base-content/10"
+      />
+      <path
+        d="M-5 -6h6M-5 -2.5h10M-5 1h10M-5 4.5h7"
+        strokeWidth={0.75}
+        className="stroke-base-content/25"
+      />
+    </>
+  ),
+};
+
+/**
+ * The students in the {@link ClassroomParticipation}, each with their
+ * position, in SVG units, the clockwise rotation, in degrees, that faces them
+ * toward the table (where 0 faces up), and their {@link Material}s.
+ *
+ * The materials' offsets and rotations are relative to the
+ * student's own, such that a negative `y` is in front of them.
+ */
+// Clockwise from the top left corner. Whispering students must be consecutive.
+// Where students sit shouldn't correlate with how talkative they are
+const CLASSROOM_STUDENTS: {
+  activity: Activity;
+  x: number;
+  y: number;
+  rotation: number;
+  materials: { kind: Material; x: number; y: number; rotation: number }[];
+}[] = [
+  // Top left corner
+  {
+    activity: "wondering",
+    x: 123,
+    y: 63,
+    rotation: 135,
+    materials: [{ kind: Material.Worksheet, x: 0, y: -42, rotation: 12 }],
+  },
+
+  // Top side
+  {
+    activity: "asking-with-hand",
+    x: 184,
+    y: 56,
+    rotation: 180,
+    materials: [
+      { kind: Material.Notebook, x: 2, y: -34, rotation: -7 },
+      { kind: Material.Pencil, x: -15, y: -36, rotation: 24 },
+    ],
+  },
+  {
+    activity: "quiet",
+    x: 244,
+    y: 56,
+    rotation: 180,
+    materials: [
+      { kind: Material.Worksheet, x: -3, y: -37, rotation: 16 },
+      { kind: Material.Worksheet, x: 3, y: -35, rotation: -5 },
+    ],
+  },
+  {
+    activity: "whispering",
+    x: 309,
+    y: 56,
+    rotation: 180,
+    materials: [
+      { kind: Material.Worksheet, x: 2, y: -35, rotation: 4 },
+      { kind: Material.Calculator, x: 16, y: -31, rotation: -14 },
+    ],
+  },
+  {
+    activity: "whispering",
+    x: 360,
+    y: 56,
+    rotation: 180,
+    materials: [{ kind: Material.Laptop, x: 1, y: -34, rotation: 5 }],
+  },
+
+  // Top right corner
+  {
+    activity: "asking",
+    x: 425,
+    y: 63,
+    rotation: 225,
+    materials: [
+      { kind: Material.Worksheet, x: -1, y: -42, rotation: -20 },
+      { kind: Material.Pencil, x: 13, y: -44, rotation: -8 },
+    ],
+  },
+
+  // Right side
+  {
+    activity: "quiet",
+    x: 430,
+    y: 116,
+    rotation: 270,
+    materials: [
+      { kind: Material.Worksheet, x: -1, y: -35, rotation: 7 },
+      { kind: Material.Pencil, x: -14, y: -34, rotation: 12 },
+    ],
+  },
+  {
+    activity: "wondering",
+    x: 430,
+    y: 156,
+    rotation: 270,
+    materials: [
+      { kind: Material.Worksheet, x: 1, y: -36, rotation: -9 },
+      { kind: Material.Calculator, x: 3, y: -53, rotation: 18 },
+    ],
+  },
+
+  // Bottom right corner
+  {
+    activity: "quiet",
+    x: 425,
+    y: 209,
+    rotation: 315,
+    materials: [{ kind: Material.Notebook, x: 0, y: -44, rotation: 37 }],
+  },
+
+  // Bottom side
+  {
+    activity: "wondering",
+    x: 364,
+    y: 216,
+    rotation: 0,
+    materials: [
+      { kind: Material.Worksheet, x: -6, y: -35, rotation: -12 },
+      { kind: Material.Pencil, x: 7, y: -33, rotation: 18 },
+    ],
+  },
+  {
+    activity: "asking-with-hand",
+    x: 304,
+    y: 216,
+    rotation: 0,
+    materials: [{ kind: Material.Laptop, x: -2, y: -36, rotation: -4 }],
+  },
+  {
+    activity: "quiet",
+    x: 244,
+    y: 216,
+    rotation: 0,
+    materials: [
+      { kind: Material.Notebook, x: 3, y: -34, rotation: 9 },
+      { kind: Material.Worksheet, x: -14, y: -42, rotation: -15 },
+    ],
+  },
+  {
+    activity: "wondering",
+    x: 184,
+    y: 216,
+    rotation: 0,
+    materials: [
+      { kind: Material.Worksheet, x: 0, y: -35, rotation: 6 },
+      { kind: Material.Calculator, x: -14, y: -32, rotation: -8 },
+      { kind: Material.Pencil, x: 13, y: -36, rotation: -30 },
+    ],
+  },
+
+  // Bottom left corner
+  {
+    activity: "quiet",
+    x: 123,
+    y: 209,
+    rotation: 45,
+    materials: [{ kind: Material.Worksheet, x: -2, y: -42, rotation: -25 }],
+  },
 ];
 
 /**
- * The x-coordinates, in SVG units, of the
- * columns of desks in the {@link ClassroomParticipation}.
+ * The center, in SVG units, of the table in the {@link ClassroomParticipation},
+ * away from which the students' speech and thought bubbles extend.
  */
-const DESK_COLUMN_XS = [90, 190, 290, 390];
+const TABLE_CENTER = { x: 274, y: 136 };
 
 /**
- * The y-coordinates, in SVG units, of the centers of
- * the rows of desks in the {@link ClassroomParticipation}.
- */
-const DESK_ROW_YS = [118, 198, 278];
-
-/**
- * The distance, in SVG units, that each whispering student in the
- * {@link ClassroomParticipation} leans toward the other one.
- */
-const WHISPER_LEAN = 24;
-
-/**
- * Renders a top-down plan of a classroom in which a teacher stands at the
- * front, facing twelve students at their desks. A few students near the front
- * talk to the teacher in neutral gray speech bubbles, some with raised hands,
+ * Renders a top-down plan of a classroom in which a teacher stands in front of
+ * a whiteboard on the left, facing fourteen students who sit around one large
+ * table that is strewn with their worksheets and other materials. A few
+ * students, scattered around the table, talk to the teacher in neutral gray
+ * speech bubbles, some with raised hands (shown as badges on their avatars),
  * while the rest stay quiet: a few wonder about something in thought bubbles
- * that hold a "?" (highlighted in the primary color), and one pair leans
+ * that hold a "?" (highlighted in the primary color), and one pair sits close
  * together, whispering in a dotted bubble.
  *
  * Exposed to ATs as a single image.
@@ -557,100 +812,117 @@ const WHISPER_LEAN = 24;
 export const ClassroomParticipation = () => (
   <svg
     role="img"
-    aria-label="A top-down plan of a classroom in which a teacher faces twelve students at their desks. Three students near the front talk to the teacher, two of them with raised hands. Of the rest, three silently wonder about something, two whisper to each other, and four stay quiet."
-    viewBox="0 0 480 336"
+    aria-label="A top-down plan of a classroom in which a teacher stands in front of a whiteboard, facing fourteen students seated around one large table strewn with worksheets, notebooks, and laptops. Three students, scattered around the table, talk to the teacher, two of them with raised hands. Of the rest, four silently wonder about something, two who sit close together whisper to each other, and five stay quiet."
+    viewBox="0 0 480 272"
     className="w-full"
   >
-    {/* Front of the room */}
+    {/* Whiteboard */}
     <rect
-      x={150}
-      y={10}
-      width={180}
-      height={7}
+      x={10}
+      y={61}
+      width={7}
+      height={150}
       rx={3.5}
       className="fill-base-content/20"
     />
     <AvatarGlyph
-      cx={240}
-      cy={46}
+      cx={50}
+      cy={TABLE_CENTER.y}
       radius={17}
       className="fill-base-300 stroke-base-content/40 stroke-[1.5]"
       glyphClassName="fill-base-content/60"
     />
 
-    {CLASSROOM_SEATS.map((row, i) =>
-      row.map((seat, j) => {
-        const deskX = DESK_COLUMN_XS[j];
-        const deskY = DESK_ROW_YS[i];
-        const isLeftWhisperer = seat === "whispering" && row[j + 1] === seat;
-        const lean =
-          seat === "whispering"
-            ? isLeftWhisperer
-              ? WHISPER_LEAN
-              : -WHISPER_LEAN
-            : 0;
-        const studentX = deskX + lean;
-        const studentY = deskY + 30;
+    {/* Table */}
+    <rect
+      x={TABLE_CENTER.x - 136}
+      y={TABLE_CENTER.y - 60}
+      width={272}
+      height={120}
+      rx={10}
+      className="fill-base-200 stroke-base-content/15"
+    />
 
-        return (
-          <g key={`${i} ${j}`}>
-            <rect
-              x={deskX - 31}
-              y={deskY - 10}
-              width={62}
-              height={20}
-              rx={3}
-              className="fill-base-200 stroke-base-content/15"
-            />
-            {seat === "asking-with-hand" && (
-              // A raised hand, seen from above
-              <circle
-                cx={studentX + 15}
-                cy={studentY - 11}
-                r={4.5}
-                className="fill-base-content/30"
+    {CLASSROOM_STUDENTS.map(({ activity, x, y, rotation, materials }, i) => {
+      const outwardX = x < TABLE_CENTER.x ? -1 : 1;
+      const outwardY = y < TABLE_CENTER.y ? -1 : 1;
+      const nextStudent = CLASSROOM_STUDENTS[i + 1];
+
+      return (
+        <g key={`${x} ${y}`} transform={`translate(${x} ${y})`}>
+          <g transform={`rotate(${rotation})`}>
+            {materials.map((material) => (
+              <g
+                key={`${material.kind} ${material.x} ${material.y}`}
+                transform={`translate(${material.x} ${material.y}) rotate(${material.rotation})`}
+              >
+                {MATERIAL_GLYPHS[material.kind]}
+              </g>
+            ))}
+          </g>
+          <AvatarGlyph
+            cx={0}
+            cy={0}
+            radius={13}
+            className="fill-base-content/15"
+            glyphClassName="fill-base-content/40"
+          />
+          {activity.startsWith("asking") && (
+            // Flipped below the table so that the tail points at the student
+            <g
+              transform={`translate(0 ${outwardY * 34}) scale(1 ${-outwardY})`}
+            >
+              <path
+                d="M-17 -10h34a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-13l-4 6-4-6h-13a4 4 0 0 1-4-4v-12a4 4 0 0 1 4-4z"
+                className="fill-base-content/15"
               />
-            )}
-            <AvatarGlyph
-              cx={studentX}
-              cy={studentY}
-              radius={13}
-              className="fill-base-content/15"
-              glyphClassName="fill-base-content/40"
-            />
-            {seat.startsWith("asking") && (
-              // Above the desk, pointing back at the student
-              <g transform={`translate(${deskX} ${deskY - 34})`}>
-                <path
-                  d="M-17 -10h34a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4h-13l-4 6-4-6h-13a4 4 0 0 1-4-4v-12a4 4 0 0 1 4-4z"
-                  className="fill-base-content/15"
-                />
-                <g className="fill-base-content/50">
-                  <circle cx={-7} r={2} />
-                  <circle r={2} />
-                  <circle cx={7} r={2} />
-                </g>
+              <g className="fill-base-content/50">
+                <circle cx={-7} r={2} />
+                <circle r={2} />
+                <circle cx={7} r={2} />
               </g>
-            )}
-            {seat === "wondering" && (
-              <g transform={`translate(${studentX} ${studentY})`}>
-                <circle cx={14} cy={-6} r={1.75} className="fill-primary" />
-                <circle cx={19} cy={-11} r={2.5} className="fill-primary" />
-                <circle cx={29} cy={-20} r={11} className="fill-primary" />
-                <text
-                  x={29}
-                  y={-15.5}
-                  fontSize={14}
-                  textAnchor="middle"
-                  className="fill-primary-content font-bold"
-                >
-                  ?
-                </text>
+            </g>
+          )}
+          {activity === "asking-with-hand" && (
+            <g transform="translate(16 -8)">
+              {/* Separates the badge from the translucent avatar */}
+              <circle r={11} className="fill-base-100" />
+              <circle r={9.5} className="fill-base-content/30" />
+              <Hand
+                x={-6.5}
+                y={-6.5}
+                width={13}
+                height={13}
+                strokeWidth={2.25}
+                className="text-base-content"
+              />
+            </g>
+          )}
+          {activity === "wondering" && (
+            <>
+              <g
+                transform={`scale(${outwardX} ${outwardY})`}
+                className="fill-primary"
+              >
+                <circle cx={14} cy={6} r={1.75} />
+                <circle cx={19} cy={11} r={2.5} />
+                <circle cx={29} cy={20} r={11} />
               </g>
-            )}
-            {isLeftWhisperer && (
+              <text
+                x={outwardX * 29}
+                y={outwardY * 20 + 4.5}
+                fontSize={14}
+                textAnchor="middle"
+                className="fill-primary-content font-bold"
+              >
+                ?
+              </text>
+            </>
+          )}
+          {activity === "whispering" &&
+            nextStudent?.activity === "whispering" && (
               // Centered between the pair's heads
-              <g transform={`translate(${deskX + 50} ${studentY})`}>
+              <g transform={`translate(${(nextStudent.x - x) / 2} 0)`}>
                 <ellipse
                   rx={11}
                   ry={7}
@@ -666,10 +938,9 @@ export const ClassroomParticipation = () => (
                 </g>
               </g>
             )}
-          </g>
-        );
-      }),
-    )}
+        </g>
+      );
+    })}
   </svg>
 );
 
