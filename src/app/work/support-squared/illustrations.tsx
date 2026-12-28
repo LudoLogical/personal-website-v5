@@ -261,6 +261,20 @@ const NARROW_AGGREGATION_LAYOUT: AggregationLayout = {
 };
 
 /**
+ * The layout of the {@link WorksheetAggregationCover}, which crops
+ * {@link WIDE_AGGREGATION_LAYOUT} to the merged worksheet and the panel
+ * of topics. Its `fannedWorksheets` go unused, since the scene is still.
+ */
+const COVER_AGGREGATION_LAYOUT: AggregationLayout = {
+  ...WIDE_AGGREGATION_LAYOUT,
+  width: 546,
+  height: 197,
+  // Leaves 1 unit on every side for the outlines
+  mergedWorksheet: { x: 1, y: 1 },
+  panel: { ...WIDE_AGGREGATION_LAYOUT.panel, x: 187, y: 1 },
+};
+
+/**
  * The path of a comment marker in the {@link WorksheetAggregation}: a
  * speech bubble about 12 SVG units wide whose body is centered on (0, 0).
  */
@@ -316,13 +330,16 @@ const Worksheet = () => (
 /**
  * Renders the {@link WorksheetAggregation} in the specified layout as
  * an `<svg>`, whose static styles depict its final state and whose
- * animations are defined in `illustrations.module.css`.
+ * animations are defined in `illustrations.module.css`. If `still`,
+ * it isn't animated and thus only ever shows its final state.
  */
 const AggregationScene = ({
   layout: { width, height, fannedWorksheets, mergedWorksheet, panel },
+  still = false,
   className,
 }: {
   layout: AggregationLayout;
+  still?: boolean;
   className?: string;
 }) => {
   // Maps each copy from where it's drawn (as the merged
@@ -344,7 +361,10 @@ const AggregationScene = ({
     <svg
       aria-hidden
       viewBox={`0 0 ${width} ${height}`}
-      className={twMerge("w-full", className)}
+      // Aligns the scene with the left edge of any box that's too wide for it
+      preserveAspectRatio="xMinYMid"
+      data-still={still || undefined}
+      className={twMerge(styles.scene, "w-full", className)}
     >
       {/* Topic cards */}
       {AGGREGATION_TOPICS.map(({ name }, i) => (
@@ -505,6 +525,23 @@ export const WorksheetAggregation = () => (
       className="mx-auto max-w-sm @2xl:hidden"
     />
   </div>
+);
+
+/**
+ * Renders a still of the final state of the {@link WorksheetAggregation},
+ * in which the panel of topics sits beside the merged worksheet, to serve
+ * as the cover of the case study. Scales to fit its container, against
+ * whose left edge it sits.
+ *
+ * Note: This component is hidden from ATs, so its parent is responsible
+ * for supplying an `aria-label` label if one is necessary.
+ */
+export const WorksheetAggregationCover = () => (
+  <AggregationScene
+    layout={COVER_AGGREGATION_LAYOUT}
+    still
+    className="h-full"
+  />
 );
 
 /**

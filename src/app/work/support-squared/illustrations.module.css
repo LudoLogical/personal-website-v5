@@ -1,7 +1,9 @@
 /*
  * Animates the `WorksheetAggregation` in a 14s loop. Its static styles depict
  * the loop's final state, which is all that's shown if the user
- * `prefers-reduced-motion`. Reads these variables, set inline per element:
+ * `prefers-reduced-motion` or the `.scene` has a `data-still` attribute (as
+ * in the `WorksheetAggregationCover`). Reads these variables, set inline per
+ * element:
  *
  * - `--fan-x`, `--fan-y`, `--fan-scale` (`.converge`): the transform that
  *   fans out the copy of the worksheet to which the element belongs
@@ -44,29 +46,31 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .converge {
-    animation: converge 14s cubic-bezier(0.5, 0, 0.2, 1) infinite;
-  }
+  .scene:not([data-still]) {
+    & .converge {
+      animation: converge 14s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+    }
 
-  .avatar {
-    animation: dissolve-avatar 14s infinite;
-  }
+    & .avatar {
+      animation: dissolve-avatar 14s infinite;
+    }
 
-  .extraPaper {
-    animation: dissolve-paper 14s infinite;
-  }
+    & .extraPaper {
+      animation: dissolve-paper 14s infinite;
+    }
 
-  .card {
-    animation: reveal-card 14s infinite;
-  }
+    & .card {
+      animation: reveal-card 14s infinite;
+    }
 
-  .fly {
-    animation: fly 14s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--stagger) - 14s)
-      infinite;
-  }
+    & .fly {
+      animation: fly 14s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--stagger) - 14s)
+        infinite;
+    }
 
-  .topic {
-    animation: reveal-topic 14s calc(var(--stagger) - 14s) infinite;
+    & .topic {
+      animation: reveal-topic 14s calc(var(--stagger) - 14s) infinite;
+    }
   }
 }
 

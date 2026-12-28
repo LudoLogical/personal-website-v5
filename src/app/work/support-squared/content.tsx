@@ -12,6 +12,7 @@ import {
   ArtifactKind,
   type Artifact,
 } from "@/components/projects/ArtifactStrip";
+import type { CaseStudyTeaser } from "@/components/projects/CaseStudyCard";
 import type {
   Client,
   TeamMember,
@@ -24,15 +25,12 @@ import type {
 } from "@/components/sections/TableOfContents";
 import ExternalLink from "@/components/text/ExternalLink";
 import Mark from "@/components/ui/Mark";
-import { SchedulingCalendar } from "./illustrations";
+import { SchedulingCalendar, WorksheetAggregationCover } from "./illustrations";
 
 export const TITLE = "Support Squared";
 
 export const SUBTITLE =
   "A plug-and-play approach to Q&A that keeps students out of the spotlight";
-
-// TODO: add a `TEASER` (and a cover picture) once this
-// case study is linked from `/work` and the home page
 
 export const TIMELINE = { start: "2025-09", end: "2025-12" };
 
@@ -66,6 +64,17 @@ export const TEAM: TeamMember[] = [
     portrait: "/marks/people/grace-malinger.jpg",
   },
 ];
+
+export const TEASER: CaseStudyTeaser = {
+  href: "/work/support-squared",
+  title: TITLE,
+  subtitle: SUBTITLE,
+  client: CLIENT,
+  role: "UX Researcher and Designer",
+  timeline: TIMELINE,
+  illustration: <WorksheetAggregationCover />,
+  stageColor: "var(--color-base-300)",
+};
 
 export const GUIDING_QUESTION: Callout = {
   kind: "eyebrow",

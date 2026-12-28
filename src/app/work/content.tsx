@@ -1,5 +1,6 @@
 import { Info } from "lucide-react";
 import { TEASER as RENDEZVOUS_AND_MEET_CUTE_TEASER } from "@/app/work/rendezvous-and-meet-cute/content";
+import { TEASER as SUPPORT_SQUARED_TEASER } from "@/app/work/support-squared/content";
 import { TEASER as VIBRANT_GRANTS_TEASER } from "@/app/work/vibrant-grants/content";
 import type { CaseStudyTeaser } from "@/components/projects/CaseStudyCard";
 import type { DemoVideoTeaser } from "@/components/projects/DemoVideoCard";
@@ -20,9 +21,11 @@ export const LABELS = {
   contactCTA: "Get in touch",
 };
 
+// Reverse chronological order
 export const CASE_STUDIES: CaseStudyTeaser[] = [
   VIBRANT_GRANTS_TEASER,
   RENDEZVOUS_AND_MEET_CUTE_TEASER,
+  SUPPORT_SQUARED_TEASER,
 ];
 
 /**

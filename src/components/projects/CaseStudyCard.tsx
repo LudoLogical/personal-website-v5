@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import DeviceFrame, { type Device } from "@/components/media/DeviceFrame";
 import type {
   CaseStudySummaryProps,
@@ -76,39 +77,55 @@ export type CaseStudyTeaser = {
    * study was conducted/created. Any `duration` isn't displayed.
    */
   timeline: CaseStudySummaryProps["timeline"];
+} & (
+  | {
+      /**
+       * A still of the project/product presented in the case study, which is
+       * framed as the screen of its `device` and treated as decorative (since
+       * the rest of the {@link CaseStudyCard} describes the case study).
+       */
+      picture: {
+        /**
+         * The path (in `public/`) to the still.
+         */
+        src: string;
 
-  /**
-   * A still of the project/product presented in the case study, which is
-   * framed as the screen of its `device` and treated as decorative (since
-   * the rest of the {@link CaseStudyCard} describes the case study).
-   */
-  picture: {
-    /**
-     * The path (in `public/`) to the still.
-     */
-    src: string;
+        /**
+         * The intrinsic width, in pixels, of the still.
+         */
+        width: number;
 
-    /**
-     * The intrinsic width, in pixels, of the still.
-     */
-    width: number;
+        /**
+         * The intrinsic height, in pixels, of the still.
+         */
+        height: number;
 
-    /**
-     * The intrinsic height, in pixels, of the still.
-     */
-    height: number;
+        /**
+         * The {@link TeaserDevice} from whose screen the still was captured.
+         */
+        device: TeaserDevice;
+      };
 
+      illustration?: never;
+    }
+  | {
+      picture?: never;
+
+      /**
+       * An illustration of the project/product presented in the case study,
+       * which is presented without a frame and treated as decorative (like
+       * a `picture`). Should fill its container, which bleeds off the right
+       * edge of the stage, and must not contain any interactive elements.
+       */
+      illustration: ReactNode;
+    }
+) & {
     /**
-     * The {@link TeaserDevice} from whose screen the still was captured.
+     * The CSS color of the stage on which the
+     * `picture` or `illustration` is presented.
      */
-    device: TeaserDevice;
+    stageColor: string;
   };
-
-  /**
-   * The CSS color of the stage on which the `picture` is presented.
-   */
-  stageColor: string;
-};
 
 export type CaseStudyCardProps = {
   /**
@@ -118,8 +135,9 @@ export type CaseStudyCardProps = {
   teaser: CaseStudyTeaser;
 
   /**
-   * `true` if the picture in this {@link CaseStudyCard} should appear to the
-   * left of its text on wide viewports, `false` otherwise (and by default).
+   * `true` if the picture or illustration in this {@link CaseStudyCard}
+   * should appear to the left of its text on wide viewports,
+   * `false` otherwise (and by default).
    */
   reversed?: boolean;
 
@@ -132,9 +150,10 @@ export type CaseStudyCardProps = {
 /**
  * Renders a large card that links to the case study described by the
  * specified {@link CaseStudyTeaser}: its {@link Client}, title, subtitle,
- * my role, and timeline beside its picture, which is framed on a colored
- * stage. On narrow viewports, the picture appears below the text instead.
- * The card's border is highlighted and the picture lifts while it is hovered.
+ * my role, and timeline beside its picture (which is framed) or illustration
+ * (which isn't) on a colored stage. On narrow viewports, the stage appears
+ * below the text instead. While the card is hovered, its border is
+ * highlighted, and its picture lifts or its illustration slides left.
  */
 const CaseStudyCard = ({
   teaser: {
@@ -144,7 +163,8 @@ const CaseStudyCard = ({
     client,
     role,
     timeline: { start, end },
-    picture: { src, width, height, device },
+    picture,
+    illustration,
     stageColor,
   },
   reversed = false,
@@ -203,24 +223,31 @@ const CaseStudyCard = ({
       )}
       style={{ backgroundColor: stageColor }}
     >
-      <DeviceFrame
-        kind="static"
-        device={device}
-        aspectRatio={width / height}
-        className={twMerge(
-          "absolute transition-transform duration-500 motion-reduce:transition-none",
-          FRAME_CLASS_NAMES[device],
-        )}
-      >
-        <Image
-          src={src}
-          alt=""
-          width={width}
-          height={height}
-          sizes={PICTURE_SIZES[device]}
-          className="block size-full object-cover"
-        />
-      </DeviceFrame>
+      {picture ? (
+        <DeviceFrame
+          kind="static"
+          device={picture.device}
+          aspectRatio={picture.width / picture.height}
+          className={twMerge(
+            "absolute transition-transform duration-500 motion-reduce:transition-none",
+            FRAME_CLASS_NAMES[picture.device],
+          )}
+        >
+          <Image
+            src={picture.src}
+            alt=""
+            width={picture.width}
+            height={picture.height}
+            sizes={PICTURE_SIZES[picture.device]}
+            className="block size-full object-cover"
+          />
+        </DeviceFrame>
+      ) : (
+        // Bleeds off the stage's right edge, like a window
+        <div className="absolute inset-y-8 left-10 w-[150%] transition-transform duration-500 group-hover/case-study-card:-translate-x-3 motion-reduce:transition-none md:inset-y-12 md:left-12">
+          {illustration}
+        </div>
+      )}
     </div>
   </Link>
 );
