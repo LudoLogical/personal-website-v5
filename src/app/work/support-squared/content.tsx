@@ -174,7 +174,6 @@ export const PICTURES = {
   },
 } satisfies Record<string, Picture>;
 
-// Listed in the order in which we presented them
 export const STORYBOARDS: Picture[] = [
   {
     src: "/work/support-squared/storyboards/online-exit-ticket.png",
@@ -542,7 +541,7 @@ export const ARTIFACTS: Artifact[] = [
   {
     label: "Learning Experience Map",
     href: "/work/support-squared/artifacts/learning-experience-map.png",
-    kind: ArtifactKind.Diagram,
+    kind: ArtifactKind.Image,
   },
   {
     label: "Quick Start Guide",

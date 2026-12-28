@@ -150,8 +150,6 @@ const SupportSquared = () => (
 
         <Section heading={SECTION_HEADINGS.insights}>
           <div className="flex flex-col gap-10">
-            {/* TODO: add a callout with a verbatim quote (one that students
-                agreed to publish) about hesitating to speak up in class */}
             <article className="flex flex-col gap-8">
               <InsightHero insight={INSIGHTS.audience} />
               <Figure width="large">
