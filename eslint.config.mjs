@@ -10,12 +10,12 @@ const TYPE_SPECIFIER_RESTRICTIONS = [
   {
     selector:
       'ImportDeclaration[importKind="value"]:has(ImportSpecifier[importKind="type"]):not(:has(ImportSpecifier[importKind="value"], ImportDefaultSpecifier, ImportNamespaceSpecifier))',
-    message: "Use `import type { … }` when every imported name is a type.",
+    message: "Use `import type { ... }` when every imported name is a type.",
   },
   {
     selector:
       'ExportNamedDeclaration[exportKind="value"]:has(ExportSpecifier[exportKind="type"]):not(:has(ExportSpecifier[exportKind="value"]))',
-    message: "Use `export type { … }` when every exported name is a type.",
+    message: "Use `export type { ... }` when every exported name is a type.",
   },
 ];
 
@@ -49,6 +49,41 @@ const WRAPPING_CLASS_RESTRICTIONS = [
     message: WRAPPING_CLASS_MESSAGE,
   },
 ];
+
+// Matches curly quotes, en and em dashes, and single-character ellipses
+const LITERAL_TYPOGRAPHY = /[\u2013-\u2015\u2018-\u201F\u2026]/gu;
+
+// Flags literal typographic characters anywhere in a file, comments included;
+// reads the raw text so that entities and escapes, which are fine, don't match
+const noLiteralTypography = {
+  meta: {
+    type: "problem",
+    schema: [],
+    messages: {
+      literal:
+        "Don't type `{{character}}` ({{codePoint}}) literally. Write an entity in JSX (e.g., `&ldquo;`), an escape in strings (e.g., `\\u201C`), or plain ASCII in comments.",
+    },
+  },
+  create: ({ sourceCode, report }) => ({
+    Program: () => {
+      for (const { 0: character, index } of sourceCode.text.matchAll(
+        LITERAL_TYPOGRAPHY,
+      )) {
+        report({
+          loc: {
+            start: sourceCode.getLocFromIndex(index),
+            end: sourceCode.getLocFromIndex(index + 1),
+          },
+          messageId: "literal",
+          data: {
+            character,
+            codePoint: `U+${character.codePointAt(0).toString(16).toUpperCase()}`,
+          },
+        });
+      }
+    },
+  }),
+};
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -121,6 +156,12 @@ const eslintConfig = defineConfig([
         },
       ],
     },
+  },
+  {
+    plugins: {
+      local: { rules: { "no-literal-typography": noLiteralTypography } },
+    },
+    rules: { "local/no-literal-typography": "error" },
   },
   prettier, // disables ESLint rules that conflict w/ Prettier
 ]);
